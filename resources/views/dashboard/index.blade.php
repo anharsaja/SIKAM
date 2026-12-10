@@ -5,10 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         SIKAM - Dashboard Admin
@@ -33,14 +30,10 @@
          FONT AWESOME
     ========================================================== --}}
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 
     <style>
-
         /* =========================================================
            HERO SIKAM
         ========================================================== */
@@ -48,11 +41,9 @@
         .hero-sikam {
 
             background:
-                linear-gradient(
-                    135deg,
+                linear-gradient(135deg,
                     #0f172a 0%,
-                    #1e293b 100%
-                );
+                    #1e293b 100%);
 
             color: white;
 
@@ -67,12 +58,10 @@
             gap: 1.5rem;
 
             box-shadow:
-                0 1px 3px rgba(
+                0 1px 3px rgba(0,
                     0,
                     0,
-                    0,
-                    0.08
-                );
+                    0.08);
 
             border: 1px solid #1e293b;
 
@@ -102,12 +91,10 @@
             font-size: 2rem;
 
             box-shadow:
-                0 8px 20px rgba(
-                    37,
+                0 8px 20px rgba(37,
                     99,
                     235,
-                    0.25
-                );
+                    0.25);
 
         }
 
@@ -177,9 +164,7 @@
         #detailModal .modal-box {
 
             animation:
-                modalMasuk
-                0.2s
-                ease-out;
+                modalMasuk 0.2s ease-out;
 
         }
 
@@ -191,8 +176,7 @@
                 opacity: 0;
 
                 transform:
-                    translateY(15px)
-                    scale(0.98);
+                    translateY(15px) scale(0.98);
 
             }
 
@@ -201,8 +185,7 @@
                 opacity: 1;
 
                 transform:
-                    translateY(0)
-                    scale(1);
+                    translateY(0) scale(1);
 
             }
 
@@ -261,7 +244,6 @@
             }
 
         }
-
     </style>
 
 </head>
@@ -274,25 +256,22 @@
         antialiased
         text-slate-800
         overflow-hidden
-    "
->
+    ">
 
 
-<div
-    class="
+    <div class="
         flex
         h-screen
         overflow-hidden
-    "
->
+    ">
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          SIDEBAR
     ========================================================== --}}
 
-    <aside
-        class="
+        <aside
+            class="
             w-64
             h-screen
             bg-slate-900
@@ -305,66 +284,61 @@
             sticky
             top-0
             overflow-hidden
-        "
-    >
+        ">
 
-        <div>
+            <div>
 
-            {{-- LOGO --}}
+                {{-- LOGO --}}
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-center
                     px-1
                     py-3
                     mb-6
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         logo
                         flex
                         items-center
                         gap-3
                         w-full
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             logo-dashboard
                             flex
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i class="fa-solid fa-shield-halved"></i>
+                            <i class="fa-solid fa-shield-halved"></i>
 
-                    </div>
+                        </div>
 
 
-                    <div>
+                        <div>
 
-                        <h2
-                            class="
+                            <h2
+                                class="
                                 text-white
                                 text-2xl
                                 font-extrabold
                                 leading-none
                                 tracking-tight
-                            "
-                        >
-                            SIKAM
-                        </h2>
+                            ">
+                                SIKAM
+                            </h2>
 
 
-                        <span
-                            class="
+                            <span
+                                class="
                                 block
                                 text-slate-300
                                 text-[7px]
@@ -372,29 +346,27 @@
                                 leading-[1.2]
                                 mt-1
                                 uppercase
-                            "
-                        >
-                            SISTEM INFORMASI KEAMANAN<br>
-                            DAN KETERTIBAN
-                        </span>
+                            ">
+                                SISTEM INFORMASI KEAMANAN<br>
+                                DAN KETERTIBAN
+                            </span>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
+
+                {{-- MENU --}}
+
+                <nav class="space-y-1">
 
 
-            {{-- MENU --}}
+                    {{-- DASHBOARD --}}
 
-            <nav class="space-y-1">
-
-
-                {{-- DASHBOARD --}}
-
-                <a
-                    href="{{ route('dashboard') }}"
-                    class="
+                    <a href="{{ route('dashboard') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -407,32 +379,28 @@
 
                         {{ request()->routeIs('dashboard')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-chart-pie
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Dashboard
-                    </span>
+                        <span>
+                            Dashboard
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- REGISTER F --}}
+                    {{-- REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.index') }}"
-                    class="
+                    <a href="{{ route('register-f.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -443,37 +411,33 @@
                         text-base
                         transition
 
-                        {{ request()->routeIs('register-f.index')
-                            || request()->routeIs('register-f.create')
-                            || request()->routeIs('register-f.edit')
-                            || request()->routeIs('register-f.show')
+                        {{ request()->routeIs('register-f.index') ||
+                        request()->routeIs('register-f.create') ||
+                        request()->routeIs('register-f.edit') ||
+                        request()->routeIs('register-f.show')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-file-shield
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Register F
-                    </span>
+                        <span>
+                            Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY REGISTER F --}}
+                    {{-- HISTORY REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.history') }}"
-                    class="
+                    <a href="{{ route('register-f.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -486,32 +450,28 @@
 
                         {{ request()->routeIs('register-f.history')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-clock-rotate-left
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Register F
-                    </span>
+                        <span>
+                            History Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- MAPENALING --}}
+                    {{-- MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.index') }}"
-                    class="
+                    <a href="{{ route('mapenalink.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -522,36 +482,32 @@
                         text-base
                         transition
 
-                        {{ request()->routeIs('mapenalink.index')
-                            || request()->routeIs('mapenalink.create')
-                            || request()->routeIs('mapenalink.edit')
+                        {{ request()->routeIs('mapenalink.index') ||
+                        request()->routeIs('mapenalink.create') ||
+                        request()->routeIs('mapenalink.edit')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-user-group
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Mapenaling
-                    </span>
+                        <span>
+                            Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY MAPENALING --}}
+                    {{-- HISTORY MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.history') }}"
-                    class="
+                    <a href="{{ route('mapenalink.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -564,61 +520,54 @@
 
                         {{ request()->routeIs('mapenalink.history')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-box-archive
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Mapenaling
-                    </span>
+                        <span>
+                            History Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
-            </nav>
+                </nav>
 
-        </div>
+            </div>
 
 
-        {{-- FOOTER SIDEBAR --}}
+            {{-- FOOTER SIDEBAR --}}
 
-        <div
-            class="
+            <div
+                class="
                 border-t
                 border-slate-800
                 pt-4
                 px-2
-            "
-        >
+            ">
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-between
                     text-sm
                     text-slate-400
-                "
-            >
+                ">
 
-                <span
-                    class="text-xs"
-                >
-                    Versi 2.0 Modern
-                </span>
+                    <span class="text-xs">
+                        Versi 2.0 Modern
+                    </span>
 
 
-                <span
-                    class="
+                    <span
+                        class="
                         bg-emerald-500/10
                         text-emerald-400
                         text-[10px]
@@ -626,41 +575,39 @@
                         py-0.5
                         rounded
                         font-semibold
-                    "
-                >
-                    Online
-                </span>
+                    ">
+                        Online
+                    </span>
+
+                </div>
 
             </div>
 
-        </div>
-
-    </aside>
+        </aside>
 
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          MAIN
     ========================================================== --}}
 
-    <div
-        class="
+        <div
+            class="
             flex-1
             h-screen
             flex
             flex-col
             overflow-y-auto
             overflow-x-hidden
-        "
-    >
+        ">
 
 
-        {{-- =========================================================
+            {{-- =========================================================
              HEADER
         ========================================================== --}}
 
-        <header
-            class="
+            <header
+                class="
                 bg-slate-900
                 border-b
                 border-slate-800
@@ -673,442 +620,410 @@
                 top-0
                 z-10
                 shadow-sm
-            "
-        >
+            ">
 
-            <div>
+                <div>
 
-                <h1
-                    class="
+                    <h1
+                        class="
                         text-xl
                         font-bold
                         text-white
-                    "
-                >
-                    Dashboard Overview
-                </h1>
-
-
-                <p
-                    class="
-                        text-xs
-                        text-slate-400
-                    "
-                >
-                    Ringkasan statistik Keamanan dan Ketertiban (Kamtib)
-                </p>
-
-            </div>
-
-
-            {{-- =====================================================
-                 TANGGAL
-            ====================================================== --}}
-
-            <div
-                class="
-                    text-right
-                    leading-tight
-                "
-            >
-
-                <div
-                    class="
-                        text-white
-                        text-sm
-                        font-bold
-                    "
-                >
-
-                    {{ $hariIni->format('d F Y') }}
-
-                </div>
-
-
-                <div
-                    class="
-                        text-slate-400
-                        text-xs
-                        mt-1
-                    "
-                >
-
-                    {{ $hariIni->format('l') }}
-
-                </div>
-
-            </div>
-
-        </header>
-
-
-
-        {{-- =========================================================
-             CONTENT
-        ========================================================== --}}
-
-        <main
-            class="
-                p-8
-                space-y-8
-            "
-        >
-
-
-            {{-- =====================================================
-                 HERO
-            ====================================================== --}}
-
-            <section class="hero-sikam">
-
-                <div class="logo-dashboard">
-
-                    <i class="fa-solid fa-shield-halved"></i>
-
-                </div>
-
-
-                <div class="hero-text">
-
-                    <h1>
-                        SIKAM
+                    ">
+                        Dashboard Overview
                     </h1>
 
 
-                    <h2>
-                        Sistem Informasi Keamanan dan Ketertiban
-                    </h2>
-
-
-                    <p>
-                        Sistem informasi untuk membantu pengelolaan
-                        data keamanan dan ketertiban, khususnya
-                        MAPENALINK dan Register F secara terintegrasi.
+                    <p
+                        class="
+                        text-xs
+                        text-slate-400
+                    ">
+                        Ringkasan statistik Keamanan dan Ketertiban (Kamtib)
                     </p>
 
                 </div>
 
-            </section>
+
+                {{-- =====================================================
+                 TANGGAL
+            ====================================================== --}}
+
+                <div class="
+                    text-right
+                    leading-tight
+                ">
+
+                    <div
+                        class="
+                        text-white
+                        text-sm
+                        font-bold
+                    ">
+
+                        {{ $hariIni->format('d F Y') }}
+
+                    </div>
+
+
+                    <div
+                        class="
+                        text-slate-400
+                        text-xs
+                        mt-1
+                    ">
+
+                        {{ $hariIni->format('l') }}
+
+                    </div>
+
+                </div>
+
+            </header>
 
 
 
-            {{-- =====================================================
+            {{-- =========================================================
+             CONTENT
+        ========================================================== --}}
+
+            <main class="
+                p-8
+                space-y-8
+            ">
+
+
+                {{-- =====================================================
+                 HERO
+            ====================================================== --}}
+
+                <section class="hero-sikam">
+
+                    <div class="logo-dashboard">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                    </div>
+
+
+                    <div class="hero-text">
+
+                        <h1>
+                            SIKAM
+                        </h1>
+
+
+                        <h2>
+                            Sistem Informasi Keamanan dan Ketertiban
+                        </h2>
+
+
+                        <p>
+                            Sistem informasi untuk membantu pengelolaan
+                            data keamanan dan ketertiban, khususnya
+                            MAPENALINK dan Register F secara terintegrasi.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                {{-- =====================================================
                  4 CARD
             ====================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     grid
                     grid-cols-1
                     md:grid-cols-2
                     lg:grid-cols-4
                     gap-6
-                "
-            >
+                ">
 
 
-                {{-- TOTAL REGISTER F --}}
+                    {{-- TOTAL REGISTER F --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         rounded-xl
                         p-5
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-start
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-xs
                                     uppercase
                                     font-bold
                                     tracking-wider
                                     text-slate-400
-                                "
-                            >
-                                Total Register F
-                            </span>
+                                ">
+                                    Total Register F
+                                </span>
 
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-3xl
                                     font-extrabold
                                     mt-1
-                                "
-                            >
-                                {{ number_format($totalRegisterSemua) }}
-                            </h2>
+                                ">
+                                    {{ number_format($totalRegisterSemua) }}
+                                </h2>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-[10px]
                                     text-slate-400
                                     mt-2
-                                "
-                            >
-                                Akumulasi seluruh catatan
-                            </p>
+                                ">
+                                    Akumulasi seluruh catatan
+                                </p>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 p-2.5
                                 bg-blue-600
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <i class="fa-solid fa-file-circle-plus"></i>
+                                <i class="fa-solid fa-file-circle-plus"></i>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
 
 
+                    {{-- BULAN INI --}}
 
-                {{-- BULAN INI --}}
-
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         rounded-xl
                         p-5
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-start
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-xs
                                     uppercase
                                     font-bold
                                     tracking-wider
                                     text-slate-400
-                                "
-                            >
-                                Register F Bulan Ini
-                            </span>
+                                ">
+                                    Register F Bulan Ini
+                                </span>
 
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-3xl
                                     font-extrabold
                                     mt-1
-                                "
-                            >
-                                {{ number_format($jumlahRegisterBulanIni) }}
-                            </h2>
+                                ">
+                                    {{ number_format($jumlahRegisterBulanIni) }}
+                                </h2>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-[10px]
                                     text-emerald-400
                                     mt-2
-                                "
-                            >
+                                ">
 
-                                Bulan
-                                {{ $namaBulan[$hariIni->month] }}
+                                    Bulan
+                                    {{ $namaBulan[$hariIni->month] }}
 
-                            </p>
+                                </p>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 p-2.5
                                 bg-indigo-600
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <i class="fa-solid fa-calendar-days"></i>
+                                <i class="fa-solid fa-calendar-days"></i>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
 
 
+                    {{-- MAPENALING BERJALAN --}}
 
-                {{-- MAPENALING BERJALAN --}}
-
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         rounded-xl
                         p-5
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-start
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-xs
                                     uppercase
                                     font-bold
                                     tracking-wider
                                     text-slate-400
-                                "
-                            >
-                                Mapenaling Berjalan
-                            </span>
+                                ">
+                                    Mapenaling Berjalan
+                                </span>
 
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-3xl
                                     font-extrabold
                                     mt-1
-                                "
-                            >
-                                {{ number_format($jumlahMapenalinkBelumSelesai) }}
-                            </h2>
+                                ">
+                                    {{ number_format($jumlahMapenalinkBelumSelesai) }}
+                                </h2>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-[10px]
                                     text-amber-400
                                     mt-2
-                                "
-                            >
-                                WBP belum selesai
-                            </p>
+                                ">
+                                    WBP belum selesai
+                                </p>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 p-2.5
                                 bg-amber-500
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <i class="fa-solid fa-user-clock"></i>
+                                <i class="fa-solid fa-user-clock"></i>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
 
 
+                    {{-- TOTAL MAPENALING --}}
 
-                {{-- TOTAL MAPENALING --}}
-
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         rounded-xl
                         p-5
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-start
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-xs
                                     uppercase
                                     font-bold
                                     tracking-wider
                                     text-slate-400
-                                "
-                            >
-                                Total Mapenaling
-                            </span>
+                                ">
+                                    Total Mapenaling
+                                </span>
 
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-3xl
                                     font-extrabold
                                     mt-1
-                                "
-                            >
-                                {{ number_format($totalMapenalinkKeseluruhan) }}
-                            </h2>
+                                ">
+                                    {{ number_format($totalMapenalinkKeseluruhan) }}
+                                </h2>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-[10px]
                                     text-slate-400
                                     mt-2
-                                "
-                            >
-                                Total WBP terdata
-                            </p>
+                                ">
+                                    Total WBP terdata
+                                </p>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 p-2.5
                                 bg-emerald-600
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <i class="fa-solid fa-users"></i>
+                                <i class="fa-solid fa-users"></i>
+
+                            </div>
 
                         </div>
 
@@ -1116,72 +1031,65 @@
 
                 </div>
 
-            </div>
 
 
-
-            {{-- =====================================================
+                {{-- =====================================================
                  GRAFIK
             ====================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     grid
                     grid-cols-1
                     lg:grid-cols-2
                     gap-6
-                "
-            >
+                ">
 
 
-                {{-- BAR CHART --}}
+                    {{-- BAR CHART --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         bg-white
                         rounded-xl
                         p-6
                         shadow-sm
                         border
                         border-slate-200
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-center
                             mb-4
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <h3
-                                class="
+                                <h3
+                                    class="
                                     font-bold
                                     text-slate-900
-                                "
-                            >
-                                Jumlah Register F per Bulan
-                            </h3>
+                                ">
+                                    Jumlah Register F per Bulan
+                                </h3>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-xs
                                     text-slate-500
-                                "
-                            >
-                                Statistik tren tahun {{ $hariIni->year }}
-                            </p>
+                                ">
+                                    Statistik tren tahun {{ $hariIni->year }}
+                                </p>
 
-                        </div>
+                            </div>
 
 
-                        <span
-                            class="
+                            <span
+                                class="
                                 text-xs
                                 font-semibold
                                 text-blue-600
@@ -1189,128 +1097,119 @@
                                 px-2.5
                                 py-1
                                 rounded
-                            "
-                        >
-                            Tahun {{ $hariIni->year }}
-                        </span>
+                            ">
+                                Tahun {{ $hariIni->year }}
+                            </span>
+
+                        </div>
+
+
+                        <div class="h-64">
+
+                            <canvas id="barChart"></canvas>
+
+                        </div>
 
                     </div>
 
 
-                    <div class="h-64">
 
-                        <canvas id="barChart"></canvas>
+                    {{-- DOUGHNUT --}}
 
-                    </div>
-
-                </div>
-
-
-
-                {{-- DOUGHNUT --}}
-
-                <div
-                    class="
+                    <div
+                        class="
                         bg-white
                         rounded-xl
                         p-6
                         shadow-sm
                         border
                         border-slate-200
-                    "
-                >
+                    ">
 
-                    <div class="mb-4">
+                        <div class="mb-4">
 
-                        <h3
-                            class="
+                            <h3
+                                class="
                                 font-bold
                                 text-slate-900
-                            "
-                        >
-                            Status Mapenaling
-                        </h3>
+                            ">
+                                Status Mapenaling
+                            </h3>
 
 
-                        <p
-                            class="
+                            <p
+                                class="
                                 text-xs
                                 text-slate-500
-                            "
-                        >
-                            Proporsi status Mapenaling saat ini
-                        </p>
+                            ">
+                                Proporsi status Mapenaling saat ini
+                            </p>
 
-                    </div>
+                        </div>
 
 
-                    <div
-                        class="
+                        <div
+                            class="
                             h-64
                             relative
-                        "
-                    >
+                        ">
 
-                        <canvas id="doughnutChart"></canvas>
+                            <canvas id="doughnutChart"></canvas>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
 
-
-            {{-- =====================================================
+                {{-- =====================================================
                  REKAP BULANAN
             ====================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     p-6
                     shadow-sm
                     border
                     border-slate-200
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         flex
                         justify-between
                         items-center
                         mb-4
-                    "
-                >
+                    ">
 
-                    <div>
+                        <div>
 
-                        <h3
-                            class="
+                            <h3
+                                class="
                                 font-bold
                                 text-slate-900
-                            "
-                        >
-                            Rekapitulasi Bulanan
-                        </h3>
+                            ">
+                                Rekapitulasi Bulanan
+                            </h3>
 
 
-                        <p
-                            class="
+                            <p
+                                class="
                                 text-xs
                                 text-slate-500
-                            "
-                        >
-                            Data Register F tahun {{ $hariIni->year }}
-                        </p>
+                            ">
+                                Data Register F tahun {{ $hariIni->year }}
+                            </p>
 
-                    </div>
+                        </div>
 
 
-                    <span
-                        class="
+                        <span
+                            class="
                             text-[10px]
                             font-semibold
                             bg-blue-50
@@ -1318,40 +1217,37 @@
                             px-2.5
                             py-1
                             rounded
-                        "
-                    >
+                        ">
 
-                        {{ number_format($totalRegisterTahun) }}
-                        Kejadian
+                            {{ number_format($totalRegisterTahun) }}
+                            Kejadian
 
-                    </span>
+                        </span>
 
-                </div>
-
+                    </div>
 
 
-                {{-- TABLE --}}
 
-                <div
-                    class="
+                    {{-- TABLE --}}
+
+                    <div
+                        class="
                         overflow-x-auto
                         max-h-[350px]
                         overflow-y-auto
                         table-scroll
-                    "
-                >
+                    ">
 
-                    <table
-                        class="
+                        <table
+                            class="
                             w-full
                             text-left
                             text-xs
                             text-slate-600
-                        "
-                    >
+                        ">
 
-                        <thead
-                            class="
+                            <thead
+                                class="
                                 bg-slate-50
                                 text-slate-700
                                 uppercase
@@ -1360,81 +1256,74 @@
                                 sticky
                                 top-0
                                 z-[1]
-                            "
-                        >
+                            ">
 
-                            <tr>
+                                <tr>
 
-                                <th class="p-2.5">
-                                    Bulan
-                                </th>
+                                    <th class="p-2.5">
+                                        Bulan
+                                    </th>
 
-                                <th class="p-2.5">
-                                    Jumlah Kejadian
-                                </th>
+                                    <th class="p-2.5">
+                                        Jumlah Kejadian
+                                    </th>
 
-                                <th class="p-2.5">
-                                    Status
-                                </th>
+                                    <th class="p-2.5">
+                                        Status
+                                    </th>
 
-                                <th class="p-2.5 text-right">
-                                    Detail
-                                </th>
+                                    <th class="p-2.5 text-right">
+                                        Detail
+                                    </th>
 
-                            </tr>
+                                </tr>
 
-                        </thead>
+                            </thead>
 
 
-                        <tbody
-                            class="
+                            <tbody
+                                class="
                                 divide-y
                                 divide-slate-100
-                            "
-                        >
+                            ">
 
-                            @foreach($rekapRegister as $bulan => $jumlah)
-
-                                <tr
-                                    class="
+                                @foreach ($rekapRegister as $bulan => $jumlah)
+                                    <tr
+                                        class="
                                         hover:bg-slate-50
                                         transition
-                                    "
-                                >
+                                    ">
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-2.5
                                             font-medium
                                             text-slate-800
-                                        "
-                                    >
+                                        ">
 
-                                        {{ $namaBulan[$bulan] }}
+                                            {{ $namaBulan[$bulan] }}
 
-                                    </td>
+                                        </td>
 
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-2.5
                                             font-bold
                                             text-slate-900
-                                        "
-                                    >
+                                        ">
 
-                                        {{ number_format($jumlah) }}
-                                        kali
+                                            {{ number_format($jumlah) }}
+                                            kali
 
-                                    </td>
+                                        </td>
 
 
-                                    <td class="p-2.5">
+                                        <td class="p-2.5">
 
-                                        @if($jumlah > 0)
-
-                                            <span
-                                                class="
+                                            @if ($jumlah > 0)
+                                                <span
+                                                    class="
                                                     bg-emerald-100
                                                     text-emerald-700
                                                     px-2
@@ -1442,15 +1331,12 @@
                                                     rounded
                                                     text-[10px]
                                                     font-semibold
-                                                "
-                                            >
-                                                Tercatat
-                                            </span>
-
-                                        @else
-
-                                            <span
-                                                class="
+                                                ">
+                                                    Tercatat
+                                                </span>
+                                            @else
+                                                <span
+                                                    class="
                                                     bg-slate-100
                                                     text-slate-500
                                                     px-2
@@ -1458,32 +1344,27 @@
                                                     rounded
                                                     text-[10px]
                                                     font-semibold
-                                                "
-                                            >
-                                                Tidak Ada
-                                            </span>
+                                                ">
+                                                    Tidak Ada
+                                                </span>
+                                            @endif
 
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-2.5
                                             text-right
-                                        "
-                                    >
+                                        ">
 
-                                        @if($jumlah > 0)
-
-                                            <button
-                                                type="button"
-                                                onclick="lihatDetailBulan(
+                                            @if ($jumlah > 0)
+                                                <button type="button"
+                                                    onclick="lihatDetailBulan(
                                                     {{ $bulan }},
                                                     '{{ $namaBulan[$bulan] }}'
                                                 )"
-                                                class="
+                                                    class="
                                                     inline-flex
                                                     items-center
                                                     gap-1
@@ -1492,62 +1373,54 @@
                                                     font-semibold
                                                     text-[10px]
                                                     transition
-                                                "
-                                            >
+                                                ">
 
-                                                Lihat Detail
+                                                    Lihat Detail
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-arrow-right
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                            </button>
-
-                                        @else
-
-                                            <span
-                                                class="
+                                                </button>
+                                            @else
+                                                <span
+                                                    class="
                                                     text-slate-300
                                                     text-[10px]
-                                                "
-                                            >
-                                                -
-                                            </span>
+                                                ">
+                                                    -
+                                                </span>
+                                            @endif
 
-                                        @endif
+                                        </td>
 
-                                    </td>
+                                    </tr>
+                                @endforeach
 
-                                </tr>
+                            </tbody>
 
-                            @endforeach
+                        </table>
 
-                        </tbody>
-
-                    </table>
+                    </div>
 
                 </div>
 
-            </div>
+            </main>
 
-        </main>
+        </div>
 
     </div>
 
-</div>
 
 
-
-{{-- =============================================================
+    {{-- =============================================================
      MODAL DETAIL REGISTER F
 ============================================================== --}}
 
-<div
-    id="detailModal"
-    class="
+    <div id="detailModal"
+        class="
         fixed
         inset-0
         bg-slate-900/60
@@ -1557,11 +1430,10 @@
         justify-center
         z-50
         p-4
-    "
->
+    ">
 
-    <div
-        class="
+        <div
+            class="
             modal-box
             bg-white
             rounded-2xl
@@ -1570,14 +1442,13 @@
             max-w-5xl
             max-h-[90vh]
             overflow-hidden
-        "
-    >
+        ">
 
 
-        {{-- HEADER MODAL --}}
+            {{-- HEADER MODAL --}}
 
-        <div
-            class="
+            <div
+                class="
                 bg-slate-900
                 text-white
                 px-6
@@ -1585,19 +1456,17 @@
                 flex
                 justify-between
                 items-center
-            "
-        >
-
-            <div
-                class="
-                    flex
-                    items-center
-                    gap-3
-                "
-            >
+            ">
 
                 <div
                     class="
+                    flex
+                    items-center
+                    gap-3
+                ">
+
+                    <div
+                        class="
                         w-10
                         h-10
                         rounded-lg
@@ -1605,45 +1474,39 @@
                         flex
                         items-center
                         justify-center
-                    "
-                >
+                    ">
 
-                    <i class="fa-solid fa-file-lines"></i>
+                        <i class="fa-solid fa-file-lines"></i>
 
-                </div>
+                    </div>
 
 
-                <div>
+                    <div>
 
-                    <h2
-                        id="detailJudul"
-                        class="
+                        <h2 id="detailJudul"
+                            class="
                             text-lg
                             font-bold
-                        "
-                    >
-                        Detail Register F
-                    </h2>
+                        ">
+                            Detail Register F
+                        </h2>
 
 
-                    <p
-                        class="
+                        <p
+                            class="
                             text-xs
                             text-slate-400
-                        "
-                    >
-                        Rincian data pelanggaran WBP
-                    </p>
+                        ">
+                            Rincian data pelanggaran WBP
+                        </p>
+
+                    </div>
 
                 </div>
 
-            </div>
 
-
-            <button
-                type="button"
-                onclick="tutupDetail()"
-                class="
+                <button type="button" onclick="tutupDetail()"
+                    class="
                     w-9
                     h-9
                     rounded-lg
@@ -1652,29 +1515,27 @@
                     text-slate-300
                     hover:text-white
                     transition
-                "
-            >
+                ">
 
-                <i class="fa-solid fa-xmark"></i>
+                    <i class="fa-solid fa-xmark"></i>
 
-            </button>
+                </button>
 
-        </div>
-
+            </div>
 
 
-        {{-- BODY MODAL --}}
 
-        <div
-            class="
-                p-6
-                overflow-y-auto
-                max-h-[70vh]
-            "
-        >
+            {{-- BODY MODAL --}}
 
             <div
                 class="
+                p-6
+                overflow-y-auto
+                max-h-[70vh]
+            ">
+
+                <div
+                    class="
                     bg-blue-50
                     border
                     border-blue-100
@@ -1684,11 +1545,10 @@
                     flex
                     items-center
                     gap-4
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         w-11
                         h-11
                         bg-blue-600
@@ -1697,70 +1557,60 @@
                         flex
                         items-center
                         justify-center
-                    "
-                >
+                    ">
 
-                    <i class="fa-solid fa-chart-column"></i>
+                        <i class="fa-solid fa-chart-column"></i>
 
-                </div>
+                    </div>
 
 
-                <div>
+                    <div>
 
-                    <p
-                        class="
+                        <p
+                            class="
                             text-xs
                             text-slate-500
-                        "
-                    >
-                        Jumlah kejadian
-                    </p>
+                        ">
+                            Jumlah kejadian
+                        </p>
 
 
-                    <p
-                        id="detailJumlah"
-                        class="
+                        <p id="detailJumlah"
+                            class="
                             text-xl
                             font-extrabold
                             text-slate-900
-                        "
-                    >
-                        0 kejadian
-                    </p>
+                        ">
+                            0 kejadian
+                        </p>
+
+                    </div>
 
                 </div>
+
+
+                {{-- ISI DETAIL --}}
+
+                <div id="detailIsi" class="space-y-4"></div>
 
             </div>
 
 
-            {{-- ISI DETAIL --}}
+
+            {{-- FOOTER --}}
 
             <div
-                id="detailIsi"
-                class="space-y-4"
-            ></div>
-
-        </div>
-
-
-
-        {{-- FOOTER --}}
-
-        <div
-            class="
+                class="
                 border-t
                 border-slate-200
                 px-6
                 py-4
                 flex
                 justify-end
-            "
-        >
+            ">
 
-            <button
-                type="button"
-                onclick="tutupDetail()"
-                class="
+                <button type="button" onclick="tutupDetail()"
+                    class="
                     bg-slate-100
                     hover:bg-slate-200
                     text-slate-700
@@ -1770,196 +1620,182 @@
                     py-2.5
                     rounded-lg
                     transition
-                "
-            >
-                Tutup
-            </button>
+                ">
+                    Tutup
+                </button>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
 
 
-
-{{-- =============================================================
+    {{-- =============================================================
      JAVASCRIPT
 ============================================================== --}}
 
-<script>
+    <script>
+        /* =============================================================
+               DATA DETAIL DARI CONTROLLER
+            ============================================================= */
+
+        const detailRegisterBulanan =
+            @json($detailRegisterBulanan);
 
 
-    /* =============================================================
-       DATA DETAIL DARI CONTROLLER
-    ============================================================= */
-
-    const detailRegisterBulanan =
-        @json($detailRegisterBulanan);
-
-
-    console.log(
-        'DETAIL REGISTER BULANAN:',
-        detailRegisterBulanan
-    );
-
-
-
-    /* =============================================================
-       ESCAPE HTML
-    ============================================================= */
-
-    function escapeHtml(text) {
-
-        const div =
-            document.createElement('div');
-
-        div.textContent =
-            text ?? '';
-
-        return div.innerHTML;
-
-    }
+        console.log(
+            'DETAIL REGISTER BULANAN:',
+            detailRegisterBulanan
+        );
 
 
 
-    /* =============================================================
-       FORMAT TANGGAL
-    ============================================================= */
+        /* =============================================================
+           ESCAPE HTML
+        ============================================================= */
 
-    function formatTanggal(tanggal) {
+        function escapeHtml(text) {
 
-        if (!tanggal) {
+            const div =
+                document.createElement('div');
 
-            return '-';
+            div.textContent =
+                text ?? '';
+
+            return div.innerHTML;
 
         }
 
 
-        const stringTanggal =
-            String(tanggal);
+
+        /* =============================================================
+           FORMAT TANGGAL
+        ============================================================= */
+
+        function formatTanggal(tanggal) {
+
+            if (!tanggal) {
+
+                return '-';
+
+            }
 
 
-        const parts =
-            stringTanggal
+            const stringTanggal =
+                String(tanggal);
+
+
+            const parts =
+                stringTanggal
                 .substring(0, 10)
                 .split('-');
 
 
-        if (parts.length !== 3) {
+            if (parts.length !== 3) {
 
-            return stringTanggal;
+                return stringTanggal;
+
+            }
+
+
+            return (
+                parts[2] +
+                '/' +
+                parts[1] +
+                '/' +
+                parts[0]
+            );
 
         }
 
 
-        return (
-            parts[2]
-            +
-            '/'
-            +
-            parts[1]
-            +
-            '/'
-            +
-            parts[0]
-        );
 
-    }
+        /* =============================================================
+           LIHAT DETAIL BULAN
+        ============================================================= */
 
+        function lihatDetailBulan(
+            bulan,
+            namaBulan
+        ) {
 
-
-    /* =============================================================
-       LIHAT DETAIL BULAN
-    ============================================================= */
-
-    function lihatDetailBulan(
-        bulan,
-        namaBulan
-    ) {
-
-        console.log(
-            'Bulan yang diklik:',
-            bulan
-        );
-
-
-        console.log(
-            'Data bulan:',
-            detailRegisterBulanan[bulan]
-        );
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | AMBIL DATA BULAN
-        |--------------------------------------------------------------------------
-        */
-
-        const data =
-            detailRegisterBulanan[bulan]
-            ||
-            detailRegisterBulanan[String(bulan)]
-            ||
-            [];
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | JUDUL
-        |--------------------------------------------------------------------------
-        */
-
-        document
-            .getElementById('detailJudul')
-            .innerText =
-                'Detail Register F - '
-                +
-                namaBulan
-                +
-                ' '
-                +
-                {{ $hariIni->year }};
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | JUMLAH
-        |--------------------------------------------------------------------------
-        */
-
-        document
-            .getElementById('detailJumlah')
-            .innerText =
-                data.length
-                +
-                ' kejadian';
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | CONTAINER
-        |--------------------------------------------------------------------------
-        */
-
-        const container =
-            document.getElementById(
-                'detailIsi'
+            console.log(
+                'Bulan yang diklik:',
+                bulan
             );
 
 
-        container.innerHTML = '';
+            console.log(
+                'Data bulan:',
+                detailRegisterBulanan[bulan]
+            );
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | JIKA KOSONG
-        |--------------------------------------------------------------------------
-        */
+            /*
+            |--------------------------------------------------------------------------
+            | AMBIL DATA BULAN
+            |--------------------------------------------------------------------------
+            */
 
-        if (data.length === 0) {
+            const data =
+                detailRegisterBulanan[bulan] ||
+                detailRegisterBulanan[String(bulan)] || [];
 
-            container.innerHTML = `
+
+            /*
+            |--------------------------------------------------------------------------
+            | JUDUL
+            |--------------------------------------------------------------------------
+            */
+
+            document
+                .getElementById('detailJudul')
+                .innerText =
+                'Detail Register F - ' +
+                namaBulan +
+                ' ' +
+                {{ $hariIni->year }};
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | JUMLAH
+            |--------------------------------------------------------------------------
+            */
+
+            document
+                .getElementById('detailJumlah')
+                .innerText =
+                data.length +
+                ' kejadian';
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | CONTAINER
+            |--------------------------------------------------------------------------
+            */
+
+            const container =
+                document.getElementById(
+                    'detailIsi'
+                );
+
+
+            container.innerHTML = '';
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | JIKA KOSONG
+            |--------------------------------------------------------------------------
+            */
+
+            if (data.length === 0) {
+
+                container.innerHTML = `
 
                 <div
                     class="
@@ -2019,59 +1855,58 @@
 
             `;
 
-        }
+            }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | JIKA ADA DATA
-        |--------------------------------------------------------------------------
-        */
+            /*
+            |--------------------------------------------------------------------------
+            | JIKA ADA DATA
+            |--------------------------------------------------------------------------
+            */
+            else {
 
-        else {
-
-            data.forEach(
-                function(row, index) {
-
-
-                    const tanggalKejadian =
-                        formatTanggal(
-                            row.tanggal_kejadian
-                        );
+                data.forEach(
+                    function(row, index) {
 
 
-                    const tanggalMulai =
-                        formatTanggal(
-                            row.tanggal_mulai_hukuman
-                        );
+                        const tanggalKejadian =
+                            formatTanggal(
+                                row.tanggal_kejadian
+                            );
 
 
-                    const tanggalSelesai =
-                        formatTanggal(
-                            row.tanggal_selesai_hukuman
-                        );
+                        const tanggalMulai =
+                            formatTanggal(
+                                row.tanggal_mulai_hukuman
+                            );
 
 
-                    const tanggalRegister =
-                        formatTanggal(
-                            row.tanggal_selesai_register_f
-                        );
+                        const tanggalSelesai =
+                            formatTanggal(
+                                row.tanggal_selesai_hukuman
+                            );
 
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | STATUS
-                    |--------------------------------------------------------------------------
-                    */
-
-                    let statusHtml = '';
+                        const tanggalRegister =
+                            formatTanggal(
+                                row.tanggal_selesai_register_f
+                            );
 
 
-                    if (
-                        row.sumber === 'History'
-                    ) {
+                        /*
+                        |--------------------------------------------------------------------------
+                        | STATUS
+                        |--------------------------------------------------------------------------
+                        */
 
-                        statusHtml = `
+                        let statusHtml = '';
+
+
+                        if (
+                            row.sumber === 'History'
+                        ) {
+
+                            statusHtml = `
 
                             <span
                                 class="
@@ -2099,11 +1934,9 @@
 
                         `;
 
-                    }
+                        } else {
 
-                    else {
-
-                        statusHtml = `
+                            statusHtml = `
 
                             <span
                                 class="
@@ -2131,17 +1964,17 @@
 
                         `;
 
-                    }
+                        }
 
 
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | CARD DATA
-                    |--------------------------------------------------------------------------
-                    */
+                        /*
+                        |--------------------------------------------------------------------------
+                        | CARD DATA
+                        |--------------------------------------------------------------------------
+                        */
 
-                    container.innerHTML += `
+                        container.innerHTML += `
 
                         <div
                             class="
@@ -2565,74 +2398,95 @@
 
                     `;
 
-                }
+                    }
+                );
+
+            }
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | BUKA MODAL
+            |--------------------------------------------------------------------------
+            */
+
+            const modal =
+                document.getElementById(
+                    'detailModal'
+                );
+
+
+            modal.classList.remove(
+                'hidden'
+            );
+
+
+            modal.classList.add(
+                'flex'
             );
 
         }
 
 
-        /*
-        |--------------------------------------------------------------------------
-        | BUKA MODAL
-        |--------------------------------------------------------------------------
-        */
 
-        const modal =
-            document.getElementById(
-                'detailModal'
+        /* =============================================================
+           TUTUP MODAL
+        ============================================================= */
+
+        function tutupDetail() {
+
+            const modal =
+                document.getElementById(
+                    'detailModal'
+                );
+
+
+            modal.classList.add(
+                'hidden'
             );
 
 
-        modal.classList.remove(
-            'hidden'
-        );
+            modal.classList.remove(
+                'flex'
+            );
 
-
-        modal.classList.add(
-            'flex'
-        );
-
-    }
+        }
 
 
 
-    /* =============================================================
-       TUTUP MODAL
-    ============================================================= */
+        /* =============================================================
+           KLIK LUAR MODAL
+        ============================================================= */
 
-    function tutupDetail() {
+        document
+            .getElementById('detailModal')
+            .addEventListener(
+                'click',
+                function(event) {
 
-        const modal =
-            document.getElementById(
-                'detailModal'
+                    if (
+                        event.target === this
+                    ) {
+
+                        tutupDetail();
+
+                    }
+
+                }
             );
 
 
-        modal.classList.add(
-            'hidden'
-        );
 
+        /* =============================================================
+           ESC
+        ============================================================= */
 
-        modal.classList.remove(
-            'flex'
-        );
-
-    }
-
-
-
-    /* =============================================================
-       KLIK LUAR MODAL
-    ============================================================= */
-
-    document
-        .getElementById('detailModal')
-        .addEventListener(
-            'click',
+        document.addEventListener(
+            'keydown',
             function(event) {
 
                 if (
-                    event.target === this
+                    event.key === 'Escape'
                 ) {
 
                     tutupDetail();
@@ -2644,69 +2498,46 @@
 
 
 
-    /* =============================================================
-       ESC
-    ============================================================= */
+        /* =============================================================
+           DATA CHART
+        ============================================================= */
 
-    document.addEventListener(
-        'keydown',
-        function(event) {
+        const chartLabels =
+            @json(array_values($namaBulan));
 
-            if (
-                event.key === 'Escape'
-            ) {
 
-                tutupDetail();
-
-            }
-
-        }
-    );
+        const chartData =
+            @json(array_values($rekapRegister));
 
 
 
-    /* =============================================================
-       DATA CHART
-    ============================================================= */
+        /* =============================================================
+           BAR CHART
+        ============================================================= */
 
-    const chartLabels =
-        @json(array_values($namaBulan));
-
-
-    const chartData =
-        @json(array_values($rekapRegister));
-
-
-
-    /* =============================================================
-       BAR CHART
-    ============================================================= */
-
-    const canvasBar =
-        document.getElementById(
-            'barChart'
-        );
-
-
-    if (canvasBar) {
-
-        const ctxBar =
-            canvasBar.getContext(
-                '2d'
+        const canvasBar =
+            document.getElementById(
+                'barChart'
             );
 
 
-        new Chart(
-            ctxBar,
-            {
+        if (canvasBar) {
 
-                type: 'bar',
+            const ctxBar =
+                canvasBar.getContext(
+                    '2d'
+                );
 
 
-                data: {
+            new Chart(
+                ctxBar, {
 
-                    labels:
-                        chartLabels.map(
+                    type: 'bar',
+
+
+                    data: {
+
+                        labels: chartLabels.map(
                             function(label) {
 
                                 return label.substring(
@@ -2718,83 +2549,73 @@
                         ),
 
 
-                    datasets: [
+                        datasets: [
 
-                        {
+                            {
 
-                            label:
-                                'Kejadian',
+                                label: 'Kejadian',
 
-                            data:
-                                chartData,
+                                data: chartData,
 
-                            backgroundColor:
-                                '#2563EB',
+                                backgroundColor: '#2563EB',
 
-                            borderRadius:
-                                6,
+                                borderRadius: 6,
 
-                            barThickness:
-                                16
+                                barThickness: 16
 
-                        }
+                            }
 
-                    ]
-
-                },
-
-
-                options: {
-
-                    responsive:
-                        true,
-
-                    maintainAspectRatio:
-                        false,
-
-
-                    plugins: {
-
-                        legend: {
-
-                            display:
-                                false
-
-                        }
+                        ]
 
                     },
 
 
-                    scales: {
+                    options: {
 
-                        y: {
+                        responsive: true,
 
-                            beginAtZero:
-                                true,
+                        maintainAspectRatio: false,
 
-                            ticks: {
 
-                                precision:
-                                    0
+                        plugins: {
 
-                            },
+                            legend: {
 
-                            grid: {
-
-                                color:
-                                    '#F1F5F9'
+                                display: false
 
                             }
 
                         },
 
 
-                        x: {
+                        scales: {
 
-                            grid: {
+                            y: {
 
-                                display:
-                                    false
+                                beginAtZero: true,
+
+                                ticks: {
+
+                                    precision: 0
+
+                                },
+
+                                grid: {
+
+                                    color: '#F1F5F9'
+
+                                }
+
+                            },
+
+
+                            x: {
+
+                                grid: {
+
+                                    display: false
+
+                                }
 
                             }
 
@@ -2803,130 +2624,118 @@
                     }
 
                 }
+            );
 
-            }
-        );
-
-    }
+        }
 
 
 
-    /* =============================================================
-       DOUGHNUT CHART
-    ============================================================= */
+        /* =============================================================
+           DOUGHNUT CHART
+        ============================================================= */
 
-    const canvasDoughnut =
-        document.getElementById(
-            'doughnutChart'
-        );
-
-
-    if (canvasDoughnut) {
-
-        const ctxDoughnut =
-            canvasDoughnut.getContext(
-                '2d'
+        const canvasDoughnut =
+            document.getElementById(
+                'doughnutChart'
             );
 
 
-        new Chart(
-            ctxDoughnut,
-            {
+        if (canvasDoughnut) {
 
-                type:
-                    'doughnut',
-
-
-                data: {
-
-                    labels: [
-
-                        'Sedang Berjalan',
-
-                        'Selesai'
-
-                    ],
+            const ctxDoughnut =
+                canvasDoughnut.getContext(
+                    '2d'
+                );
 
 
-                    datasets: [
+            new Chart(
+                ctxDoughnut, {
 
-                        {
-
-                            data: [
-
-                                {{ $jumlahMapenalinkBelumSelesai }},
-
-                                {{ $jumlahMapenalinkSelesai }}
-
-                            ],
+                    type: 'doughnut',
 
 
-                            backgroundColor: [
+                    data: {
 
-                                '#F59E0B',
+                        labels: [
 
-                                '#10B981'
+                            'Sedang Berjalan',
 
-                            ],
+                            'Selesai'
 
-
-                            borderWidth:
-                                0
-
-                        }
-
-                    ]
-
-                },
+                        ],
 
 
-                options: {
+                        datasets: [
 
-                    responsive:
-                        true,
+                            {
 
-                    maintainAspectRatio:
-                        false,
+                                data: [
+
+                                    {{ $jumlahMapenalinkBelumSelesai }},
+
+                                    {{ $jumlahMapenalinkSelesai }}
+
+                                ],
 
 
-                    plugins: {
+                                backgroundColor: [
 
-                        legend: {
+                                    '#F59E0B',
 
-                            position:
-                                'bottom',
+                                    '#10B981'
 
-                            labels: {
+                                ],
 
-                                boxWidth:
-                                    12,
 
-                                font: {
+                                borderWidth: 0
 
-                                    size:
-                                        11
+                            }
+
+                        ]
+
+                    },
+
+
+                    options: {
+
+                        responsive: true,
+
+                        maintainAspectRatio: false,
+
+
+                        plugins: {
+
+                            legend: {
+
+                                position: 'bottom',
+
+                                labels: {
+
+                                    boxWidth: 12,
+
+                                    font: {
+
+                                        size: 11
+
+                                    }
 
                                 }
 
                             }
 
-                        }
-
-                    },
+                        },
 
 
-                    cutout:
-                        '70%'
+                        cutout: '70%'
+
+                    }
 
                 }
 
-            }
+            );
 
-        );
-
-    }
-
-</script>
+        }
+    </script>
 
 
 </body>

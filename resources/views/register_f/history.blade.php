@@ -5,10 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         History Register F - SIKAM
@@ -26,14 +23,10 @@
          FONT AWESOME
     ========================================================== --}}
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
     <style>
-
         /* =========================================================
            LOGO
         ========================================================== */
@@ -57,12 +50,10 @@
             font-size: 2rem;
 
             box-shadow:
-                0 8px 20px rgba(
-                    37,
+                0 8px 20px rgba(37,
                     99,
                     235,
-                    0.25
-                );
+                    0.25);
 
         }
 
@@ -378,31 +369,28 @@
             color: #1d4ed8;
 
         }
-
     </style>
 
 </head>
 
 
-<body
-    class="
+<body class="
         bg-slate-100
         font-sans
         antialiased
         text-slate-800
-    "
->
+    ">
 
 
-<div class="flex min-h-screen">
+    <div class="flex min-h-screen">
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          SIDEBAR
     ========================================================== --}}
 
-    <aside
-        class="
+        <aside
+            class="
             w-64
             h-screen
             bg-slate-900
@@ -415,68 +403,63 @@
             sticky
             top-0
             overflow-hidden
-        "
-    >
+        ">
 
-        <div>
+            <div>
 
 
-            {{-- =================================================
+                {{-- =================================================
                  LOGO
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-center
                     px-1
                     py-3
                     mb-6
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         flex
                         items-center
                         gap-3
                         w-full
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             logo-dashboard
                             flex
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i class="fa-solid fa-shield-halved"></i>
+                            <i class="fa-solid fa-shield-halved"></i>
 
-                    </div>
+                        </div>
 
 
-                    <div>
+                        <div>
 
-                        <h2
-                            class="
+                            <h2
+                                class="
                                 text-white
                                 text-2xl
                                 font-extrabold
                                 leading-none
                                 tracking-tight
-                            "
-                        >
-                            SIKAM
-                        </h2>
+                            ">
+                                SIKAM
+                            </h2>
 
 
-                        <span
-                            class="
+                            <span
+                                class="
                                 block
                                 text-slate-300
                                 text-[7px]
@@ -484,31 +467,29 @@
                                 leading-[1.2]
                                 mt-1
                                 uppercase
-                            "
-                        >
-                            SISTEM INFORMASI KEAMANAN<br>
-                            DAN KETERTIBAN
-                        </span>
+                            ">
+                                SISTEM INFORMASI KEAMANAN<br>
+                                DAN KETERTIBAN
+                            </span>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
-
-            {{-- =================================================
+                {{-- =================================================
                  MENU
             ================================================== --}}
 
-            <nav class="space-y-1">
+                <nav class="space-y-1">
 
 
-                {{-- DASHBOARD --}}
+                    {{-- DASHBOARD --}}
 
-                <a
-                    href="{{ route('dashboard') }}"
-                    class="
+                    <a href="{{ route('dashboard') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -521,25 +502,22 @@
 
                         {{ request()->routeIs('dashboard')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+                        <i class="fa-solid fa-chart-pie w-5 text-center"></i>
 
-                    <span>
-                        Dashboard
-                    </span>
+                        <span>
+                            Dashboard
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- REGISTER F --}}
+                    {{-- REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.index') }}"
-                    class="
+                    <a href="{{ route('register-f.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -550,30 +528,27 @@
                         text-base
                         transition
 
-                        {{ request()->routeIs('register-f.index')
-                            || request()->routeIs('register-f.create')
-                            || request()->routeIs('register-f.edit')
-                            || request()->routeIs('register-f.show')
+                        {{ request()->routeIs('register-f.index') ||
+                        request()->routeIs('register-f.create') ||
+                        request()->routeIs('register-f.edit') ||
+                        request()->routeIs('register-f.show')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i class="fa-solid fa-file-shield w-5 text-center"></i>
+                        <i class="fa-solid fa-file-shield w-5 text-center"></i>
 
-                    <span>
-                        Register F
-                    </span>
+                        <span>
+                            Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY REGISTER F --}}
+                    {{-- HISTORY REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.history') }}"
-                    class="
+                    <a href="{{ route('register-f.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -584,28 +559,24 @@
                         text-base
                         transition
 
-                        {{ request()->routeIs('register-f.history')
-                            || request()->routeIs('register-f.history.show')
+                        {{ request()->routeIs('register-f.history') || request()->routeIs('register-f.history.show')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
+                        <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
 
-                    <span>
-                        History Register F
-                    </span>
+                        <span>
+                            History Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- MAPENALING --}}
+                    {{-- MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.index') }}"
-                    class="
+                    <a href="{{ route('mapenalink.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -616,29 +587,26 @@
                         text-base
                         transition
 
-                        {{ request()->routeIs('mapenalink.index')
-                            || request()->routeIs('mapenalink.create')
-                            || request()->routeIs('mapenalink.edit')
+                        {{ request()->routeIs('mapenalink.index') ||
+                        request()->routeIs('mapenalink.create') ||
+                        request()->routeIs('mapenalink.edit')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i class="fa-solid fa-user-group w-5 text-center"></i>
+                        <i class="fa-solid fa-user-group w-5 text-center"></i>
 
-                    <span>
-                        Mapenaling
-                    </span>
+                        <span>
+                            Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY MAPENALING --}}
+                    {{-- HISTORY MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.history') }}"
-                    class="
+                    <a href="{{ route('mapenalink.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -651,58 +619,53 @@
 
                         {{ request()->routeIs('mapenalink.history')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i class="fa-solid fa-box-archive w-5 text-center"></i>
+                        <i class="fa-solid fa-box-archive w-5 text-center"></i>
 
-                    <span>
-                        History Mapenaling
-                    </span>
+                        <span>
+                            History Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
-            </nav>
+                </nav>
 
-        </div>
+            </div>
 
 
-        {{-- =================================================
+            {{-- =================================================
              FOOTER SIDEBAR
         ================================================== --}}
 
-        <div
-            class="
+            <div
+                class="
                 border-t
                 border-slate-800
                 pt-5
                 px-2
-            "
-        >
+            ">
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-between
                     text-sm
-                "
-            >
+                ">
 
-                <span
-                    class="
+                    <span
+                        class="
                         text-slate-400
                         text-sm
-                    "
-                >
-                    Versi 2.0 Modern
-                </span>
+                    ">
+                        Versi 2.0 Modern
+                    </span>
 
 
-                <span
-                    class="
+                    <span
+                        class="
                         bg-emerald-500/10
                         text-emerald-400
                         text-xs
@@ -710,39 +673,37 @@
                         py-1.5
                         rounded-md
                         font-semibold
-                    "
-                >
-                    Online
-                </span>
+                    ">
+                        Online
+                    </span>
+
+                </div>
 
             </div>
 
-        </div>
-
-    </aside>
+        </aside>
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          MAIN
     ========================================================== --}}
 
-    <div
-        class="
+        <div
+            class="
             flex-1
             min-w-0
             flex
             flex-col
             overflow-x-hidden
-        "
-    >
+        ">
 
 
-        {{-- =====================================================
+            {{-- =====================================================
              HEADER
         ====================================================== --}}
 
-        <header
-            class="
+            <header
+                class="
                 bg-slate-900
                 border-b
                 border-slate-700
@@ -754,97 +715,87 @@
                 sticky
                 top-0
                 z-10
-            "
-        >
+            ">
 
-            <div>
+                <div>
 
-                <h1
-                    class="
+                    <h1
+                        class="
                         text-2xl
                         font-bold
                         text-white
-                    "
-                >
-                    History Register F
-                </h1>
+                    ">
+                        History Register F
+                    </h1>
 
 
-                <p
-                    class="
+                    <p
+                        class="
                         text-sm
                         text-slate-400
                         mt-0.5
-                    "
-                >
-                    Data Register F yang telah selesai
-                </p>
+                    ">
+                        Data Register F yang telah selesai
+                    </p>
 
-            </div>
-
-
-            @php
-
-                $hariIni =
-                    \Carbon\Carbon::now();
-
-            @endphp
+                </div>
 
 
-            <div
-                class="
-                    text-right
-                    hidden
-                    sm:block
-                "
-            >
+                @php
 
-                <strong
-                    class="
-                        block
-                        text-sm
-                        text-white
-                    "
-                >
-                    {{ $hariIni->translatedFormat('d F Y') }}
-                </strong>
+                    $hariIni = \Carbon\Carbon::now();
 
+                @endphp
 
-                <span
-                    class="
-                        block
-                        text-[11px]
-                        text-slate-400
-                    "
-                >
-                    {{ $hariIni->translatedFormat('l') }}
-                </span>
-
-            </div>
-
-        </header>
-
-
-        {{-- =====================================================
-             CONTENT
-        ====================================================== --}}
-
-        <main
-            class="
-                p-8
-                space-y-8
-            "
-        >
-
-
-            {{-- =================================================
-                 NOTIFIKASI
-            ================================================== --}}
-
-            @if(session('success'))
 
                 <div
                     class="
+                    text-right
+                    hidden
+                    sm:block
+                ">
+
+                    <strong
+                        class="
+                        block
+                        text-sm
+                        text-white
+                    ">
+                        {{ $hariIni->translatedFormat('d F Y') }}
+                    </strong>
+
+
+                    <span
+                        class="
+                        block
+                        text-[11px]
+                        text-slate-400
+                    ">
+                        {{ $hariIni->translatedFormat('l') }}
+                    </span>
+
+                </div>
+
+            </header>
+
+
+            {{-- =====================================================
+             CONTENT
+        ====================================================== --}}
+
+            <main class="
+                p-8
+                space-y-8
+            ">
+
+
+                {{-- =================================================
+                 NOTIFIKASI
+            ================================================== --}}
+
+                @if (session('success'))
+                    <div
+                        class="
                         bg-emerald-50
                         border
                         border-emerald-200
@@ -853,28 +804,24 @@
                         py-3
                         rounded-lg
                         text-sm
-                    "
-                >
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-circle-check
                             mr-2
-                        "
-                    ></i>
+                        "></i>
 
-                    {{ session('success') }}
+                        {{ session('success') }}
 
-                </div>
-
-            @endif
+                    </div>
+                @endif
 
 
-            @if(session('error'))
-
-                <div
-                    class="
+                @if (session('error'))
+                    <div
+                        class="
                         bg-red-50
                         border
                         border-red-200
@@ -883,378 +830,339 @@
                         py-3
                         rounded-lg
                         text-sm
-                    "
-                >
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-circle-exclamation
                             mr-2
-                        "
-                    ></i>
+                        "></i>
 
-                    {{ session('error') }}
+                        {{ session('error') }}
 
-                </div>
-
-            @endif
+                    </div>
+                @endif
 
 
-            {{-- =====================================================
+                {{-- =====================================================
                  STATISTIK
             ====================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     grid
                     grid-cols-1
                     md:grid-cols-2
                     lg:grid-cols-3
                     gap-6
-                "
-            >
+                ">
 
-                {{-- TOTAL HISTORY --}}
+                    {{-- TOTAL HISTORY --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         rounded-xl
                         p-5
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-start
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-xs
                                     uppercase
                                     font-bold
                                     tracking-wider
                                     text-slate-400
-                                "
-                            >
-                                History Register F
-                            </span>
+                                ">
+                                    History Register F
+                                </span>
 
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-3xl
                                     font-extrabold
                                     mt-1
-                                "
-                            >
-                                {{ number_format($total) }}
-                            </h2>
+                                ">
+                                    {{ number_format($total) }}
+                                </h2>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 p-2.5
                                 bg-blue-600
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <i
-                                class="
+                                <i
+                                    class="
                                     fa-solid
                                     fa-file-circle-check
                                     text-lg
-                                "
-                            ></i>
+                                "></i>
+
+                            </div>
 
                         </div>
 
-                    </div>
 
-
-                    <span
-                        class="
+                        <span
+                            class="
                             text-[11px]
                             text-slate-400
                             mt-3
                             block
-                        "
-                    >
-                        Seluruh Register F yang telah selesai
-                    </span>
+                        ">
+                            Seluruh Register F yang telah selesai
+                        </span>
 
-                </div>
+                    </div>
 
 
-                {{-- STATUS --}}
+                    {{-- STATUS --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         rounded-xl
                         p-5
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-start
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-xs
                                     uppercase
                                     font-bold
                                     tracking-wider
                                     text-slate-400
-                                "
-                            >
-                                Status Data
-                            </span>
+                                ">
+                                    Status Data
+                                </span>
 
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-lg
                                     font-extrabold
                                     mt-2
-                                "
-                            >
-                                Selesai
-                            </h2>
+                                ">
+                                    Selesai
+                                </h2>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 p-2.5
                                 bg-emerald-600
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <i
-                                class="
+                                <i
+                                    class="
                                     fa-solid
                                     fa-circle-check
                                     text-lg
-                                "
-                            ></i>
+                                "></i>
+
+                            </div>
 
                         </div>
 
-                    </div>
 
-
-                    <span
-                        class="
+                        <span
+                            class="
                             text-[11px]
                             text-emerald-400
                             mt-3
                             block
-                        "
-                    >
-                        Register F yang telah selesai
-                    </span>
+                        ">
+                            Register F yang telah selesai
+                        </span>
 
-                </div>
+                    </div>
 
 
-                {{-- ADMINISTRASI --}}
+                    {{-- ADMINISTRASI --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         rounded-xl
                         p-5
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             justify-between
                             items-start
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-xs
                                     uppercase
                                     font-bold
                                     tracking-wider
                                     text-slate-400
-                                "
-                            >
-                                Administrasi
-                            </span>
+                                ">
+                                    Administrasi
+                                </span>
 
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-lg
                                     font-extrabold
                                     mt-2
-                                "
-                            >
-                                History Register F
-                            </h2>
+                                ">
+                                    History Register F
+                                </h2>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 p-2.5
                                 bg-indigo-600
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <i
-                                class="
+                                <i
+                                    class="
                                     fa-solid
                                     fa-folder-open
                                     text-lg
-                                "
-                            ></i>
+                                "></i>
+
+                            </div>
 
                         </div>
 
-                    </div>
 
-
-                    <span
-                        class="
+                        <span
+                            class="
                             text-[11px]
                             text-slate-400
                             mt-3
                             block
-                        "
-                    >
-                        Arsip data pelanggaran WBP
-                    </span>
+                        ">
+                            Arsip data pelanggaran WBP
+                        </span>
+
+                    </div>
 
                 </div>
 
-            </div>
 
-
-            {{-- =====================================================
+                {{-- =====================================================
                  TABLE CARD
             ====================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     shadow-sm
                     border
                     border-slate-200
                     overflow-hidden
-                "
-            >
+                ">
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      TABLE HEADER
                 ================================================== --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         p-6
                         border-b
                         border-slate-100
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             flex
                             flex-col
                             lg:flex-row
                             lg:items-center
                             lg:justify-between
                             gap-4
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     font-bold
                                     text-slate-900
                                     text-lg
-                                "
-                            >
-                                History Register F
-                            </h2>
+                                ">
+                                    History Register F
+                                </h2>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-xs
                                     text-slate-500
                                     mt-1
-                                "
-                            >
-                                Daftar Register F yang telah selesai
-                            </p>
+                                ">
+                                    Daftar Register F yang telah selesai
+                                </p>
 
-                        </div>
+                            </div>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 flex-col
                                 sm:flex-row
                                 gap-3
-                            "
-                        >
+                            ">
 
-                            {{-- SEARCH --}}
+                                {{-- SEARCH --}}
 
-                            <form
-                                method="GET"
-                                action="{{ route('register-f.history') }}"
-                                class="relative"
-                            >
+                                <form method="GET" action="{{ route('register-f.history') }}" class="relative">
 
-                                <input
-                                    type="text"
-                                    name="search"
-                                    id="searchInput"
-                                    value="{{ $search ?? '' }}"
-                                    placeholder="Cari nama WBP..."
-                                    class="
+                                    <input type="text" name="search" id="searchInput" value="{{ $search ?? '' }}"
+                                        placeholder="Cari nama WBP..."
+                                        class="
                                         bg-slate-50
                                         border
                                         border-slate-200
@@ -1269,12 +1177,11 @@
                                         focus:ring-blue-500
                                         focus:border-blue-500
                                         w-64
-                                    "
-                                >
+                                    ">
 
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-magnifying-glass
                                         absolute
@@ -1282,17 +1189,15 @@
                                         top-3
                                         text-slate-400
                                         text-xs
-                                    "
-                                ></i>
+                                    "></i>
 
-                            </form>
+                                </form>
 
 
-                            {{-- KEMBALI REGISTER F AKTIF --}}
+                                {{-- KEMBALI REGISTER F AKTIF --}}
 
-                            <a
-                                href="{{ route('register-f.index') }}"
-                                class="
+                                <a href="{{ route('register-f.index') }}"
+                                    class="
                                     bg-blue-600
                                     hover:bg-blue-700
                                     text-white
@@ -1305,45 +1210,41 @@
                                     items-center
                                     justify-center
                                     gap-2
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-arrow-left"></i>
+                                    <i class="fa-solid fa-arrow-left"></i>
 
-                                Register F Aktif
+                                    Register F Aktif
 
-                            </a>
+                                </a>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
 
-
-                {{-- =================================================
+                    {{-- =================================================
                      TABLE
                 ================================================== --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         overflow-x-auto
                         table-scroll
-                    "
-                >
+                    ">
 
-                    <table
-                        id="registerTable"
-                        class="
+                        <table id="registerTable"
+                            class="
                             w-full
                             text-left
                             text-xs
                             text-slate-600
-                        "
-                    >
+                        ">
 
-                        <thead
-                            class="
+                            <thead
+                                class="
                                 bg-slate-50
                                 text-slate-700
                                 uppercase
@@ -1351,155 +1252,118 @@
                                 text-[10px]
                                 border-b
                                 border-slate-200
-                            "
-                        >
+                            ">
 
-                            <tr>
+                                <tr>
 
-                                <th class="p-4">
-                                    No
-                                </th>
+                                    <th class="p-4">
+                                        No
+                                    </th>
 
-                                <th class="p-4">
-                                    Nama WBP
-                                </th>
+                                    <th class="p-4">
+                                        Nama WBP
+                                    </th>
 
-                                <th class="p-4">
-                                    Jenis Pelanggaran
-                                </th>
+                                    <th class="p-4">
+                                        Jenis Pelanggaran
+                                    </th>
 
-                                <th class="p-4">
-                                    Kronologi Kejadian
-                                </th>
+                                    <th class="p-4">
+                                        Kronologi Kejadian
+                                    </th>
 
-                                <th class="p-4">
-                                    Tanggal Kejadian
-                                </th>
+                                    <th class="p-4">
+                                        Tanggal Kejadian
+                                    </th>
 
-                                <th class="p-4">
-                                    Hukuman Tata Tertib Dilaksanakan Dari Tanggal s/d Tanggal
-                                </th>
+                                    <th class="p-4">
+                                        Hukuman Tata Tertib Dilaksanakan Dari Tanggal s/d Tanggal
+                                    </th>
 
-                                <th class="p-4">
-                                    Selesai Register F
-                                </th>
+                                    <th class="p-4">
+                                        Selesai Register F
+                                    </th>
 
-                                <th class="p-4">
-                                    Status
-                                </th>
+                                    <th class="p-4">
+                                        Status
+                                    </th>
 
-                                <th class="p-4">
-                                    Keterangan
-                                </th>
+                                    <th class="p-4">
+                                        Keterangan
+                                    </th>
 
-                                <th class="p-4 text-center">
-                                    Aksi
-                                </th>
+                                    <th class="p-4 text-center">
+                                        Aksi
+                                    </th>
 
-                            </tr>
+                                </tr>
 
-                        </thead>
+                            </thead>
 
 
-                        <tbody
-                            class="
+                            <tbody
+                                class="
                                 divide-y
                                 divide-slate-200
-                            "
-                        >
+                            ">
 
-                            @forelse($history as $index => $row)
+                                @forelse($history as $index => $row)
 
-                                @php
+                                    @php
 
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | JENIS PELANGGARAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $jenis =
-                                        strtolower(
-                                            trim(
-                                                $row->jenis_pelanggaran ?? ''
-                                            )
-                                        );
+                                        $jenis = strtolower(trim($row->jenis_pelanggaran ?? ''));
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | DETEKSI DATA LAMA
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    if (
-                                        $jenis === ''
-                                        &&
-                                        !empty(
-                                            $row->hukuman_tata_tertib
-                                        )
-                                        &&
-                                        str_contains(
-                                            strtolower(
-                                                $row->hukuman_tata_tertib
-                                            ),
-                                            'tutupan sunyi'
-                                        )
-                                    ) {
+                                        if (
+                                            $jenis === '' &&
+                                            !empty($row->hukuman_tata_tertib) &&
+                                            str_contains(strtolower($row->hukuman_tata_tertib), 'tutupan sunyi')
+                                        ) {
+                                            $jenis = 'berat';
+                                        }
 
-                                        $jenis = 'berat';
-
-                                    }
-
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | TANGGAL DARI DATABASE
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $tanggalMulai =
-                                        !empty(
-                                            $row->tanggal_mulai_hukuman
-                                        )
-                                            ? \Carbon\Carbon::parse(
-                                                $row->tanggal_mulai_hukuman
-                                            )
+                                        $tanggalMulai = !empty($row->tanggal_mulai_hukuman)
+                                            ? \Carbon\Carbon::parse($row->tanggal_mulai_hukuman)
                                             : null;
 
-
-                                    $tanggalSelesaiHukuman =
-                                        !empty(
-                                            $row->tanggal_selesai_hukuman
-                                        )
-                                            ? \Carbon\Carbon::parse(
-                                                $row->tanggal_selesai_hukuman
-                                            )
+                                        $tanggalSelesaiHukuman = !empty($row->tanggal_selesai_hukuman)
+                                            ? \Carbon\Carbon::parse($row->tanggal_selesai_hukuman)
                                             : null;
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | ARRAY HUKUMAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $hukuman = [];
+                                        $hukuman = [];
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | TEKS HUKUMAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $teksHukuman =
-                                        trim(
-                                            $row->hukuman_tata_tertib ?? ''
-                                        );
+                                        $teksHukuman = trim($row->hukuman_tata_tertib ?? '');
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | PELANGGARAN BERAT
                                     |--------------------------------------------------------------------------
@@ -1513,119 +1377,70 @@
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    if (
-                                        str_contains(
-                                            $jenis,
-                                            'berat'
-                                        )
-                                        &&
-                                        $tanggalMulai
-                                    ) {
-
-                                        /*
+                                        if (str_contains($jenis, 'berat') && $tanggalMulai) {
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | HUKUMAN 1
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        $tutupanMulai =
-                                            $tanggalMulai->copy();
+                                            $tutupanMulai = $tanggalMulai->copy();
 
+                                            $tutupanSelesai = $tanggalMulai->copy()->addDays(11);
 
-                                        $tutupanSelesai =
-                                            $tanggalMulai
-                                                ->copy()
-                                                ->addDays(11);
+                                            $hukuman[] = [
+                                                'judul' => 'Tutupan sunyi selama 12 (dua belas) hari',
 
+                                                'mulai' => $tutupanMulai,
 
-                                        $hukuman[] = [
+                                                'selesai' => $tutupanSelesai,
 
-                                            'judul' =>
-                                                'Tutupan sunyi selama 12 (dua belas) hari',
+                                                'tipe' => 'tutupan',
+                                            ];
 
-                                            'mulai' =>
-                                                $tutupanMulai,
-
-                                            'selesai' =>
-                                                $tutupanSelesai,
-
-                                            'tipe' =>
-                                                'tutupan',
-
-                                        ];
-
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | HUKUMAN 2
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        $laranganMulai =
-                                            $tutupanSelesai
-                                                ->copy()
-                                                ->addDay();
+                                            $laranganMulai = $tutupanSelesai->copy()->addDay();
 
+                                            $laranganSelesai = $laranganMulai->copy()->addDays(11);
 
-                                        $laranganSelesai =
-                                            $laranganMulai
-                                                ->copy()
-                                                ->addDays(11);
+                                            $hukuman[] = [
+                                                'judul' =>
+                                                    'Tidak diperbolehkan wartel, menerima kunjungan, dan belanja koperasi selama 12 (dua belas) hari',
 
+                                                'mulai' => $laranganMulai,
 
-                                        $hukuman[] = [
+                                                'selesai' => $laranganSelesai,
 
-                                            'judul' =>
-                                                'Tidak diperbolehkan wartel, menerima kunjungan, dan belanja koperasi selama 12 (dua belas) hari',
+                                                'tipe' => 'larangan',
+                                            ];
 
-                                            'mulai' =>
-                                                $laranganMulai,
-
-                                            'selesai' =>
-                                                $laranganSelesai,
-
-                                            'tipe' =>
-                                                'larangan',
-
-                                        ];
-
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | HUKUMAN 3
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        $kebersihanMulai =
-                                            $laranganMulai->copy();
+                                            $kebersihanMulai = $laranganMulai->copy();
 
+                                            $kebersihanSelesai = $kebersihanMulai->copy()->addDays(29);
 
-                                        $kebersihanSelesai =
-                                            $kebersihanMulai
-                                                ->copy()
-                                                ->addDays(29);
+                                            $hukuman[] = [
+                                                'judul' =>
+                                                    'Melaksanakan pembinaan kebersihan selama 30 (tiga puluh) hari serta tetap mengikuti kegiatan pembinaan',
 
+                                                'mulai' => $kebersihanMulai,
 
-                                        $hukuman[] = [
+                                                'selesai' => $kebersihanSelesai,
 
-                                            'judul' =>
-                                                'Melaksanakan pembinaan kebersihan selama 30 (tiga puluh) hari serta tetap mengikuti kegiatan pembinaan',
-
-                                            'mulai' =>
-                                                $kebersihanMulai,
-
-                                            'selesai' =>
-                                                $kebersihanSelesai,
-
-                                            'tipe' =>
-                                                'kebersihan',
-
-                                        ];
-
-                                    }
-
-
-                                    /*
+                                                'tipe' => 'kebersihan',
+                                            ];
+                                        }
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | PELANGGARAN SEDANG / RINGAN
                                     |--------------------------------------------------------------------------
@@ -1637,13 +1452,10 @@
                                     | dibuat menjadi item terpisah.
                                     |
                                     |--------------------------------------------------------------------------
-                                    */
-
-                                    elseif (
-                                        $teksHukuman !== ''
-                                    ) {
-
-                                        /*
+                                    */ elseif (
+                                            $teksHukuman !== ''
+                                        ) {
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | DETEKSI POLA:
                                         |
@@ -1652,19 +1464,16 @@
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        $polaKebersihan =
-                                            '/
+                                            $polaKebersihan = '/
                                                 (melaksanakan\s+pembinaan\s+kebersihan.*?)
-                                                (?=
+(?=
                                                     \b(?:TIDAK\s+DIPERBOLEHKAN|tidak\s+diperbolehkan)
                                                     |
                                                     $
                                                 )
                                             /isx';
 
-
-                                        $polaLarangan =
-                                            '/
+                                            $polaLarangan = '/
                                                 (
                                                     (?:TIDAK\s+DIPERBOLEHKAN|tidak\s+diperbolehkan)
                                                     .*?
@@ -1676,139 +1485,89 @@
                                                 )
                                             /isx';
 
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | AMBIL PEMBINAAN KEBERSIHAN
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        preg_match(
-                                            $polaKebersihan,
-                                            $teksHukuman,
-                                            $hasilKebersihan
-                                        );
+                                            preg_match($polaKebersihan, $teksHukuman, $hasilKebersihan);
 
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | AMBIL LARANGAN
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        preg_match(
-                                            $polaLarangan,
-                                            $teksHukuman,
-                                            $hasilLarangan
-                                        );
+                                            preg_match($polaLarangan, $teksHukuman, $hasilLarangan);
 
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | CEK TANGGAL PADA HUKUMAN KEBERSIHAN
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        $tanggalKebersihan =
-                                            [];
+                                            $tanggalKebersihan = [];
 
-                                        if (
-                                            !empty(
-                                                $hasilKebersihan[1]
-                                            )
-                                        ) {
-
-                                            preg_match_all(
-                                                '/
+                                            if (!empty($hasilKebersihan[1])) {
+                                                preg_match_all(
+                                                    '/
                                                     (\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})
                                                     \s*
                                                     s\/d
                                                     \s*
                                                     (\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})
                                                 /ix',
-                                                $hasilKebersihan[1],
-                                                $tanggalKebersihan
-                                            );
+                                                    $hasilKebersihan[1],
+                                                    $tanggalKebersihan,
+                                                );
+                                            }
 
-                                        }
-
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | CEK TANGGAL PADA HUKUMAN LARANGAN
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        $tanggalLarangan =
-                                            [];
+                                            $tanggalLarangan = [];
 
-                                        if (
-                                            !empty(
-                                                $hasilLarangan[1]
-                                            )
-                                        ) {
-
-                                            preg_match_all(
-                                                '/
+                                            if (!empty($hasilLarangan[1])) {
+                                                preg_match_all(
+                                                    '/
                                                     (\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})
                                                     \s*
                                                     s\/d
                                                     \s*
                                                     (\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})
                                                 /ix',
-                                                $hasilLarangan[1],
-                                                $tanggalLarangan
-                                            );
+                                                    $hasilLarangan[1],
+                                                    $tanggalLarangan,
+                                                );
+                                            }
 
-                                        }
-
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | HUKUMAN KEBERSIHAN
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        if (
-                                            !empty(
-                                                $hasilKebersihan[1]
-                                            )
-                                            &&
-                                            !empty(
-                                                $tanggalKebersihan[1][0]
-                                            )
-                                            &&
-                                            !empty(
-                                                $tanggalKebersihan[2][0]
-                                            )
-                                        ) {
-
-                                            try {
-
-                                                $mulaiKebersihan =
-                                                    \Carbon\Carbon::createFromFormat(
+                                            if (
+                                                !empty($hasilKebersihan[1]) &&
+                                                !empty($tanggalKebersihan[1][0]) &&
+                                                !empty($tanggalKebersihan[2][0])
+                                            ) {
+                                                try {
+                                                    $mulaiKebersihan = \Carbon\Carbon::createFromFormat(
                                                         'd/m/Y',
-                                                        str_replace(
-                                                            '-',
-                                                            '/',
-                                                            $tanggalKebersihan[1][0]
-                                                        )
+                                                        str_replace('-', '/', $tanggalKebersihan[1][0]),
                                                     );
 
-
-                                                $selesaiKebersihan =
-                                                    \Carbon\Carbon::createFromFormat(
+                                                    $selesaiKebersihan = \Carbon\Carbon::createFromFormat(
                                                         'd/m/Y',
-                                                        str_replace(
-                                                            '-',
-                                                            '/',
-                                                            $tanggalKebersihan[2][0]
-                                                        )
+                                                        str_replace('-', '/', $tanggalKebersihan[2][0]),
                                                     );
 
-
-                                                $judulKebersihan =
-                                                    trim(
+                                                    $judulKebersihan = trim(
                                                         preg_replace(
                                                             '/
                                                                 \s*
@@ -1819,115 +1578,71 @@
                                                                 (?=\.|\s*$)
                                                             /ix',
                                                             '',
-                                                            $hasilKebersihan[1]
-                                                        )
+                                                            $hasilKebersihan[1],
+                                                        ),
                                                     );
 
-
-                                                /*
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | BERSIHKAN TITIK DI AKHIR
                                                 |--------------------------------------------------------------------------
                                                 */
 
-                                                $judulKebersihan =
-                                                    trim(
-                                                        $judulKebersihan,
-                                                        " \t\n\r\0\x0B."
-                                                    );
+                                                    $judulKebersihan = trim($judulKebersihan, " \t\n\r\0\x0B.");
 
-
-                                                /*
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | TAMBAHKAN HUKUMAN KEBERSIHAN
                                                 |--------------------------------------------------------------------------
                                                 */
 
-                                                $hukuman[] = [
+                                                    $hukuman[] = [
+                                                        'judul' => $judulKebersihan,
 
-                                                    'judul' =>
-                                                        $judulKebersihan,
+                                                        'mulai' => $mulaiKebersihan,
 
-                                                    'mulai' =>
-                                                        $mulaiKebersihan,
+                                                        'selesai' => $selesaiKebersihan,
 
-                                                    'selesai' =>
-                                                        $selesaiKebersihan,
-
-                                                    'tipe' =>
-                                                        'kebersihan',
-
-                                                ];
-
-                                            }
-
-                                            catch (
-                                                \Exception $e
-                                            ) {
-
-                                                /*
+                                                        'tipe' => 'kebersihan',
+                                                    ];
+                                                } catch (\Exception $e) {
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | JIKA FORMAT TANGGAL TIDAK SESUAI
                                                 |--------------------------------------------------------------------------
                                                 */
-
+                                                }
                                             }
 
-                                        }
-
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | HUKUMAN LARANGAN
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        if (
-                                            !empty(
-                                                $hasilLarangan[1]
-                                            )
-                                            &&
-                                            !empty(
-                                                $tanggalLarangan[1][0]
-                                            )
-                                            &&
-                                            !empty(
-                                                $tanggalLarangan[2][0]
-                                            )
-                                        ) {
-
-                                            try {
-
-                                                $mulaiLarangan =
-                                                    \Carbon\Carbon::createFromFormat(
+                                            if (
+                                                !empty($hasilLarangan[1]) &&
+                                                !empty($tanggalLarangan[1][0]) &&
+                                                !empty($tanggalLarangan[2][0])
+                                            ) {
+                                                try {
+                                                    $mulaiLarangan = \Carbon\Carbon::createFromFormat(
                                                         'd/m/Y',
-                                                        str_replace(
-                                                            '-',
-                                                            '/',
-                                                            $tanggalLarangan[1][0]
-                                                        )
+                                                        str_replace('-', '/', $tanggalLarangan[1][0]),
                                                     );
 
-
-                                                $selesaiLarangan =
-                                                    \Carbon\Carbon::createFromFormat(
+                                                    $selesaiLarangan = \Carbon\Carbon::createFromFormat(
                                                         'd/m/Y',
-                                                        str_replace(
-                                                            '-',
-                                                            '/',
-                                                            $tanggalLarangan[2][0]
-                                                        )
+                                                        str_replace('-', '/', $tanggalLarangan[2][0]),
                                                     );
 
-
-                                                /*
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | JUDUL LARANGAN
                                                 |--------------------------------------------------------------------------
                                                 */
 
-                                                $judulLarangan =
-                                                    trim(
+                                                    $judulLarangan = trim(
                                                         preg_replace(
                                                             '/
                                                                 \s*
@@ -1940,19 +1655,17 @@
                                                                 )
                                                             /ix',
                                                             '',
-                                                            $hasilLarangan[1]
-                                                        )
+                                                            $hasilLarangan[1],
+                                                        ),
                                                     );
 
-
-                                                /*
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | HAPUS BAGIAN TANGGAL
                                                 |--------------------------------------------------------------------------
                                                 */
 
-                                                $judulLarangan =
-                                                    preg_replace(
+                                                    $judulLarangan = preg_replace(
                                                         '/
                                                             \s*
                                                             terhitung\s+mulai\s+tanggal
@@ -1962,63 +1675,42 @@
                                                             (?=\.|\s*$)
                                                         /ix',
                                                         '',
-                                                        $judulLarangan
+                                                        $judulLarangan,
                                                     );
 
-
-                                                /*
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | BERSIHKAN TEKS
                                                 |--------------------------------------------------------------------------
                                                 */
 
-                                                $judulLarangan =
-                                                    trim(
-                                                        $judulLarangan,
-                                                        " \t\n\r\0\x0B."
-                                                    );
+                                                    $judulLarangan = trim($judulLarangan, " \t\n\r\0\x0B.");
 
-
-                                                /*
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | TAMBAHKAN HUKUMAN LARANGAN
                                                 |--------------------------------------------------------------------------
                                                 */
 
-                                                $hukuman[] = [
+                                                    $hukuman[] = [
+                                                        'judul' => $judulLarangan,
 
-                                                    'judul' =>
-                                                        $judulLarangan,
+                                                        'mulai' => $mulaiLarangan,
 
-                                                    'mulai' =>
-                                                        $mulaiLarangan,
+                                                        'selesai' => $selesaiLarangan,
 
-                                                    'selesai' =>
-                                                        $selesaiLarangan,
-
-                                                    'tipe' =>
-                                                        'larangan',
-
-                                                ];
-
-                                            }
-
-                                            catch (
-                                                \Exception $e
-                                            ) {
-
-                                                /*
+                                                        'tipe' => 'larangan',
+                                                    ];
+                                                } catch (\Exception $e) {
+                                                    /*
                                                 |--------------------------------------------------------------------------
                                                 | JIKA FORMAT TANGGAL TIDAK SESUAI
                                                 |--------------------------------------------------------------------------
                                                 */
-
+                                                }
                                             }
 
-                                        }
-
-
-                                        /*
+                                            /*
                                         |--------------------------------------------------------------------------
                                         | FALLBACK
                                         |--------------------------------------------------------------------------
@@ -2030,192 +1722,117 @@
                                         |--------------------------------------------------------------------------
                                         */
 
-                                        if (
-                                            count($hukuman) === 0
-                                            &&
-                                            $tanggalMulai
-                                            &&
-                                            $tanggalSelesaiHukuman
-                                        ) {
+                                            if (count($hukuman) === 0 && $tanggalMulai && $tanggalSelesaiHukuman) {
+                                                $hukuman[] = [
+                                                    'judul' => $teksHukuman,
 
-                                            $hukuman[] = [
+                                                    'mulai' => $tanggalMulai,
 
-                                                'judul' =>
-                                                    $teksHukuman,
+                                                    'selesai' => $tanggalSelesaiHukuman,
 
-                                                'mulai' =>
-                                                    $tanggalMulai,
-
-                                                'selesai' =>
-                                                    $tanggalSelesaiHukuman,
-
-                                                'tipe' =>
-                                                    'default',
-
-                                            ];
-
+                                                    'tipe' => 'default',
+                                                ];
+                                            }
                                         }
 
-                                    }
-
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | FALLBACK PALING AKHIR
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    if (
-                                        count($hukuman) === 0
-                                        &&
-                                        $tanggalMulai
-                                        &&
-                                        $tanggalSelesaiHukuman
-                                    ) {
-
-                                        $hukuman[] = [
-
-                                            'judul' =>
-                                                !empty(
-                                                    $row->hukuman_tata_tertib
-                                                )
+                                        if (count($hukuman) === 0 && $tanggalMulai && $tanggalSelesaiHukuman) {
+                                            $hukuman[] = [
+                                                'judul' => !empty($row->hukuman_tata_tertib)
                                                     ? $row->hukuman_tata_tertib
                                                     : 'Hukuman tata tertib',
 
-                                            'mulai' =>
-                                                $tanggalMulai,
+                                                'mulai' => $tanggalMulai,
 
-                                            'selesai' =>
-                                                $tanggalSelesaiHukuman,
+                                                'selesai' => $tanggalSelesaiHukuman,
 
-                                            'tipe' =>
-                                                'default',
+                                                'tipe' => 'default',
+                                            ];
+                                        }
 
-                                        ];
-
-                                    }
-
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | SELESAI REGISTER F
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $tanggalSelesaiRegister =
-                                        !empty(
-                                            $row->tanggal_selesai_register_f
-                                        )
-                                            ? \Carbon\Carbon::parse(
-                                                $row->tanggal_selesai_register_f
-                                            )
+                                        $tanggalSelesaiRegister = !empty($row->tanggal_selesai_register_f)
+                                            ? \Carbon\Carbon::parse($row->tanggal_selesai_register_f)
                                             : null;
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | BADGE JENIS PELANGGARAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    if (
-                                        str_contains(
-                                            $jenis,
-                                            'berat'
-                                        )
-                                    ) {
+                                        if (str_contains($jenis, 'berat')) {
+                                            $badgeClass = 'badge-berat';
 
-                                        $badgeClass =
-                                            'badge-berat';
+                                            $iconJenis = 'fa-triangle-exclamation';
 
-                                        $iconJenis =
-                                            'fa-triangle-exclamation';
+                                            $labelJenis = 'Pelanggaran Berat';
+                                        } elseif (str_contains($jenis, 'sedang')) {
+                                            $badgeClass = 'badge-sedang';
 
-                                        $labelJenis =
-                                            'Pelanggaran Berat';
+                                            $iconJenis = 'fa-scale-balanced';
 
-                                    }
+                                            $labelJenis = 'Pelanggaran Sedang';
+                                        } else {
+                                            $badgeClass = 'badge-ringan';
 
-                                    elseif (
-                                        str_contains(
-                                            $jenis,
-                                            'sedang'
-                                        )
-                                    ) {
+                                            $iconJenis = 'fa-circle-info';
 
-                                        $badgeClass =
-                                            'badge-sedang';
-
-                                        $iconJenis =
-                                            'fa-scale-balanced';
-
-                                        $labelJenis =
-                                            'Pelanggaran Sedang';
-
-                                    }
-
-                                    else {
-
-                                        $badgeClass =
-                                            'badge-ringan';
-
-                                        $iconJenis =
-                                            'fa-circle-info';
-
-                                        $labelJenis =
-                                            'Pelanggaran Ringan';
-
-                                    }
-
-                                @endphp
+                                            $labelJenis = 'Pelanggaran Ringan';
+                                        }
+                                    @endphp
 
 
-                                {{-- =================================================
+                                    {{-- =================================================
                                      BARIS DATA
                                 ================================================== --}}
 
-                                <tr
-                                    class="
-                                        {{ $index % 2 === 0
-                                            ? 'bg-white'
-                                            : 'bg-slate-50'
-                                        }}
+                                    <tr
+                                        class="
+                                        {{ $index % 2 === 0 ? 'bg-white' : 'bg-slate-50' }}
 
                                         hover:bg-slate-100
                                         transition
-                                    "
-                                >
+                                    ">
 
 
-                                    {{-- NO --}}
+                                        {{-- NO --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             font-bold
                                             text-slate-800
-                                        "
-                                    >
+                                        ">
 
-                                        {{ ($history->firstItem() ?? 1) + $index }}
+                                            {{ ($history->firstItem() ?? 1) + $index }}
 
-                                    </td>
+                                        </td>
 
 
-                                    {{-- NAMA WBP --}}
+                                        {{-- NAMA WBP --}}
 
-                                    <td class="p-4">
-
-                                        <div
-                                            class="
-                                                flex
-                                                items-center
-                                                gap-3
-                                            "
-                                        >
+                                        <td class="p-4">
 
                                             <div
                                                 class="
+                                                flex
+                                                items-center
+                                                gap-3
+                                            ">
+
+                                                <div
+                                                    class="
                                                     w-8
                                                     h-8
                                                     rounded-lg
@@ -2225,43 +1842,40 @@
                                                     items-center
                                                     justify-center
                                                     flex-shrink-0
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-user
                                                         text-xs
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                            </div>
+                                                </div>
 
 
-                                            <p
-                                                class="
+                                                <p
+                                                    class="
                                                     nama
                                                     font-semibold
                                                     text-slate-900
-                                                "
-                                            >
+                                                ">
 
-                                                {{ $row->nama_wbp ?? '-' }}
+                                                    {{ $row->nama_wbp ?? '-' }}
 
-                                            </p>
+                                                </p>
 
-                                        </div>
+                                            </div>
 
-                                    </td>
+                                        </td>
 
 
-                                    {{-- JENIS PELANGGARAN --}}
+                                        {{-- JENIS PELANGGARAN --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        <span
-                                            class="
+                                            <span
+                                                class="
                                                 inline-flex
                                                 items-center
                                                 gap-1.5
@@ -2271,396 +1885,298 @@
                                                 text-[10px]
                                                 font-bold
                                                 {{ $badgeClass }}
-                                            "
-                                        >
+                                            ">
 
-                                            <i
-                                                class="
+                                                <i
+                                                    class="
                                                     fa-solid
                                                     {{ $iconJenis }}
-                                                "
-                                            ></i>
+                                                "></i>
 
-                                            {{ $labelJenis }}
+                                                {{ $labelJenis }}
 
-                                        </span>
+                                            </span>
 
-                                    </td>
+                                        </td>
 
 
-                                    {{-- KRONOLOGI --}}
+                                        {{-- KRONOLOGI --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             kronologi-cell
-                                        "
-                                    >
+                                        ">
 
-                                        @if(
-                                            !empty(
-                                                $row->kronologi
-                                            )
-                                        )
+                                            @if (!empty($row->kronologi))
+                                                {!! nl2br(e($row->kronologi)) !!}
+                                            @else
+                                                -
+                                            @endif
 
-                                            {!! nl2br(
-                                                e(
-                                                    $row->kronologi
-                                                )
-                                            ) !!}
-
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- TANGGAL KEJADIAN --}}
+                                        {{-- TANGGAL KEJADIAN --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        @if(
-                                            $row->tanggal_kejadian
-                                        )
+                                            @if ($row->tanggal_kejadian)
+                                                {{ \Carbon\Carbon::parse($row->tanggal_kejadian)->format('d/m/Y') }}
+                                            @else
+                                                -
+                                            @endif
 
-                                            {{ \Carbon\Carbon::parse(
-                                                $row->tanggal_kejadian
-                                            )->format('d/m/Y') }}
-
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- =================================================
+                                        {{-- =================================================
                                          HUKUMAN
                                     ================================================== --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             hukuman-cell
-                                        "
-                                    >
+                                        ">
 
-                                        @if(
-                                            count($hukuman) > 0
-                                        )
+                                            @if (count($hukuman) > 0)
+                                                @foreach ($hukuman as $item)
+                                                    @php
 
-
-                                            @foreach(
-                                                $hukuman
-                                                as $item
-                                            )
-
-                                                @php
-
-                                                    /*
+                                                        /*
                                                     |--------------------------------------------------------------------------
                                                     | WARNA DAN IKON BERDASARKAN TIPE
                                                     |--------------------------------------------------------------------------
                                                     */
 
-                                                    if (
-                                                        ($item['tipe'] ?? '') === 'tutupan'
-                                                    ) {
+                                                        if (($item['tipe'] ?? '') === 'tutupan') {
+                                                            $warnaHukuman = 'hukuman-tutupan';
 
-                                                        $warnaHukuman =
-                                                            'hukuman-tutupan';
+                                                            $iconHukuman = 'fa-door-closed';
 
-                                                        $iconHukuman =
-                                                            'fa-door-closed';
+                                                            $boxHukuman = 'tutupan-box';
+                                                        } elseif (($item['tipe'] ?? '') === 'larangan') {
+                                                            $warnaHukuman = 'hukuman-larangan';
 
-                                                        $boxHukuman =
-                                                            'tutupan-box';
+                                                            $iconHukuman = 'fa-ban';
 
-                                                    }
+                                                            $boxHukuman = 'larangan-box';
+                                                        } elseif (($item['tipe'] ?? '') === 'kebersihan') {
+                                                            $warnaHukuman = 'hukuman-kebersihan';
 
-                                                    elseif (
-                                                        ($item['tipe'] ?? '') === 'larangan'
-                                                    ) {
+                                                            $iconHukuman = 'fa-broom';
 
-                                                        $warnaHukuman =
-                                                            'hukuman-larangan';
+                                                            $boxHukuman = 'kebersihan-box';
+                                                        } else {
+                                                            $warnaHukuman = 'hukuman-default';
 
-                                                        $iconHukuman =
-                                                            'fa-ban';
+                                                            $iconHukuman = 'fa-circle-info';
 
-                                                        $boxHukuman =
-                                                            'larangan-box';
-
-                                                    }
-
-                                                    elseif (
-                                                        ($item['tipe'] ?? '') === 'kebersihan'
-                                                    ) {
-
-                                                        $warnaHukuman =
-                                                            'hukuman-kebersihan';
-
-                                                        $iconHukuman =
-                                                            'fa-broom';
-
-                                                        $boxHukuman =
-                                                            'kebersihan-box';
-
-                                                    }
-
-                                                    else {
-
-                                                        $warnaHukuman =
-                                                            'hukuman-default';
-
-                                                        $iconHukuman =
-                                                            'fa-circle-info';
-
-                                                        $boxHukuman =
-                                                            'default-box';
-
-                                                    }
-
-                                                @endphp
+                                                            $boxHukuman = 'default-box';
+                                                        }
+                                                    @endphp
 
 
-                                                {{-- =================================================
+                                                    {{-- =================================================
                                                      SATU KOTAK UNTUK SATU HUKUMAN
                                                 ================================================== --}}
 
-                                                <div
-                                                    class="
-                                                        hukuman-item
-                                                        {{ $boxHukuman }}
-                                                    "
-                                                >
-
-                                                    {{-- JUDUL --}}
-
                                                     <div
                                                         class="
+                                                        hukuman-item
+                                                        {{ $boxHukuman }}
+                                                    ">
+
+                                                        {{-- JUDUL --}}
+
+                                                        <div
+                                                            class="
                                                             hukuman-judul
                                                             {{ $warnaHukuman }}
-                                                        "
-                                                    >
+                                                        ">
 
-                                                        <i
-                                                            class="
+                                                            <i
+                                                                class="
                                                                 fa-solid
                                                                 {{ $iconHukuman }}
                                                                 hukuman-icon
-                                                            "
-                                                        ></i>
+                                                            "></i>
 
 
-                                                        <span>
-                                                            {{ $item['judul'] }}
+                                                            <span>
+                                                                {{ $item['judul'] }}
+                                                            </span>
+
+                                                        </div>
+
+
+                                                        {{-- TANGGAL --}}
+
+                                                        <div
+                                                            class="
+                                                            hukuman-tanggal
+                                                        ">
+
+                                                            {{ $item['mulai']->format('d/m/Y') }}
+
+                                                            <span
+                                                                class="
+                                                                text-slate-400
+                                                                mx-1
+                                                            ">
+                                                                s/d
+                                                            </span>
+
+                                                            {{ $item['selesai']->format('d/m/Y') }}
+
+                                                            <span
+                                                                class="
+                                                                text-slate-400
+                                                                ml-1
+                                                            ">
+                                                                ({{ $item['mulai']->diffInDays($item['selesai']) + 1 }}
+                                                                hari)
+                                                            </span>
+
+                                                        </div>
+
+
+                                                        {{-- STATUS --}}
+
+                                                        <span
+                                                            class="
+                                                            status-hukuman
+                                                            status-selesai
+                                                        ">
+
+                                                            <i
+                                                                class="
+                                                                fa-solid
+                                                                fa-circle-check
+                                                            "></i>
+
+                                                            Selesai
+
                                                         </span>
 
                                                     </div>
+                                                @endforeach
+                                            @else
+                                                {{-- =================================================
+                                                 JIKA TIDAK ADA DATA TERPISAH
+                                            ================================================== --}}
 
-
-                                                    {{-- TANGGAL --}}
+                                                <div
+                                                    class="
+                                                    hukuman-item
+                                                    default-box
+                                                ">
 
                                                     <div
                                                         class="
-                                                            hukuman-tanggal
-                                                        "
-                                                    >
+                                                        hukuman-judul
+                                                        hukuman-default
+                                                    ">
 
-                                                        {{ $item['mulai']->format('d/m/Y') }}
-
-                                                        <span
+                                                        <i
                                                             class="
-                                                                text-slate-400
-                                                                mx-1
-                                                            "
-                                                        >
-                                                            s/d
-                                                        </span>
+                                                            fa-solid
+                                                            fa-circle-info
+                                                            hukuman-icon
+                                                        "></i>
 
-                                                        {{ $item['selesai']->format('d/m/Y') }}
-
-                                                        <span
-                                                            class="
-                                                                text-slate-400
-                                                                ml-1
-                                                            "
-                                                        >
-                                                            ({{ $item['mulai']->diffInDays($item['selesai']) + 1 }} hari)
+                                                        <span>
+                                                            {{ $row->hukuman_tata_tertib ?? 'Hukuman tata tertib' }}
                                                         </span>
 
                                                     </div>
 
 
-                                                    {{-- STATUS --}}
+                                                    @if ($tanggalMulai && $tanggalSelesaiHukuman)
+                                                        <div
+                                                            class="
+                                                            hukuman-tanggal
+                                                        ">
+
+                                                            {{ $tanggalMulai->format('d/m/Y') }}
+
+                                                            <span
+                                                                class="
+                                                                text-slate-400
+                                                                mx-1
+                                                            ">
+                                                                s/d
+                                                            </span>
+
+                                                            {{ $tanggalSelesaiHukuman->format('d/m/Y') }}
+
+                                                            <span
+                                                                class="
+                                                                text-slate-400
+                                                                ml-1
+                                                            ">
+                                                                ({{ $tanggalMulai->diffInDays($tanggalSelesaiHukuman) + 1 }}
+                                                                hari)
+                                                            </span>
+
+                                                        </div>
+                                                    @endif
+
 
                                                     <span
                                                         class="
-                                                            status-hukuman
-                                                            status-selesai
-                                                        "
-                                                    >
+                                                        status-hukuman
+                                                        status-selesai
+                                                    ">
 
                                                         <i
                                                             class="
-                                                                fa-solid
-                                                                fa-circle-check
-                                                            "
-                                                        ></i>
+                                                            fa-solid
+                                                            fa-circle-check
+                                                        "></i>
 
                                                         Selesai
 
                                                     </span>
 
                                                 </div>
+                                            @endif
 
-                                            @endforeach
-
-
-                                        @else
+                                        </td>
 
 
-                                            {{-- =================================================
-                                                 JIKA TIDAK ADA DATA TERPISAH
-                                            ================================================== --}}
-
-                                            <div
-                                                class="
-                                                    hukuman-item
-                                                    default-box
-                                                "
-                                            >
-
-                                                <div
-                                                    class="
-                                                        hukuman-judul
-                                                        hukuman-default
-                                                    "
-                                                >
-
-                                                    <i
-                                                        class="
-                                                            fa-solid
-                                                            fa-circle-info
-                                                            hukuman-icon
-                                                        "
-                                                    ></i>
-
-                                                    <span>
-                                                        {{ $row->hukuman_tata_tertib ?? 'Hukuman tata tertib' }}
-                                                    </span>
-
-                                                </div>
-
-
-                                                @if(
-                                                    $tanggalMulai
-                                                    &&
-                                                    $tanggalSelesaiHukuman
-                                                )
-
-                                                    <div
-                                                        class="
-                                                            hukuman-tanggal
-                                                        "
-                                                    >
-
-                                                        {{ $tanggalMulai->format('d/m/Y') }}
-
-                                                        <span
-                                                            class="
-                                                                text-slate-400
-                                                                mx-1
-                                                            "
-                                                        >
-                                                            s/d
-                                                        </span>
-
-                                                        {{ $tanggalSelesaiHukuman->format('d/m/Y') }}
-
-                                                        <span
-                                                            class="
-                                                                text-slate-400
-                                                                ml-1
-                                                            "
-                                                        >
-                                                            ({{ $tanggalMulai->diffInDays($tanggalSelesaiHukuman) + 1 }} hari)
-                                                        </span>
-
-                                                    </div>
-
-                                                @endif
-
-
-                                                <span
-                                                    class="
-                                                        status-hukuman
-                                                        status-selesai
-                                                    "
-                                                >
-
-                                                    <i
-                                                        class="
-                                                            fa-solid
-                                                            fa-circle-check
-                                                        "
-                                                    ></i>
-
-                                                    Selesai
-
-                                                </span>
-
-                                            </div>
-
-                                        @endif
-
-                                    </td>
-
-
-                                    {{-- =================================================
+                                        {{-- =================================================
                                          SELESAI REGISTER F
                                     ================================================== --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        @if(
-                                            $tanggalSelesaiRegister
-                                        )
-
-                                            <div
-                                                class="
+                                            @if ($tanggalSelesaiRegister)
+                                                <div
+                                                    class="
                                                     font-bold
                                                     text-slate-800
-                                                "
-                                            >
+                                                ">
 
-                                                {{ $tanggalSelesaiRegister->format('d/m/Y') }}
+                                                    {{ $tanggalSelesaiRegister->format('d/m/Y') }}
 
-                                            </div>
+                                                </div>
+                                            @else
+                                                -
+                                            @endif
 
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- =================================================
+                                        {{-- =================================================
                                          STATUS
                                     ================================================== --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        <span
-                                            class="
+                                            <span
+                                                class="
                                                 bg-emerald-100
                                                 text-emerald-700
                                                 px-2.5
@@ -2671,75 +2187,59 @@
                                                 inline-flex
                                                 items-center
                                                 gap-1
-                                            "
-                                        >
+                                            ">
 
-                                            <i
-                                                class="
+                                                <i
+                                                    class="
                                                     fa-solid
                                                     fa-circle-check
                                                     text-[9px]
-                                                "
-                                            ></i>
+                                                "></i>
 
-                                            Selesai
+                                                Selesai
 
-                                        </span>
+                                            </span>
 
-                                    </td>
+                                        </td>
 
 
-                                    {{-- =================================================
+                                        {{-- =================================================
                                          KETERANGAN
                                     ================================================== --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             keterangan-cell
-                                        "
-                                    >
+                                        ">
 
-                                        @if(
-                                            !empty(
-                                                $row->keterangan
-                                            )
-                                        )
+                                            @if (!empty($row->keterangan))
+                                                {{ $row->keterangan }}
+                                            @else
+                                                -
+                                            @endif
 
-                                            {{ $row->keterangan }}
-
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- =================================================
+                                        {{-- =================================================
                                          AKSI
                                     ================================================== --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        <div
-                                            class="
+                                            <div
+                                                class="
                                                 flex
                                                 items-center
                                                 justify-center
                                                 gap-2
-                                            "
-                                        >
+                                            ">
 
-                                            {{-- DETAIL --}}
+                                                {{-- DETAIL --}}
 
-                                            <a
-                                                href="{{ route(
-                                                    'register-f.history.show',
-                                                    ['id' => $row->id]
-                                                ) }}"
-                                                class="
+                                                <a href="{{ route('register-f.history.show', ['id' => $row->id]) }}"
+                                                    class="
                                                     bg-indigo-600
                                                     hover:bg-indigo-700
                                                     text-white
@@ -2749,45 +2249,38 @@
                                                     py-1.5
                                                     rounded-lg
                                                     transition
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-eye
                                                         mr-1
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                                Detail
+                                                    Detail
 
-                                            </a>
+                                                </a>
 
 
-                                            {{-- HAPUS --}}
+                                                {{-- HAPUS --}}
 
-                                            <form
-                                                action="{{ route(
-                                                    'register-f.history.destroy',
-                                                    $row->id
-                                                ) }}"
-                                                method="POST"
-                                                onsubmit="
+                                                <form
+                                                    action="{{ route('register-f.history.destroy', $row->id) }}"
+                                                    method="POST"
+                                                    onsubmit="
                                                     return confirm(
                                                         'Yakin ingin menghapus History Register F ini?'
                                                     )
-                                                "
-                                            >
+                                                ">
 
-                                                @csrf
+                                                    @csrf
 
-                                                @method('DELETE')
+                                                    @method('DELETE')
 
 
-                                                <button
-                                                    type="submit"
-                                                    class="
+                                                    <button type="submit"
+                                                        class="
                                                         bg-red-600
                                                         hover:bg-red-700
                                                         text-white
@@ -2797,53 +2290,48 @@
                                                         py-1.5
                                                         rounded-lg
                                                         transition
-                                                    "
-                                                >
+                                                    ">
 
-                                                    <i
-                                                        class="
+                                                        <i
+                                                            class="
                                                             fa-solid
                                                             fa-trash
                                                             mr-1
-                                                        "
-                                                    ></i>
+                                                        "></i>
 
-                                                    Hapus
+                                                        Hapus
 
-                                                </button>
+                                                    </button>
 
-                                            </form>
+                                                </form>
 
-                                        </div>
+                                            </div>
 
-                                    </td>
+                                        </td>
 
-                                </tr>
+                                    </tr>
 
 
-                            @empty
+                                @empty
 
-                                <tr>
+                                    <tr>
 
-                                    <td
-                                        colspan="10"
-                                        class="
+                                        <td colspan="10"
+                                            class="
                                             p-12
                                             text-center
                                             bg-white
-                                        "
-                                    >
-
-                                        <div
-                                            class="
-                                                flex
-                                                flex-col
-                                                items-center
-                                            "
-                                        >
+                                        ">
 
                                             <div
                                                 class="
+                                                flex
+                                                flex-col
+                                                items-center
+                                            ">
+
+                                                <div
+                                                    class="
                                                     w-14
                                                     h-14
                                                     bg-slate-100
@@ -2852,109 +2340,97 @@
                                                     items-center
                                                     justify-center
                                                     mb-3
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-box-open
                                                         text-slate-300
                                                         text-xl
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                            </div>
+                                                </div>
 
 
-                                            <p
-                                                class="
+                                                <p
+                                                    class="
                                                     font-semibold
                                                     text-slate-700
                                                     text-sm
-                                                "
-                                            >
-                                                Belum ada History Register F
-                                            </p>
+                                                ">
+                                                    Belum ada History Register F
+                                                </p>
 
 
-                                            <p
-                                                class="
+                                                <p
+                                                    class="
                                                     text-xs
                                                     text-slate-400
                                                     mt-1
-                                                "
-                                            >
-                                                Register F yang telah selesai
-                                                akan tampil di sini.
-                                            </p>
+                                                ">
+                                                    Register F yang telah selesai
+                                                    akan tampil di sini.
+                                                </p>
 
-                                        </div>
+                                            </div>
 
-                                    </td>
+                                        </td>
 
-                                </tr>
+                                    </tr>
+                                @endforelse
 
-                            @endforelse
+                            </tbody>
 
-                        </tbody>
+                        </table>
 
-                    </table>
-
-                </div>
+                    </div>
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      PAGINATION
                 ================================================== --}}
 
-                @if(
-                    $history->hasPages()
-                )
-
-                    <div
-                        class="
+                    @if ($history->hasPages())
+                        <div
+                            class="
                             px-6
                             py-4
                             border-t
                             border-slate-100
-                        "
-                    >
+                        ">
 
-                        {{ $history->links() }}
+                            {{ $history->links() }}
 
-                    </div>
+                        </div>
+                    @endif
 
-                @endif
-
-            </div>
+                </div>
 
 
-            {{-- =====================================================
+                {{-- =====================================================
                  INFORMASI
             ====================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     p-6
                     shadow-sm
                     border
                     border-slate-200
-                "
-            >
-
-                <div
-                    class="
-                        flex
-                        items-start
-                        gap-4
-                    "
-                >
+                ">
 
                     <div
                         class="
+                        flex
+                        items-start
+                        gap-4
+                    ">
+
+                        <div
+                            class="
                             w-10
                             h-10
                             bg-blue-50
@@ -2964,166 +2440,155 @@
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i
-                            class="
+                            <i
+                                class="
                                 fa-solid
                                 fa-circle-info
-                            "
-                        ></i>
+                            "></i>
 
-                    </div>
+                        </div>
 
 
-                    <div>
+                        <div>
 
-                        <h3
-                            class="
+                            <h3
+                                class="
                                 font-bold
                                 text-slate-900
                                 text-sm
-                            "
-                        >
-                            Informasi History Register F
-                        </h3>
+                            ">
+                                Informasi History Register F
+                            </h3>
 
 
-                        <p
-                            class="
+                            <p
+                                class="
                                 text-xs
                                 text-slate-500
                                 mt-1
                                 leading-relaxed
-                            "
-                        >
+                            ">
 
-                            Halaman ini menampilkan arsip Register F
-                            yang telah selesai berdasarkan tanggal
-                            selesai Register F.
+                                Halaman ini menampilkan arsip Register F
+                                yang telah selesai berdasarkan tanggal
+                                selesai Register F.
 
-                            Data pelanggaran tetap menyimpan informasi
-                            mengenai jenis pelanggaran, kronologi kejadian,
-                            hukuman tata tertib, tanggal pelaksanaan hukuman,
-                            serta keterangan.
+                                Data pelanggaran tetap menyimpan informasi
+                                mengenai jenis pelanggaran, kronologi kejadian,
+                                hukuman tata tertib, tanggal pelaksanaan hukuman,
+                                serta keterangan.
 
-                            <strong>
-                                Pelanggaran Berat
-                            </strong>
-                            terdiri dari tutupan sunyi selama 12 hari,
-                            tidak diperbolehkan kunjungan, wartel, dan
-                            belanja koperasi selama 12 hari, serta
-                            pembinaan kebersihan selama 30 hari.
+                                <strong>
+                                    Pelanggaran Berat
+                                </strong>
+                                terdiri dari tutupan sunyi selama 12 hari,
+                                tidak diperbolehkan kunjungan, wartel, dan
+                                belanja koperasi selama 12 hari, serta
+                                pembinaan kebersihan selama 30 hari.
 
-                            Selesai Register F untuk pelanggaran berat
-                            dihitung dari selesai tutupan sunyi ditambah
-                            13 bulan.
+                                Selesai Register F untuk pelanggaran berat
+                                dihitung dari selesai tutupan sunyi ditambah
+                                13 bulan.
 
-                            Sedangkan pelanggaran
-                            <strong>
-                                Sedang
-                            </strong>
-                            dan
-                            <strong>
-                                Ringan
-                            </strong>
-                            mengikuti jumlah hari hukuman yang ditentukan.
+                                Sedangkan pelanggaran
+                                <strong>
+                                    Sedang
+                                </strong>
+                                dan
+                                <strong>
+                                    Ringan
+                                </strong>
+                                mengikuti jumlah hari hukuman yang ditentukan.
 
-                        </p>
+                            </p>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 flex-wrap
                                 gap-3
                                 mt-4
-                            "
-                        >
+                            ">
 
-                            {{-- RINGAN --}}
+                                {{-- RINGAN --}}
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     badge-ringan
                                     px-3
                                     py-1.5
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-circle
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Pelanggaran Ringan
+                                    Pelanggaran Ringan
 
-                            </span>
+                                </span>
 
 
-                            {{-- SEDANG --}}
+                                {{-- SEDANG --}}
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     badge-sedang
                                     px-3
                                     py-1.5
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-circle
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Pelanggaran Sedang
+                                    Pelanggaran Sedang
 
-                            </span>
+                                </span>
 
 
-                            {{-- BERAT --}}
+                                {{-- BERAT --}}
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     badge-berat
                                     px-3
                                     py-1.5
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-circle
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Pelanggaran Berat
+                                    Pelanggaran Berat
 
-                            </span>
+                                </span>
 
 
-                            {{-- SELESAI --}}
+                                {{-- SELESAI --}}
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     bg-emerald-50
                                     text-emerald-700
                                     border
@@ -3133,20 +2598,20 @@
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-circle-check
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Selesai
+                                    Selesai
 
-                            </span>
+                                </span>
+
+                            </div>
 
                         </div>
 
@@ -3154,13 +2619,11 @@
 
                 </div>
 
-            </div>
+            </main>
 
-        </main>
+        </div>
 
     </div>
-
-</div>
 
 
 </body>

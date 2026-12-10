@@ -5,10 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         Edit Register F - SIKAM
@@ -16,13 +13,9 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-
         textarea {
             resize: vertical;
         }
@@ -43,12 +36,10 @@
             font-size: 2rem;
 
             box-shadow:
-                0 8px 20px rgba(
-                    37,
+                0 8px 20px rgba(37,
                     99,
                     235,
-                    0.25
-                );
+                    0.25);
         }
 
         @media (max-width: 768px) {
@@ -70,31 +61,28 @@
             line-height: 1.7;
 
         }
-
     </style>
 
 </head>
 
 
-<body
-    class="
+<body class="
         bg-slate-100
         font-sans
         antialiased
         text-slate-800
-    "
->
+    ">
 
 
-<div class="flex min-h-screen">
+    <div class="flex min-h-screen">
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          SIDEBAR
     ========================================================== --}}
 
-    <aside
-        class="
+        <aside
+            class="
             w-64
             h-screen
             bg-slate-900
@@ -107,66 +95,61 @@
             sticky
             top-0
             overflow-hidden
-        "
-    >
+        ">
 
-        <div>
+            <div>
 
-            {{-- LOGO --}}
+                {{-- LOGO --}}
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-center
                     px-1
                     py-3
                     mb-6
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         logo
                         flex
                         items-center
                         gap-3
                         w-full
-                    "
-                >
+                    ">
 
-                    <div
-                        class="
+                        <div
+                            class="
                             logo-dashboard
                             flex
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i class="fa-solid fa-shield-halved"></i>
+                            <i class="fa-solid fa-shield-halved"></i>
 
-                    </div>
+                        </div>
 
 
-                    <div>
+                        <div>
 
-                        <h2
-                            class="
+                            <h2
+                                class="
                                 text-white
                                 text-2xl
                                 font-extrabold
                                 leading-none
                                 tracking-tight
-                            "
-                        >
-                            SIKAM
-                        </h2>
+                            ">
+                                SIKAM
+                            </h2>
 
 
-                        <span
-                            class="
+                            <span
+                                class="
                                 block
                                 text-slate-300
                                 text-[7px]
@@ -174,30 +157,28 @@
                                 leading-[1.2]
                                 mt-1
                                 uppercase
-                            "
-                        >
+                            ">
 
-                            SISTEM INFORMASI KEAMANAN<br>
-                            DAN KETERTIBAN
+                                SISTEM INFORMASI KEAMANAN<br>
+                                DAN KETERTIBAN
 
-                        </span>
+                            </span>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
+                {{-- MENU --}}
 
-            {{-- MENU --}}
+                <nav class="space-y-1">
 
-            <nav class="space-y-1">
+                    {{-- DASHBOARD --}}
 
-                {{-- DASHBOARD --}}
-
-                <a
-                    href="{{ route('dashboard') }}"
-                    class="
+                    <a href="{{ route('dashboard') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -208,35 +189,30 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('dashboard')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('dashboard')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-chart-pie
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Dashboard
-                    </span>
+                        <span>
+                            Dashboard
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- REGISTER F --}}
+                    {{-- REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.index') }}"
-                    class="
+                    <a href="{{ route('register-f.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -247,38 +223,33 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('register-f.index')
-                            || request()->routeIs('register-f.create')
-                            || request()->routeIs('register-f.edit')
-                            || request()->routeIs('register-f.show')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('register-f.index') ||
+                        request()->routeIs('register-f.create') ||
+                        request()->routeIs('register-f.edit') ||
+                        request()->routeIs('register-f.show')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-file-shield
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Register F
-                    </span>
+                        <span>
+                            Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY REGISTER F --}}
+                    {{-- HISTORY REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.history') }}"
-                    class="
+                    <a href="{{ route('register-f.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -289,35 +260,30 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('register-f.history')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('register-f.history')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-clock-rotate-left
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Register F
-                    </span>
+                        <span>
+                            History Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- MAPENALING --}}
+                    {{-- MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.index') }}"
-                    class="
+                    <a href="{{ route('mapenalink.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -328,37 +294,32 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('mapenalink.index')
-                            || request()->routeIs('mapenalink.create')
-                            || request()->routeIs('mapenalink.edit')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('mapenalink.index') ||
+                        request()->routeIs('mapenalink.create') ||
+                        request()->routeIs('mapenalink.edit')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-user-group
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Mapenaling
-                    </span>
+                        <span>
+                            Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY MAPENALING --}}
+                    {{-- HISTORY MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.history') }}"
-                    class="
+                    <a href="{{ route('mapenalink.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -369,62 +330,56 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('mapenalink.history')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('mapenalink.history')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-box-archive
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Mapenaling
-                    </span>
+                        <span>
+                            History Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
-            </nav>
+                </nav>
 
-        </div>
+            </div>
 
 
-        {{-- FOOTER --}}
+            {{-- FOOTER --}}
 
-        <div
-            class="
+            <div
+                class="
                 border-t
                 border-slate-800
                 pt-4
                 px-2
-            "
-        >
+            ">
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-between
                     text-sm
                     text-slate-400
-                "
-            >
+                ">
 
-                <span class="text-xs">
-                    Versi 2.0 Modern
-                </span>
+                    <span class="text-xs">
+                        Versi 2.0 Modern
+                    </span>
 
 
-                <span
-                    class="
+                    <span
+                        class="
                         bg-emerald-500/10
                         text-emerald-400
                         text-[10px]
@@ -432,37 +387,34 @@
                         py-0.5
                         rounded
                         font-semibold
-                    "
-                >
-                    Online
-                </span>
+                    ">
+                        Online
+                    </span>
+
+                </div>
 
             </div>
 
-        </div>
-
-    </aside>
+        </aside>
 
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          MAIN
     ========================================================== --}}
 
-    <div
-        class="
+        <div class="
             flex-1
             flex
             flex-col
             overflow-x-hidden
-        "
-    >
+        ">
 
 
-        {{-- HEADER --}}
+            {{-- HEADER --}}
 
-        <header
-            class="
+            <header
+                class="
                 bg-slate-900
                 border-b
                 border-slate-700
@@ -474,89 +426,81 @@
                 sticky
                 top-0
                 z-10
-            "
-        >
+            ">
 
-            <div>
+                <div>
 
-                <h1
-                    class="
+                    <h1
+                        class="
                         text-2xl
                         font-bold
                         text-white
-                    "
-                >
-                    Edit Register F
-                </h1>
+                    ">
+                        Edit Register F
+                    </h1>
 
 
-                <p
-                    class="
+                    <p
+                        class="
                         text-sm
                         text-slate-400
                         mt-0.5
-                    "
-                >
-                    Mengubah data pelanggaran dan hukuman tata tertib WBP
-                </p>
+                    ">
+                        Mengubah data pelanggaran dan hukuman tata tertib WBP
+                    </p>
 
-            </div>
-
-
-            @php
-
-                $hariIni = \Carbon\Carbon::now();
-
-            @endphp
+                </div>
 
 
-            <div
-                class="
+                @php
+
+                    $hariIni = \Carbon\Carbon::now();
+
+                @endphp
+
+
+                <div
+                    class="
                     text-right
                     hidden
                     sm:block
-                "
-            >
+                ">
 
-                <strong
-                    class="
+                    <strong
+                        class="
                         block
                         text-sm
                         text-white
-                    "
-                >
-                    {{ $hariIni->translatedFormat('d F Y') }}
-                </strong>
+                    ">
+                        {{ $hariIni->translatedFormat('d F Y') }}
+                    </strong>
 
 
-                <span
-                    class="
+                    <span
+                        class="
                         block
                         text-[11px]
                         text-slate-400
-                    "
-                >
-                    {{ $hariIni->translatedFormat('l') }}
-                </span>
+                    ">
+                        {{ $hariIni->translatedFormat('l') }}
+                    </span>
 
-            </div>
+                </div>
 
-        </header>
-
+            </header>
 
 
-        {{-- CONTENT --}}
 
-        <main
-            class="
+            {{-- CONTENT --}}
+
+            <main class="
                 p-8
                 space-y-8
-            "
-        >
+            ">
 
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     shadow-sm
@@ -566,31 +510,28 @@
                     max-w-5xl
                     mx-auto
                     w-full
-                "
-            >
+                ">
 
 
-                {{-- FORM HEADER --}}
+                    {{-- FORM HEADER --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         bg-slate-900
                         text-white
                         px-6
                         py-5
-                    "
-                >
-
-                    <div
-                        class="
-                            flex
-                            items-center
-                            gap-3
-                        "
-                    >
+                    ">
 
                         <div
                             class="
+                            flex
+                            items-center
+                            gap-3
+                        ">
+
+                            <div
+                                class="
                                 w-10
                                 h-10
                                 bg-blue-600
@@ -598,60 +539,55 @@
                                 flex
                                 items-center
                                 justify-center
-                            "
-                        >
+                            ">
 
-                            <i class="fa-solid fa-pen-to-square"></i>
+                                <i class="fa-solid fa-pen-to-square"></i>
 
-                        </div>
+                            </div>
 
 
-                        <div>
+                            <div>
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     font-bold
                                     text-lg
-                                "
-                            >
-                                Edit Data Register F
-                            </h2>
+                                ">
+                                    Edit Data Register F
+                                </h2>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-xs
                                     text-slate-400
                                     mt-1
-                                "
-                            >
-                                Perbarui informasi Register F WBP
-                            </p>
+                                ">
+                                    Perbarui informasi Register F WBP
+                                </p>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
 
 
+                    {{-- FORM BODY --}}
 
-                {{-- FORM BODY --}}
-
-                <div
-                    class="
+                    <div class="
                         p-6
                         md:p-8
-                    "
-                >
+                    ">
 
 
-                    {{-- ERROR --}}
+                        {{-- ERROR --}}
 
-                    @if ($errors->any())
+                        @if ($errors->any())
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 bg-red-50
                                 border
                                 border-red-200
@@ -659,62 +595,54 @@
                                 rounded-lg
                                 p-4
                                 mb-6
-                            "
-                        >
+                            ">
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-xs
                                     font-bold
                                     mb-2
-                                "
-                            >
-                                Data belum dapat disimpan
-                            </p>
+                                ">
+                                    Data belum dapat disimpan
+                                </p>
 
 
-                            <ul
-                                class="
+                                <ul
+                                    class="
                                     list-disc
                                     list-inside
                                     text-xs
-                                "
-                            >
+                                ">
 
-                                @foreach ($errors->all() as $error)
+                                    @foreach ($errors->all() as $error)
+                                        <li>
+                                            {{ $error }}
+                                        </li>
+                                    @endforeach
 
-                                    <li>
-                                        {{ $error }}
-                                    </li>
+                                </ul>
 
-                                @endforeach
+                            </div>
 
-                            </ul>
-
-                        </div>
-
-                    @endif
+                        @endif
 
 
 
-                    <form
-                        method="POST"
-                        action="{{ route('register-f.update', $registerF->id) }}"
-                        id="registerForm"
-                    >
+                        <form method="POST" action="{{ route('register-f.update', $registerF->id) }}"
+                            id="registerForm">
 
-                        @csrf
+                            @csrf
 
-                        @method('PUT')
+                            @method('PUT')
 
 
 
-                        {{-- =================================================
+                            {{-- =================================================
                              DATA WBP
                         ================================================== --}}
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 items-center
                                 gap-3
@@ -722,11 +650,10 @@
                                 border-slate-200
                                 pb-3
                                 mb-6
-                            "
-                        >
+                            ">
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     w-9
                                     h-9
                                     bg-blue-50
@@ -735,68 +662,63 @@
                                     flex
                                     items-center
                                     justify-center
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-user"></i>
+                                    <i class="fa-solid fa-user"></i>
 
-                            </div>
+                                </div>
 
 
-                            <div>
+                                <div>
 
-                                <h3
-                                    class="
+                                    <h3
+                                        class="
                                         font-bold
                                         text-slate-900
                                         text-sm
-                                    "
-                                >
-                                    Data WBP
-                                </h3>
+                                    ">
+                                        Data WBP
+                                    </h3>
 
 
-                                <span
-                                    class="
+                                    <span
+                                        class="
                                         text-[10px]
                                         text-slate-400
-                                    "
-                                >
-                                    Informasi dasar WBP
-                                </span>
+                                    ">
+                                        Informasi dasar WBP
+                                    </span>
+
+                                </div>
 
                             </div>
 
-                        </div>
 
 
+                            {{-- NAMA WBP --}}
 
-                        {{-- NAMA WBP --}}
+                            <div class="mb-6">
 
-                        <div class="mb-6">
-
-                            <label
-                                for="nama_wbp"
-                                class="
+                                <label for="nama_wbp"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Nama WBP
+                                    Nama WBP
 
-                                <span class="text-red-500">*</span>
+                                    <span class="text-red-500">*</span>
 
-                            </label>
+                                </label>
 
 
-                            <div class="relative">
+                                <div class="relative">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-user
                                         absolute
@@ -805,18 +727,12 @@
                                         -translate-y-1/2
                                         text-slate-400
                                         text-xs
-                                    "
-                                ></i>
+                                    "></i>
 
 
-                                <input
-                                    type="text"
-                                    id="nama_wbp"
-                                    name="nama_wbp"
-                                    value="{{ old('nama_wbp', $registerF->nama_wbp) }}"
-                                    required
-
-                                    class="
+                                    <input type="text" id="nama_wbp" name="nama_wbp"
+                                        value="{{ old('nama_wbp', $registerF->nama_wbp) }}" required
+                                        class="
                                         w-full
                                         bg-slate-50
                                         border
@@ -830,21 +746,20 @@
                                         focus:outline-none
                                         focus:ring-2
                                         focus:ring-blue-500
-                                    "
-                                >
+                                    ">
+
+                                </div>
 
                             </div>
 
-                        </div>
 
 
-
-                        {{-- =================================================
+                            {{-- =================================================
                              DATA KEJADIAN
                         ================================================== --}}
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 items-center
                                 gap-3
@@ -852,11 +767,10 @@
                                 border-slate-200
                                 pb-3
                                 mb-6
-                            "
-                        >
+                            ">
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     w-9
                                     h-9
                                     bg-blue-50
@@ -865,65 +779,57 @@
                                     flex
                                     items-center
                                     justify-center
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-file-lines"></i>
+                                    <i class="fa-solid fa-file-lines"></i>
 
-                            </div>
+                                </div>
 
 
-                            <div>
+                                <div>
 
-                                <h3
-                                    class="
+                                    <h3
+                                        class="
                                         font-bold
                                         text-slate-900
                                         text-sm
-                                    "
-                                >
-                                    Data Kejadian
-                                </h3>
+                                    ">
+                                        Data Kejadian
+                                    </h3>
 
 
-                                <span
-                                    class="
+                                    <span
+                                        class="
                                         text-[10px]
                                         text-slate-400
-                                    "
-                                >
-                                    Informasi mengenai pelanggaran
-                                </span>
+                                    ">
+                                        Informasi mengenai pelanggaran
+                                    </span>
+
+                                </div>
 
                             </div>
 
-                        </div>
 
 
+                            {{-- KRONOLOGI --}}
 
-                        {{-- KRONOLOGI --}}
+                            <div class="mb-6">
 
-                        <div class="mb-6">
-
-                            <label
-                                for="kronologi"
-                                class="
+                                <label for="kronologi"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
-                                Kronologi Kejadian
-                            </label>
+                                ">
+                                    Kronologi Kejadian
+                                </label>
 
 
-                            <textarea
-                                id="kronologi"
-                                name="kronologi"
-
-                                class="
+                                <textarea id="kronologi" name="kronologi"
+                                    class="
                                     w-full
                                     bg-slate-50
                                     border
@@ -938,52 +844,39 @@
                                     focus:outline-none
                                     focus:ring-2
                                     focus:ring-blue-500
-                                "
-                            >{{ old('kronologi', $registerF->kronologi) }}</textarea>
+                                ">{{ old('kronologi', $registerF->kronologi) }}</textarea>
 
-                        </div>
-
+                            </div>
 
 
-                        {{-- TANGGAL KEJADIAN --}}
 
-                        <div class="mb-6">
+                            {{-- TANGGAL KEJADIAN --}}
 
-                            <label
-                                for="tanggal_kejadian"
-                                class="
+                            <div class="mb-6">
+
+                                <label for="tanggal_kejadian"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Tanggal Kejadian
+                                    Tanggal Kejadian
 
-                                <span class="text-red-500">*</span>
+                                    <span class="text-red-500">*</span>
 
-                            </label>
+                                </label>
 
 
-                            <input
-                                type="date"
-                                id="tanggal_kejadian"
-                                name="tanggal_kejadian"
-
-                                value="{{ old(
-                                    'tanggal_kejadian',
-                                    $registerF->tanggal_kejadian
-                                        ? \Carbon\Carbon::parse(
-                                            $registerF->tanggal_kejadian
-                                        )->format('Y-m-d')
-                                        : ''
-                                ) }}"
-
-                                required
-
-                                class="
+                                <input type="date" id="tanggal_kejadian" name="tanggal_kejadian"
+                                    value="{{ old(
+                                        'tanggal_kejadian',
+                                        $registerF->tanggal_kejadian ? \Carbon\Carbon::parse($registerF->tanggal_kejadian)->format('Y-m-d') : '',
+                                    ) }}"
+                                    required
+                                    class="
                                     w-full
                                     bg-slate-50
                                     border
@@ -996,19 +889,18 @@
                                     focus:outline-none
                                     focus:ring-2
                                     focus:ring-blue-500
-                                "
-                            >
+                                ">
 
-                        </div>
-
+                            </div>
 
 
-                        {{-- =================================================
+
+                            {{-- =================================================
                              HUKUMAN TATA TERTIB
                         ================================================== --}}
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 items-center
                                 gap-3
@@ -1016,11 +908,10 @@
                                 border-slate-200
                                 pb-3
                                 mb-6
-                            "
-                        >
+                            ">
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     w-9
                                     h-9
                                     bg-blue-50
@@ -1029,70 +920,61 @@
                                     flex
                                     items-center
                                     justify-center
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-gavel"></i>
+                                    <i class="fa-solid fa-gavel"></i>
 
-                            </div>
+                                </div>
 
 
-                            <div>
+                                <div>
 
-                                <h3
-                                    class="
+                                    <h3
+                                        class="
                                         font-bold
                                         text-slate-900
                                         text-sm
-                                    "
-                                >
-                                    Hukuman Tata Tertib
-                                </h3>
+                                    ">
+                                        Hukuman Tata Tertib
+                                    </h3>
 
 
-                                <span
-                                    class="
+                                    <span
+                                        class="
                                         text-[10px]
                                         text-slate-400
-                                    "
-                                >
-                                    Pilih jenis pelanggaran dan parameter hukuman
-                                </span>
+                                    ">
+                                        Pilih jenis pelanggaran dan parameter hukuman
+                                    </span>
+
+                                </div>
 
                             </div>
 
-                        </div>
 
 
+                            {{-- JENIS PELANGGARAN --}}
 
-                        {{-- JENIS PELANGGARAN --}}
+                            <div class="mb-6">
 
-                        <div class="mb-6">
-
-                            <label
-                                for="jenis_pelanggaran"
-                                class="
+                                <label for="jenis_pelanggaran"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Jenis Pelanggaran
+                                    Jenis Pelanggaran
 
-                                <span class="text-red-500">*</span>
+                                    <span class="text-red-500">*</span>
 
-                            </label>
+                                </label>
 
 
-                            <select
-                                id="jenis_pelanggaran"
-                                name="jenis_pelanggaran"
-                                required
-
-                                class="
+                                <select id="jenis_pelanggaran" name="jenis_pelanggaran" required
+                                    class="
                                     w-full
                                     bg-slate-50
                                     border
@@ -1105,84 +987,60 @@
                                     focus:outline-none
                                     focus:ring-2
                                     focus:ring-blue-500
-                                "
-                            >
+                                ">
 
-                                <option value="">
-                                    -- Pilih Jenis Pelanggaran --
-                                </option>
-
-
-                                <option
-                                    value="ringan"
-                                    {{ old(
-                                        'jenis_pelanggaran',
-                                        $registerF->jenis_pelanggaran ?? ''
-                                    ) == 'ringan' ? 'selected' : '' }}
-                                >
-                                    Pelanggaran Ringan
-                                </option>
+                                    <option value="">
+                                        -- Pilih Jenis Pelanggaran --
+                                    </option>
 
 
-                                <option
-                                    value="sedang"
-                                    {{ old(
-                                        'jenis_pelanggaran',
-                                        $registerF->jenis_pelanggaran ?? ''
-                                    ) == 'sedang' ? 'selected' : '' }}
-                                >
-                                    Pelanggaran Sedang
-                                </option>
+                                    <option value="ringan"
+                                        {{ old('jenis_pelanggaran', $registerF->jenis_pelanggaran ?? '') == 'ringan' ? 'selected' : '' }}>
+                                        Pelanggaran Ringan
+                                    </option>
 
 
-                                <option
-                                    value="berat"
-                                    {{ old(
-                                        'jenis_pelanggaran',
-                                        $registerF->jenis_pelanggaran ?? ''
-                                    ) == 'berat' ? 'selected' : '' }}
-                                >
-                                    Pelanggaran Berat
-                                </option>
+                                    <option value="sedang"
+                                        {{ old('jenis_pelanggaran', $registerF->jenis_pelanggaran ?? '') == 'sedang' ? 'selected' : '' }}>
+                                        Pelanggaran Sedang
+                                    </option>
 
-                            </select>
 
-                        </div>
+                                    <option value="berat"
+                                        {{ old('jenis_pelanggaran', $registerF->jenis_pelanggaran ?? '') == 'berat' ? 'selected' : '' }}>
+                                        Pelanggaran Berat
+                                    </option>
+
+                                </select>
+
+                            </div>
 
 
 
-                        {{-- =================================================
+                            {{-- =================================================
                              PARAMETER SEDANG / RINGAN
                         ================================================== --}}
 
-                        <div
-                            id="parameterWrapper"
-                            class="mb-6 hidden"
-                        >
+                            <div id="parameterWrapper" class="mb-6 hidden">
 
-                            <label
-                                for="jenis_hukuman"
-                                class="
+                                <label for="jenis_hukuman"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Parameter Hukuman
+                                    Parameter Hukuman
 
-                                <span class="text-red-500">*</span>
+                                    <span class="text-red-500">*</span>
 
-                            </label>
+                                </label>
 
 
-                            <select
-                                id="jenis_hukuman"
-                                name="jenis_hukuman"
-
-                                class="
+                                <select id="jenis_hukuman" name="jenis_hukuman"
+                                    class="
                                     w-full
                                     bg-slate-50
                                     border
@@ -1195,105 +1053,68 @@
                                     focus:outline-none
                                     focus:ring-2
                                     focus:ring-blue-500
-                                "
-                            >
+                                ">
 
-                                <option value="">
-                                    -- Pilih Parameter Hukuman --
-                                </option>
-
-
-                                <option
-                                    value="kunjungan"
-                                    {{ old(
-                                        'jenis_hukuman',
-                                        $registerF->jenis_hukuman ?? ''
-                                    ) == 'kunjungan' ? 'selected' : '' }}
-                                >
-                                    Tidak Diperbolehkan Kunjungan
-                                </option>
+                                    <option value="">
+                                        -- Pilih Parameter Hukuman --
+                                    </option>
 
 
-                                <option
-                                    value="wartel"
-                                    {{ old(
-                                        'jenis_hukuman',
-                                        $registerF->jenis_hukuman ?? ''
-                                    ) == 'wartel' ? 'selected' : '' }}
-                                >
-                                    Tidak Diperbolehkan Wartel
-                                </option>
+                                    <option value="kunjungan"
+                                        {{ old('jenis_hukuman', $registerF->jenis_hukuman ?? '') == 'kunjungan' ? 'selected' : '' }}>
+                                        Tidak Diperbolehkan Kunjungan
+                                    </option>
 
 
-                                <option
-                                    value="koperasi"
-                                    {{ old(
-                                        'jenis_hukuman',
-                                        $registerF->jenis_hukuman ?? ''
-                                    ) == 'koperasi' ? 'selected' : '' }}
-                                >
-                                    Tidak Diperbolehkan Belanja Koperasi
-                                </option>
+                                    <option value="wartel"
+                                        {{ old('jenis_hukuman', $registerF->jenis_hukuman ?? '') == 'wartel' ? 'selected' : '' }}>
+                                        Tidak Diperbolehkan Wartel
+                                    </option>
 
 
-                                <option
-                                    value="kebersihan"
-                                    {{ old(
-                                        'jenis_hukuman',
-                                        $registerF->jenis_hukuman ?? ''
-                                    ) == 'kebersihan' ? 'selected' : '' }}
-                                >
-                                    Pembinaan Kebersihan
-                                </option>
+                                    <option value="koperasi"
+                                        {{ old('jenis_hukuman', $registerF->jenis_hukuman ?? '') == 'koperasi' ? 'selected' : '' }}>
+                                        Tidak Diperbolehkan Belanja Koperasi
+                                    </option>
 
-                            </select>
 
-                        </div>
+                                    <option value="kebersihan"
+                                        {{ old('jenis_hukuman', $registerF->jenis_hukuman ?? '') == 'kebersihan' ? 'selected' : '' }}>
+                                        Pembinaan Kebersihan
+                                    </option>
+
+                                </select>
+
+                            </div>
 
 
 
-                        {{-- JUMLAH HARI --}}
+                            {{-- JUMLAH HARI --}}
 
-                        <div
-                            id="jumlahHariWrapper"
-                            class="mb-6 hidden"
-                        >
+                            <div id="jumlahHariWrapper" class="mb-6 hidden">
 
-                            <label
-                                for="jumlah_hari"
-                                class="
+                                <label for="jumlah_hari"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Jumlah Hari Hukuman
+                                    Jumlah Hari Hukuman
 
-                                <span class="text-red-500">*</span>
+                                    <span class="text-red-500">*</span>
 
-                            </label>
+                                </label>
 
 
-                            <div class="relative">
+                                <div class="relative">
 
-                                <input
-                                    type="number"
-                                    id="jumlah_hari"
-                                    name="jumlah_hari"
-
-                                    value="{{ old(
-                                        'jumlah_hari',
-                                        $registerF->jumlah_hari ?? ''
-                                    ) }}"
-
-                                    min="1"
-
-                                    placeholder="Masukkan jumlah hari"
-
-                                    class="
+                                    <input type="number" id="jumlah_hari" name="jumlah_hari"
+                                        value="{{ old('jumlah_hari', $registerF->jumlah_hari ?? '') }}"
+                                        min="1" placeholder="Masukkan jumlah hari"
+                                        class="
                                         w-full
                                         bg-slate-50
                                         border
@@ -1306,53 +1127,49 @@
                                         focus:outline-none
                                         focus:ring-2
                                         focus:ring-blue-500
-                                    "
-                                >
+                                    ">
+
+                                </div>
+
+
+                                <p
+                                    class="
+                                    text-[10px]
+                                    text-slate-400
+                                    mt-1.5
+                                ">
+                                    Contoh: 6 hari dari tanggal 1 Mei berarti
+                                    selesai pada tanggal 6 Mei.
+                                </p>
 
                             </div>
 
 
-                            <p
-                                class="
-                                    text-[10px]
-                                    text-slate-400
-                                    mt-1.5
-                                "
-                            >
-                                Contoh: 6 hari dari tanggal 1 Mei berarti
-                                selesai pada tanggal 6 Mei.
-                            </p>
 
-                        </div>
+                            {{-- TANGGAL MULAI --}}
 
+                            <div class="mb-6">
 
-
-                        {{-- TANGGAL MULAI --}}
-
-                        <div class="mb-6">
-
-                            <label
-                                for="tanggal_mulai_sel"
-                                class="
+                                <label for="tanggal_mulai_sel"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Tanggal Mulai Hukuman
+                                    Tanggal Mulai Hukuman
 
-                                <span class="text-red-500">*</span>
+                                    <span class="text-red-500">*</span>
 
-                            </label>
+                                </label>
 
 
-                            <div class="relative">
+                                <div class="relative">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-regular
                                         fa-calendar
                                         absolute
@@ -1361,27 +1178,16 @@
                                         -translate-y-1/2
                                         text-slate-400
                                         text-xs
-                                    "
-                                ></i>
+                                    "></i>
 
 
-                                <input
-                                    type="date"
-                                    id="tanggal_mulai_sel"
-                                    name="tanggal_mulai_sel"
-
-                                    value="{{ old(
-                                        'tanggal_mulai_sel',
-                                        $registerF->tanggal_mulai_hukuman
-                                            ? \Carbon\Carbon::parse(
-                                                $registerF->tanggal_mulai_hukuman
-                                            )->format('Y-m-d')
-                                            : ''
-                                    ) }}"
-
-                                    required
-
-                                    class="
+                                    <input type="date" id="tanggal_mulai_sel" name="tanggal_mulai_sel"
+                                        value="{{ old(
+                                            'tanggal_mulai_sel',
+                                            $registerF->tanggal_mulai_hukuman ? \Carbon\Carbon::parse($registerF->tanggal_mulai_hukuman)->format('Y-m-d') : '',
+                                        ) }}"
+                                        required
+                                        class="
                                         w-full
                                         bg-slate-50
                                         border
@@ -1395,30 +1201,28 @@
                                         focus:outline-none
                                         focus:ring-2
                                         focus:ring-blue-500
-                                    "
-                                >
+                                    ">
+
+                                </div>
 
                             </div>
 
-                        </div>
 
 
+                            {{-- PREVIEW --}}
 
-                        {{-- PREVIEW --}}
-
-                        <div
-                            class="
+                            <div
+                                class="
                                 mb-6
                                 bg-slate-50
                                 border
                                 border-slate-200
                                 rounded-xl
                                 overflow-hidden
-                            "
-                        >
+                            ">
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     bg-slate-900
                                     text-white
                                     px-5
@@ -1426,106 +1230,79 @@
                                     flex
                                     items-center
                                     gap-2
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-file-shield"></i>
+                                    <i class="fa-solid fa-file-shield"></i>
 
 
-                                <span
-                                    class="
+                                    <span
+                                        class="
                                         text-xs
                                         font-bold
-                                    "
-                                >
-                                    Hukuman Tata Tertib Dilaksanakan
-                                </span>
+                                    ">
+                                        Hukuman Tata Tertib Dilaksanakan
+                                    </span>
 
-                            </div>
+                                </div>
 
 
-                            <div class="p-5">
+                                <div class="p-5">
 
-                                <div
-                                    id="hukumanPreview"
-                                    class="
+                                    <div id="hukumanPreview"
+                                        class="
                                         hukuman-preview
                                         text-xs
                                         text-slate-700
-                                    "
-                                >
-                                    Silakan pilih jenis pelanggaran dan
-                                    tanggal mulai hukuman.
+                                    ">
+                                        Silakan pilih jenis pelanggaran dan
+                                        tanggal mulai hukuman.
+                                    </div>
+
                                 </div>
 
                             </div>
 
-                        </div>
+
+
+                            {{-- HIDDEN --}}
+
+                            <input type="hidden" name="hukuman_tata_tertib" id="hukuman_tata_tertib"
+                                value="{{ old('hukuman_tata_tertib', $registerF->hukuman_tata_tertib) }}">
+
+
+                            <input type="hidden" name="tanggal_mulai_hukuman" id="tanggal_mulai_hukuman"
+                                value="{{ old('tanggal_mulai_hukuman', $registerF->tanggal_mulai_hukuman) }}">
+
+
+                            <input type="hidden" name="tanggal_selesai_hukuman" id="tanggal_selesai_hukuman"
+                                value="{{ old('tanggal_selesai_hukuman', $registerF->tanggal_selesai_hukuman) }}">
 
 
 
-                        {{-- HIDDEN --}}
+                            {{-- TANGGAL SELESAI REGISTER F --}}
 
-                        <input
-                            type="hidden"
-                            name="hukuman_tata_tertib"
-                            id="hukuman_tata_tertib"
-                            value="{{ old(
-                                'hukuman_tata_tertib',
-                                $registerF->hukuman_tata_tertib
-                            ) }}"
-                        >
+                            <div class="mb-6">
 
-
-                        <input
-                            type="hidden"
-                            name="tanggal_mulai_hukuman"
-                            id="tanggal_mulai_hukuman"
-                            value="{{ old(
-                                'tanggal_mulai_hukuman',
-                                $registerF->tanggal_mulai_hukuman
-                            ) }}"
-                        >
-
-
-                        <input
-                            type="hidden"
-                            name="tanggal_selesai_hukuman"
-                            id="tanggal_selesai_hukuman"
-                            value="{{ old(
-                                'tanggal_selesai_hukuman',
-                                $registerF->tanggal_selesai_hukuman
-                            ) }}"
-                        >
-
-
-
-                        {{-- TANGGAL SELESAI REGISTER F --}}
-
-                        <div class="mb-6">
-
-                            <label
-                                for="tanggal_selesai_register_f"
-                                class="
+                                <label for="tanggal_selesai_register_f"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Tanggal Selesai Register F
+                                    Tanggal Selesai Register F
 
-                                <span class="text-red-500">*</span>
+                                    <span class="text-red-500">*</span>
 
-                            </label>
+                                </label>
 
 
-                            <div class="relative">
+                                <div class="relative">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-calendar-check
                                         absolute
@@ -1534,27 +1311,19 @@
                                         -translate-y-1/2
                                         text-slate-400
                                         text-xs
-                                    "
-                                ></i>
+                                    "></i>
 
 
-                                <input
-                                    type="date"
-                                    id="tanggal_selesai_register_f"
-                                    name="tanggal_selesai_register_f"
-
-                                    value="{{ old(
-                                        'tanggal_selesai_register_f',
-                                        $registerF->tanggal_selesai_register_f
-                                            ? \Carbon\Carbon::parse(
-                                                $registerF->tanggal_selesai_register_f
-                                            )->format('Y-m-d')
-                                            : ''
-                                    ) }}"
-
-                                    required
-
-                                    class="
+                                    <input type="date" id="tanggal_selesai_register_f"
+                                        name="tanggal_selesai_register_f"
+                                        value="{{ old(
+                                            'tanggal_selesai_register_f',
+                                            $registerF->tanggal_selesai_register_f
+                                                ? \Carbon\Carbon::parse($registerF->tanggal_selesai_register_f)->format('Y-m-d')
+                                                : '',
+                                        ) }}"
+                                        required
+                                        class="
                                         w-full
                                         bg-slate-50
                                         border
@@ -1568,21 +1337,20 @@
                                         focus:outline-none
                                         focus:ring-2
                                         focus:ring-blue-500
-                                    "
-                                >
+                                    ">
+
+                                </div>
 
                             </div>
 
-                        </div>
 
 
-
-                        {{-- =================================================
+                            {{-- =================================================
                              KETERANGAN
                         ================================================== --}}
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 items-center
                                 gap-3
@@ -1590,11 +1358,10 @@
                                 border-slate-200
                                 pb-3
                                 mb-6
-                            "
-                        >
+                            ">
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     w-9
                                     h-9
                                     bg-blue-50
@@ -1603,64 +1370,54 @@
                                     flex
                                     items-center
                                     justify-center
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-circle-info"></i>
+                                    <i class="fa-solid fa-circle-info"></i>
 
-                            </div>
+                                </div>
 
 
-                            <div>
+                                <div>
 
-                                <h3
-                                    class="
+                                    <h3
+                                        class="
                                         font-bold
                                         text-slate-900
                                         text-sm
-                                    "
-                                >
-                                    Keterangan
-                                </h3>
+                                    ">
+                                        Keterangan
+                                    </h3>
 
 
-                                <span
-                                    class="
+                                    <span
+                                        class="
                                         text-[10px]
                                         text-slate-400
-                                    "
-                                >
-                                    Informasi tambahan Register F
-                                </span>
+                                    ">
+                                        Informasi tambahan Register F
+                                    </span>
+
+                                </div>
 
                             </div>
 
-                        </div>
 
+                            <div class="mb-6">
 
-                        <div class="mb-6">
-
-                            <label
-                                for="keterangan"
-                                class="
+                                <label for="keterangan"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
-                                Keterangan
-                            </label>
+                                ">
+                                    Keterangan
+                                </label>
 
 
-                            <textarea
-                                id="keterangan"
-                                name="keterangan"
-
-                                placeholder="Tambahkan keterangan jika diperlukan..."
-
-                                class="
+                                <textarea id="keterangan" name="keterangan" placeholder="Tambahkan keterangan jika diperlukan..."
+                                    class="
                                     w-full
                                     bg-slate-50
                                     border
@@ -1675,17 +1432,16 @@
                                     focus:outline-none
                                     focus:ring-2
                                     focus:ring-blue-500
-                                "
-                            >{{ old('keterangan', $registerF->keterangan) }}</textarea>
+                                ">{{ old('keterangan', $registerF->keterangan) }}</textarea>
 
-                        </div>
-
+                            </div>
 
 
-                        {{-- BUTTON --}}
 
-                        <div
-                            class="
+                            {{-- BUTTON --}}
+
+                            <div
+                                class="
                                 flex
                                 flex-col
                                 sm:flex-row
@@ -1695,13 +1451,10 @@
                                 border-slate-200
                                 pt-6
                                 mt-8
-                            "
-                        >
+                            ">
 
-                            <a
-                                href="{{ route('register-f.index') }}"
-
-                                class="
+                                <a href="{{ route('register-f.index') }}"
+                                    class="
                                     bg-slate-600
                                     hover:bg-slate-700
                                     text-white
@@ -1714,20 +1467,17 @@
                                     items-center
                                     justify-center
                                     gap-2
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-arrow-left"></i>
+                                    <i class="fa-solid fa-arrow-left"></i>
 
-                                Kembali ke Register F
+                                    Kembali ke Register F
 
-                            </a>
+                                </a>
 
 
-                            <button
-                                type="submit"
-
-                                class="
+                                <button type="submit"
+                                    class="
                                     bg-blue-600
                                     hover:bg-blue-700
                                     text-white
@@ -1740,30 +1490,29 @@
                                     items-center
                                     justify-center
                                     gap-2
-                                "
-                            >
+                                ">
 
-                                <i class="fa-solid fa-floppy-disk"></i>
+                                    <i class="fa-solid fa-floppy-disk"></i>
 
-                                Simpan Perubahan
+                                    Simpan Perubahan
 
-                            </button>
+                                </button>
 
-                        </div>
+                            </div>
 
 
-                    </form>
+                        </form>
+
+                    </div>
 
                 </div>
 
-            </div>
 
 
+                {{-- INFORMASI --}}
 
-            {{-- INFORMASI --}}
-
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     p-6
@@ -1773,19 +1522,17 @@
                     max-w-5xl
                     mx-auto
                     w-full
-                "
-            >
-
-                <div
-                    class="
-                        flex
-                        items-start
-                        gap-4
-                    "
-                >
+                ">
 
                     <div
                         class="
+                        flex
+                        items-start
+                        gap-4
+                    ">
+
+                        <div
+                            class="
                             w-10
                             h-10
                             bg-blue-50
@@ -1795,883 +1542,866 @@
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i class="fa-solid fa-circle-info"></i>
+                            <i class="fa-solid fa-circle-info"></i>
 
-                    </div>
+                        </div>
 
 
-                    <div>
+                        <div>
 
-                        <h3
-                            class="
+                            <h3
+                                class="
                                 font-bold
                                 text-slate-900
                                 text-sm
-                            "
-                        >
-                            Informasi Edit Register F
-                        </h3>
+                            ">
+                                Informasi Edit Register F
+                            </h3>
 
 
-                        <p
-                            class="
+                            <p
+                                class="
                                 text-xs
                                 text-slate-500
                                 mt-1
                                 leading-relaxed
-                            "
-                        >
+                            ">
 
-                            Pilih jenis pelanggaran. Untuk pelanggaran
-                            sedang dan ringan, pilih parameter hukuman
-                            serta jumlah hari. Sistem akan menghitung
-                            tanggal selesai hukuman secara otomatis.
-                            Untuk pelanggaran berat, sistem akan menghitung
-                            tutupan sunyi, larangan kunjungan/wartel/koperasi,
-                            pembinaan kebersihan, serta periode Register F.
+                                Pilih jenis pelanggaran. Untuk pelanggaran
+                                sedang dan ringan, pilih parameter hukuman
+                                serta jumlah hari. Sistem akan menghitung
+                                tanggal selesai hukuman secara otomatis.
+                                Untuk pelanggaran berat, sistem akan menghitung
+                                tutupan sunyi, larangan kunjungan/wartel/koperasi,
+                                pembinaan kebersihan, serta periode Register F.
 
-                        </p>
+                            </p>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
+            </main>
 
-        </main>
+        </div>
 
     </div>
 
-</div>
 
 
-
-{{-- =============================================================
+    {{-- =============================================================
      JAVASCRIPT
 ============================================================== --}}
 
-<script>
-
-document.addEventListener(
-    'DOMContentLoaded',
-    function () {
-
-
-        const jenisPelanggaran =
-            document.getElementById(
-                'jenis_pelanggaran'
-            );
-
-
-        const parameterWrapper =
-            document.getElementById(
-                'parameterWrapper'
-            );
-
-
-        const jumlahHariWrapper =
-            document.getElementById(
-                'jumlahHariWrapper'
-            );
-
-
-        const jenisHukuman =
-            document.getElementById(
-                'jenis_hukuman'
-            );
-
-
-        const jumlahHari =
-            document.getElementById(
-                'jumlah_hari'
-            );
-
-
-        const tanggalMulaiSel =
-            document.getElementById(
-                'tanggal_mulai_sel'
-            );
-
-
-        const hukumanPreview =
-            document.getElementById(
-                'hukumanPreview'
-            );
-
-
-        const hukumanInput =
-            document.getElementById(
-                'hukuman_tata_tertib'
-            );
-
-
-        const tanggalMulaiInput =
-            document.getElementById(
-                'tanggal_mulai_hukuman'
-            );
-
-
-        const tanggalSelesaiInput =
-            document.getElementById(
-                'tanggal_selesai_hukuman'
-            );
-
-
-        const tanggalSelesaiRegister =
-            document.getElementById(
-                'tanggal_selesai_register_f'
-            );
-
-
-
-        /* =========================================================
-           FORMAT TANGGAL
-        ========================================================== */
-
-        function formatTanggal(tanggal) {
-
-            if (!tanggal) {
-                return '';
-            }
-
-            const date =
-                new Date(
-                    tanggal + 'T00:00:00'
-                );
-
-            const hari =
-                String(
-                    date.getDate()
-                ).padStart(2, '0');
-
-            const bulan =
-                String(
-                    date.getMonth() + 1
-                ).padStart(2, '0');
-
-            const tahun =
-                date.getFullYear();
-
-            return (
-                hari +
-                '/' +
-                bulan +
-                '/' +
-                tahun
-            );
-
-        }
-
-
-
-        /* =========================================================
-           TAMBAH HARI
-        ========================================================== */
-
-        function tambahHari(
-            tanggal,
-            jumlah
-        ) {
-
-            const date =
-                new Date(
-                    tanggal + 'T00:00:00'
-                );
-
-            date.setDate(
-                date.getDate() + jumlah
-            );
-
-            const tahun =
-                date.getFullYear();
-
-            const bulan =
-                String(
-                    date.getMonth() + 1
-                ).padStart(2, '0');
-
-            const hari =
-                String(
-                    date.getDate()
-                ).padStart(2, '0');
-
-            return (
-                tahun +
-                '-' +
-                bulan +
-                '-' +
-                hari
-            );
-
-        }
-
-
-
-        /* =========================================================
-           TAMBAH BULAN
-        ========================================================== */
-
-        function tambahBulan(
-            tanggal,
-            jumlah
-        ) {
-
-            const date =
-                new Date(
-                    tanggal + 'T00:00:00'
-                );
-
-            date.setMonth(
-                date.getMonth() + jumlah
-            );
-
-            const tahun =
-                date.getFullYear();
-
-            const bulan =
-                String(
-                    date.getMonth() + 1
-                ).padStart(2, '0');
-
-            const hari =
-                String(
-                    date.getDate()
-                ).padStart(2, '0');
-
-            return (
-                tahun +
-                '-' +
-                bulan +
-                '-' +
-                hari
-            );
-
-        }
-
-
-
-        /* =========================================================
-           RENTANG HARI
-           
-           1 hari = tanggal awal sampai tanggal awal.
-           6 hari = tanggal awal + 5.
-        ========================================================== */
-
-        function rentang(
-            tanggal,
-            jumlahHari
-        ) {
-
-            return {
-
-                mulai: tanggal,
-
-                selesai:
-                    tambahHari(
-                        tanggal,
-                        jumlahHari - 1
-                    )
-
-            };
-
-        }
-
-
-
-        /* =========================================================
-           NAMA PARAMETER
-        ========================================================== */
-
-        function namaParameter(
-            parameter
-        ) {
-
-            const daftar = {
-
-                kunjungan:
-                    'Tidak diperbolehkan menerima kunjungan',
-
-                wartel:
-                    'Tidak diperbolehkan menggunakan wartel',
-
-                koperasi:
-                    'Tidak diperbolehkan belanja koperasi',
-
-                kebersihan:
-                    'Melaksanakan pembinaan kebersihan'
-
-            };
-
-            return daftar[parameter] || '';
-
-        }
-
-
-
-        /* =========================================================
-           GENERATE RINGAN / SEDANG
-        ========================================================== */
-
-        function generateSedangRingan(
-            jenis,
-            tanggal,
-            parameter,
-            hari
-        ) {
-
-            const periode =
-                rentang(
-                    tanggal,
-                    hari
-                );
-
-
-            const label =
-                jenis === 'sedang'
-                    ? 'PELANGGARAN SEDANG'
-                    : 'PELANGGARAN RINGAN';
-
-
-            const teks =
-
-                label +
-                '\n\n' +
-
-                namaParameter(
-                    parameter
-                ) +
-
-                ' selama ' +
-
-                hari +
-
-                ' (' +
-
-                angkaKeTeks(hari) +
-
-                ') hari terhitung mulai tanggal ' +
-
-                formatTanggal(
-                    periode.mulai
-                ) +
-
-                ' s/d ' +
-
-                formatTanggal(
-                    periode.selesai
-                ) +
-
-                '.';
-
-
-            return {
-
-                teks: teks,
-
-                mulai: periode.mulai,
-
-                selesai: periode.selesai
-
-            };
-
-        }
-
-
-
-        /* =========================================================
-           ANGKA KE TEKS
-        ========================================================== */
-
-        function angkaKeTeks(
-            angka
-        ) {
-
-            const angkaTeks = {
-
-                1: 'satu',
-                2: 'dua',
-                3: 'tiga',
-                4: 'empat',
-                5: 'lima',
-                6: 'enam',
-                7: 'tujuh',
-                8: 'delapan',
-                9: 'sembilan',
-                10: 'sepuluh',
-                11: 'sebelas',
-                12: 'dua belas',
-                13: 'tiga belas',
-                14: 'empat belas',
-                15: 'lima belas',
-                16: 'enam belas',
-                17: 'tujuh belas',
-                18: 'delapan belas',
-                19: 'sembilan belas',
-                20: 'dua puluh',
-                21: 'dua puluh satu',
-                22: 'dua puluh dua',
-                23: 'dua puluh tiga',
-                24: 'dua puluh empat',
-                25: 'dua puluh lima',
-                26: 'dua puluh enam',
-                27: 'dua puluh tujuh',
-                28: 'dua puluh delapan',
-                29: 'dua puluh sembilan',
-                30: 'tiga puluh'
-            };
-
-            return (
-                angkaTeks[angka] ||
-                angka
-            );
-
-        }
-
-
-
-        /* =========================================================
-           GENERATE BERAT
-        ========================================================== */
-
-        function generateBerat(
-            tanggal
-        ) {
-
-            /*
-             * TUTUPAN SUNYI
-             * 12 hari termasuk tanggal awal
-             */
-
-            const tutupan =
-                rentang(
-                    tanggal,
-                    12
-                );
-
-
-            /*
-             * LARANGAN
-             * Dimulai sehari setelah tutupan
-             */
-
-            const laranganMulai =
-                tambahHari(
-                    tutupan.selesai,
-                    1
-                );
-
-
-            const larangan =
-                rentang(
-                    laranganMulai,
-                    12
-                );
-
-
-            /*
-             * PEMBINAAN KEBERSIHAN
-             * 30 hari
-             */
-
-            const kebersihan =
-                rentang(
-                    laranganMulai,
-                    30
-                );
-
-
-            /*
-             * SELESAI REGISTER F
-             *
-             * Selesai tutupan sunyi
-             * + 13 bulan
-             */
-
-            const selesaiRegister =
-                tambahBulan(
-                    tutupan.selesai,
-                    13
-                );
-
-
-            const teks =
-
-                'PELANGGARAN BERAT\n\n' +
-
-                'Tutupan sunyi selama 12 (dua belas) hari terhitung mulai tanggal ' +
-
-                formatTanggal(
-                    tutupan.mulai
-                ) +
-
-                ' s/d ' +
-
-                formatTanggal(
-                    tutupan.selesai
-                ) +
-
-                '.\n\n' +
-
-                'TIDAK DIPERBOLEHKAN WARTEL, MENERIMA KUNJUNGAN, dan BELANJA KOPERASI selama 12 (dua belas) hari terhitung mulai tanggal ' +
-
-                formatTanggal(
-                    larangan.mulai
-                ) +
-
-                ' s/d tanggal ' +
-
-                formatTanggal(
-                    larangan.selesai
-                ) +
-
-                '.\n\n' +
-
-                'Melaksanakan pembinaan kebersihan selama 30 (tiga puluh) hari mulai tanggal ' +
-
-                formatTanggal(
-                    kebersihan.mulai
-                ) +
-
-                ' s/d ' +
-
-                formatTanggal(
-                    kebersihan.selesai
-                ) +
-
-                ' serta tetap mengikuti kegiatan pembinaan.';
-
-
-            return {
-
-                teks: teks,
-
-                mulai: tutupan.mulai,
-
-                selesai:
-                    kebersihan.selesai,
-
-                selesaiRegister:
-                    selesaiRegister
-
-            };
-
-        }
-
-
-
-        /* =========================================================
-           UPDATE TAMPILAN FIELD
-        ========================================================== */
-
-        function updateFieldVisibility() {
-
-            const jenis =
-                jenisPelanggaran.value;
-
-
-            if (
-                jenis === 'sedang' ||
-                jenis === 'ringan'
-            ) {
-
-                parameterWrapper.classList.remove(
-                    'hidden'
-                );
-
-                jumlahHariWrapper.classList.remove(
-                    'hidden'
-                );
-
-                jenisHukuman.required = true;
-
-                jumlahHari.required = true;
-
-            } else {
-
-                parameterWrapper.classList.add(
-                    'hidden'
-                );
-
-                jumlahHariWrapper.classList.add(
-                    'hidden'
-                );
-
-                jenisHukuman.required = false;
-
-                jumlahHari.required = false;
-
-            }
-
-        }
-
-
-
-        /* =========================================================
-           UPDATE HUKUMAN
-        ========================================================== */
-
-        function updateHukuman() {
-
-            const jenis =
-                jenisPelanggaran.value;
-
-
-            const tanggal =
-                tanggalMulaiSel.value;
-
-
-            updateFieldVisibility();
-
-
-            if (
-                !jenis ||
-                !tanggal
-            ) {
-
-                hukumanPreview.innerHTML =
-
-                    '<span class="text-slate-400">' +
-
-                    'Silakan pilih jenis pelanggaran dan tanggal mulai hukuman.' +
-
-                    '</span>';
-
-                return;
-
-            }
-
-
-            let hasil = null;
-
-
-
-            /* =====================================================
-               BERAT
-            ===================================================== */
-
-            if (
-                jenis === 'berat'
-            ) {
-
-                hasil =
-                    generateBerat(
-                        tanggal
-                    );
-
-            }
-
-
-
-            /* =====================================================
-               SEDANG / RINGAN
-            ===================================================== */
-
-            else {
-
-                const parameter =
-                    jenisHukuman.value;
-
-                const hari =
-                    parseInt(
-                        jumlahHari.value
+    <script>
+        document.addEventListener(
+            'DOMContentLoaded',
+            function() {
+
+
+                const jenisPelanggaran =
+                    document.getElementById(
+                        'jenis_pelanggaran'
                     );
 
 
-                if (
-                    !parameter ||
-                    !hari ||
-                    hari < 1
-                ) {
+                const parameterWrapper =
+                    document.getElementById(
+                        'parameterWrapper'
+                    );
 
-                    hukumanPreview.innerHTML =
 
-                        '<span class="text-slate-400">' +
+                const jumlahHariWrapper =
+                    document.getElementById(
+                        'jumlahHariWrapper'
+                    );
 
-                        'Silakan pilih parameter hukuman dan masukkan jumlah hari.' +
 
-                        '</span>';
+                const jenisHukuman =
+                    document.getElementById(
+                        'jenis_hukuman'
+                    );
 
-                    return;
+
+                const jumlahHari =
+                    document.getElementById(
+                        'jumlah_hari'
+                    );
+
+
+                const tanggalMulaiSel =
+                    document.getElementById(
+                        'tanggal_mulai_sel'
+                    );
+
+
+                const hukumanPreview =
+                    document.getElementById(
+                        'hukumanPreview'
+                    );
+
+
+                const hukumanInput =
+                    document.getElementById(
+                        'hukuman_tata_tertib'
+                    );
+
+
+                const tanggalMulaiInput =
+                    document.getElementById(
+                        'tanggal_mulai_hukuman'
+                    );
+
+
+                const tanggalSelesaiInput =
+                    document.getElementById(
+                        'tanggal_selesai_hukuman'
+                    );
+
+
+                const tanggalSelesaiRegister =
+                    document.getElementById(
+                        'tanggal_selesai_register_f'
+                    );
+
+
+
+                /* =========================================================
+                   FORMAT TANGGAL
+                ========================================================== */
+
+                function formatTanggal(tanggal) {
+
+                    if (!tanggal) {
+                        return '';
+                    }
+
+                    const date =
+                        new Date(
+                            tanggal + 'T00:00:00'
+                        );
+
+                    const hari =
+                        String(
+                            date.getDate()
+                        ).padStart(2, '0');
+
+                    const bulan =
+                        String(
+                            date.getMonth() + 1
+                        ).padStart(2, '0');
+
+                    const tahun =
+                        date.getFullYear();
+
+                    return (
+                        hari +
+                        '/' +
+                        bulan +
+                        '/' +
+                        tahun
+                    );
 
                 }
 
 
-                hasil =
-                    generateSedangRingan(
-                        jenis,
-                        tanggal,
-                        parameter,
+
+                /* =========================================================
+                   TAMBAH HARI
+                ========================================================== */
+
+                function tambahHari(
+                    tanggal,
+                    jumlah
+                ) {
+
+                    const date =
+                        new Date(
+                            tanggal + 'T00:00:00'
+                        );
+
+                    date.setDate(
+                        date.getDate() + jumlah
+                    );
+
+                    const tahun =
+                        date.getFullYear();
+
+                    const bulan =
+                        String(
+                            date.getMonth() + 1
+                        ).padStart(2, '0');
+
+                    const hari =
+                        String(
+                            date.getDate()
+                        ).padStart(2, '0');
+
+                    return (
+                        tahun +
+                        '-' +
+                        bulan +
+                        '-' +
                         hari
                     );
 
-            }
+                }
 
 
 
-            /* =====================================================
-               PREVIEW
-            ===================================================== */
+                /* =========================================================
+                   TAMBAH BULAN
+                ========================================================== */
 
-            hukumanPreview.textContent =
-                hasil.teks;
-
-
-
-            /* =====================================================
-               HIDDEN FIELD
-            ===================================================== */
-
-            hukumanInput.value =
-                hasil.teks;
-
-
-            tanggalMulaiInput.value =
-                hasil.mulai;
-
-
-            tanggalSelesaiInput.value =
-                hasil.selesai;
-
-
-
-            /* =====================================================
-               SELESAI REGISTER F
-            ===================================================== */
-
-            if (
-                jenis === 'berat'
-            ) {
-
-                tanggalSelesaiRegister.value =
-                    hasil.selesaiRegister;
-
-            } else {
-
-                tanggalSelesaiRegister.value =
-                    hasil.selesai;
-
-            }
-
-        }
-
-
-
-        /* =========================================================
-           EVENT
-        ========================================================== */
-
-        jenisPelanggaran.addEventListener(
-            'change',
-            updateHukuman
-        );
-
-
-        jenisHukuman.addEventListener(
-            'change',
-            updateHukuman
-        );
-
-
-        jumlahHari.addEventListener(
-            'input',
-            updateHukuman
-        );
-
-
-        tanggalMulaiSel.addEventListener(
-            'change',
-            updateHukuman
-        );
-
-
-
-        /* =========================================================
-           LOAD DATA EDIT
-        ========================================================== */
-
-        updateFieldVisibility();
-
-
-        /*
-         * Jangan langsung menimpa tanggal selesai Register F
-         * ketika halaman edit dibuka kalau user belum mengubah
-         * data hukuman.
-         *
-         * Preview tetap dibuat berdasarkan data yang tersedia.
-         */
-
-        if (
-            jenisPelanggaran.value &&
-            tanggalMulaiSel.value
-        ) {
-
-            const jenis =
-                jenisPelanggaran.value;
-
-
-            if (
-                jenis === 'berat'
-            ) {
-
-                const hasil =
-                    generateBerat(
-                        tanggalMulaiSel.value
-                    );
-
-
-                hukumanPreview.textContent =
-                    hasil.teks;
-
-            }
-
-            else if (
-                jenis === 'sedang' ||
-                jenis === 'ringan'
-            ) {
-
-                if (
-                    jenisHukuman.value &&
-                    jumlahHari.value
+                function tambahBulan(
+                    tanggal,
+                    jumlah
                 ) {
 
-                    const hasil =
-                        generateSedangRingan(
-                            jenis,
-                            tanggalMulaiSel.value,
-                            jenisHukuman.value,
-                            parseInt(
-                                jumlahHari.value
-                            )
+                    const date =
+                        new Date(
+                            tanggal + 'T00:00:00'
                         );
 
+                    date.setMonth(
+                        date.getMonth() + jumlah
+                    );
+
+                    const tahun =
+                        date.getFullYear();
+
+                    const bulan =
+                        String(
+                            date.getMonth() + 1
+                        ).padStart(2, '0');
+
+                    const hari =
+                        String(
+                            date.getDate()
+                        ).padStart(2, '0');
+
+                    return (
+                        tahun +
+                        '-' +
+                        bulan +
+                        '-' +
+                        hari
+                    );
+
+                }
+
+
+
+                /* =========================================================
+                   RENTANG HARI
+
+                   1 hari = tanggal awal sampai tanggal awal.
+                   6 hari = tanggal awal + 5.
+                ========================================================== */
+
+                function rentang(
+                    tanggal,
+                    jumlahHari
+                ) {
+
+                    return {
+
+                        mulai: tanggal,
+
+                        selesai: tambahHari(
+                            tanggal,
+                            jumlahHari - 1
+                        )
+
+                    };
+
+                }
+
+
+
+                /* =========================================================
+                   NAMA PARAMETER
+                ========================================================== */
+
+                function namaParameter(
+                    parameter
+                ) {
+
+                    const daftar = {
+
+                        kunjungan: 'Tidak diperbolehkan menerima kunjungan',
+
+                        wartel: 'Tidak diperbolehkan menggunakan wartel',
+
+                        koperasi: 'Tidak diperbolehkan belanja koperasi',
+
+                        kebersihan: 'Melaksanakan pembinaan kebersihan'
+
+                    };
+
+                    return daftar[parameter] || '';
+
+                }
+
+
+
+                /* =========================================================
+                   GENERATE RINGAN / SEDANG
+                ========================================================== */
+
+                function generateSedangRingan(
+                    jenis,
+                    tanggal,
+                    parameter,
+                    hari
+                ) {
+
+                    const periode =
+                        rentang(
+                            tanggal,
+                            hari
+                        );
+
+
+                    const label =
+                        jenis === 'sedang' ?
+                        'PELANGGARAN SEDANG' :
+                        'PELANGGARAN RINGAN';
+
+
+                    const teks =
+
+                        label +
+                        '\n\n' +
+
+                        namaParameter(
+                            parameter
+                        ) +
+
+                        ' selama ' +
+
+                        hari +
+
+                        ' (' +
+
+                        angkaKeTeks(hari) +
+
+                        ') hari terhitung mulai tanggal ' +
+
+                        formatTanggal(
+                            periode.mulai
+                        ) +
+
+                        ' s/d ' +
+
+                        formatTanggal(
+                            periode.selesai
+                        ) +
+
+                        '.';
+
+
+                    return {
+
+                        teks: teks,
+
+                        mulai: periode.mulai,
+
+                        selesai: periode.selesai
+
+                    };
+
+                }
+
+
+
+                /* =========================================================
+                   ANGKA KE TEKS
+                ========================================================== */
+
+                function angkaKeTeks(
+                    angka
+                ) {
+
+                    const angkaTeks = {
+
+                        1: 'satu',
+                        2: 'dua',
+                        3: 'tiga',
+                        4: 'empat',
+                        5: 'lima',
+                        6: 'enam',
+                        7: 'tujuh',
+                        8: 'delapan',
+                        9: 'sembilan',
+                        10: 'sepuluh',
+                        11: 'sebelas',
+                        12: 'dua belas',
+                        13: 'tiga belas',
+                        14: 'empat belas',
+                        15: 'lima belas',
+                        16: 'enam belas',
+                        17: 'tujuh belas',
+                        18: 'delapan belas',
+                        19: 'sembilan belas',
+                        20: 'dua puluh',
+                        21: 'dua puluh satu',
+                        22: 'dua puluh dua',
+                        23: 'dua puluh tiga',
+                        24: 'dua puluh empat',
+                        25: 'dua puluh lima',
+                        26: 'dua puluh enam',
+                        27: 'dua puluh tujuh',
+                        28: 'dua puluh delapan',
+                        29: 'dua puluh sembilan',
+                        30: 'tiga puluh'
+                    };
+
+                    return (
+                        angkaTeks[angka] ||
+                        angka
+                    );
+
+                }
+
+
+
+                /* =========================================================
+                   GENERATE BERAT
+                ========================================================== */
+
+                function generateBerat(
+                    tanggal
+                ) {
+
+                    /*
+                     * TUTUPAN SUNYI
+                     * 12 hari termasuk tanggal awal
+                     */
+
+                    const tutupan =
+                        rentang(
+                            tanggal,
+                            12
+                        );
+
+
+                    /*
+                     * LARANGAN
+                     * Dimulai sehari setelah tutupan
+                     */
+
+                    const laranganMulai =
+                        tambahHari(
+                            tutupan.selesai,
+                            1
+                        );
+
+
+                    const larangan =
+                        rentang(
+                            laranganMulai,
+                            12
+                        );
+
+
+                    /*
+                     * PEMBINAAN KEBERSIHAN
+                     * 30 hari
+                     */
+
+                    const kebersihan =
+                        rentang(
+                            laranganMulai,
+                            30
+                        );
+
+
+                    /*
+                     * SELESAI REGISTER F
+                     *
+                     * Selesai tutupan sunyi
+                     * + 13 bulan
+                     */
+
+                    const selesaiRegister =
+                        tambahBulan(
+                            tutupan.selesai,
+                            13
+                        );
+
+
+                    const teks =
+
+                        'PELANGGARAN BERAT\n\n' +
+
+                        'Tutupan sunyi selama 12 (dua belas) hari terhitung mulai tanggal ' +
+
+                        formatTanggal(
+                            tutupan.mulai
+                        ) +
+
+                        ' s/d ' +
+
+                        formatTanggal(
+                            tutupan.selesai
+                        ) +
+
+                        '.\n\n' +
+
+                        'TIDAK DIPERBOLEHKAN WARTEL, MENERIMA KUNJUNGAN, dan BELANJA KOPERASI selama 12 (dua belas) hari terhitung mulai tanggal ' +
+
+                        formatTanggal(
+                            larangan.mulai
+                        ) +
+
+                        ' s/d tanggal ' +
+
+                        formatTanggal(
+                            larangan.selesai
+                        ) +
+
+                        '.\n\n' +
+
+                        'Melaksanakan pembinaan kebersihan selama 30 (tiga puluh) hari mulai tanggal ' +
+
+                        formatTanggal(
+                            kebersihan.mulai
+                        ) +
+
+                        ' s/d ' +
+
+                        formatTanggal(
+                            kebersihan.selesai
+                        ) +
+
+                        ' serta tetap mengikuti kegiatan pembinaan.';
+
+
+                    return {
+
+                        teks: teks,
+
+                        mulai: tutupan.mulai,
+
+                        selesai: kebersihan.selesai,
+
+                        selesaiRegister: selesaiRegister
+
+                    };
+
+                }
+
+
+
+                /* =========================================================
+                   UPDATE TAMPILAN FIELD
+                ========================================================== */
+
+                function updateFieldVisibility() {
+
+                    const jenis =
+                        jenisPelanggaran.value;
+
+
+                    if (
+                        jenis === 'sedang' ||
+                        jenis === 'ringan'
+                    ) {
+
+                        parameterWrapper.classList.remove(
+                            'hidden'
+                        );
+
+                        jumlahHariWrapper.classList.remove(
+                            'hidden'
+                        );
+
+                        jenisHukuman.required = true;
+
+                        jumlahHari.required = true;
+
+                    } else {
+
+                        parameterWrapper.classList.add(
+                            'hidden'
+                        );
+
+                        jumlahHariWrapper.classList.add(
+                            'hidden'
+                        );
+
+                        jenisHukuman.required = false;
+
+                        jumlahHari.required = false;
+
+                    }
+
+                }
+
+
+
+                /* =========================================================
+                   UPDATE HUKUMAN
+                ========================================================== */
+
+                function updateHukuman() {
+
+                    const jenis =
+                        jenisPelanggaran.value;
+
+
+                    const tanggal =
+                        tanggalMulaiSel.value;
+
+
+                    updateFieldVisibility();
+
+
+                    if (
+                        !jenis ||
+                        !tanggal
+                    ) {
+
+                        hukumanPreview.innerHTML =
+
+                            '<span class="text-slate-400">' +
+
+                            'Silakan pilih jenis pelanggaran dan tanggal mulai hukuman.' +
+
+                            '</span>';
+
+                        return;
+
+                    }
+
+
+                    let hasil = null;
+
+
+
+                    /* =====================================================
+                       BERAT
+                    ===================================================== */
+
+                    if (
+                        jenis === 'berat'
+                    ) {
+
+                        hasil =
+                            generateBerat(
+                                tanggal
+                            );
+
+                    }
+
+
+
+                    /* =====================================================
+                       SEDANG / RINGAN
+                    ===================================================== */
+                    else {
+
+                        const parameter =
+                            jenisHukuman.value;
+
+                        const hari =
+                            parseInt(
+                                jumlahHari.value
+                            );
+
+
+                        if (
+                            !parameter ||
+                            !hari ||
+                            hari < 1
+                        ) {
+
+                            hukumanPreview.innerHTML =
+
+                                '<span class="text-slate-400">' +
+
+                                'Silakan pilih parameter hukuman dan masukkan jumlah hari.' +
+
+                                '</span>';
+
+                            return;
+
+                        }
+
+
+                        hasil =
+                            generateSedangRingan(
+                                jenis,
+                                tanggal,
+                                parameter,
+                                hari
+                            );
+
+                    }
+
+
+
+                    /* =====================================================
+                       PREVIEW
+                    ===================================================== */
 
                     hukumanPreview.textContent =
                         hasil.teks;
 
+
+
+                    /* =====================================================
+                       HIDDEN FIELD
+                    ===================================================== */
+
+                    hukumanInput.value =
+                        hasil.teks;
+
+
+                    tanggalMulaiInput.value =
+                        hasil.mulai;
+
+
+                    tanggalSelesaiInput.value =
+                        hasil.selesai;
+
+
+
+                    /* =====================================================
+                       SELESAI REGISTER F
+                    ===================================================== */
+
+                    if (
+                        jenis === 'berat'
+                    ) {
+
+                        tanggalSelesaiRegister.value =
+                            hasil.selesaiRegister;
+
+                    } else {
+
+                        tanggalSelesaiRegister.value =
+                            hasil.selesai;
+
+                    }
+
                 }
 
-                else if (
-                    hukumanInput.value
+
+
+                /* =========================================================
+                   EVENT
+                ========================================================== */
+
+                jenisPelanggaran.addEventListener(
+                    'change',
+                    updateHukuman
+                );
+
+
+                jenisHukuman.addEventListener(
+                    'change',
+                    updateHukuman
+                );
+
+
+                jumlahHari.addEventListener(
+                    'input',
+                    updateHukuman
+                );
+
+
+                tanggalMulaiSel.addEventListener(
+                    'change',
+                    updateHukuman
+                );
+
+
+
+                /* =========================================================
+                   LOAD DATA EDIT
+                ========================================================== */
+
+                updateFieldVisibility();
+
+
+                /*
+                 * Jangan langsung menimpa tanggal selesai Register F
+                 * ketika halaman edit dibuka kalau user belum mengubah
+                 * data hukuman.
+                 *
+                 * Preview tetap dibuat berdasarkan data yang tersedia.
+                 */
+
+                if (
+                    jenisPelanggaran.value &&
+                    tanggalMulaiSel.value
                 ) {
 
-                    hukumanPreview.textContent =
-                        hukumanInput.value;
+                    const jenis =
+                        jenisPelanggaran.value;
+
+
+                    if (
+                        jenis === 'berat'
+                    ) {
+
+                        const hasil =
+                            generateBerat(
+                                tanggalMulaiSel.value
+                            );
+
+
+                        hukumanPreview.textContent =
+                            hasil.teks;
+
+                    } else if (
+                        jenis === 'sedang' ||
+                        jenis === 'ringan'
+                    ) {
+
+                        if (
+                            jenisHukuman.value &&
+                            jumlahHari.value
+                        ) {
+
+                            const hasil =
+                                generateSedangRingan(
+                                    jenis,
+                                    tanggalMulaiSel.value,
+                                    jenisHukuman.value,
+                                    parseInt(
+                                        jumlahHari.value
+                                    )
+                                );
+
+
+                            hukumanPreview.textContent =
+                                hasil.teks;
+
+                        } else if (
+                            hukumanInput.value
+                        ) {
+
+                            hukumanPreview.textContent =
+                                hukumanInput.value;
+
+                        }
+
+                    }
 
                 }
 
             }
 
-        }
-
-    }
-
-);
-
-</script>
+        );
+    </script>
 
 
 </body>

@@ -5,10 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         Detail Register F - SIKAM
@@ -22,16 +19,12 @@
     {{-- =========================================================
          FONT AWESOME
     ========================================================== --}}
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     {{-- =========================================================
          STYLE
     ========================================================== --}}
     <style>
-
         /* =========================================================
            LOGO DASHBOARD
         ========================================================== */
@@ -48,8 +41,7 @@
             color: white;
             font-size: 2rem;
             box-shadow:
-                0 8px 20px
-                rgba(37, 99, 235, 0.25);
+                0 8px 20px rgba(37, 99, 235, 0.25);
         }
 
         /* =========================================================
@@ -117,34 +109,29 @@
             }
 
         }
-
     </style>
 
 </head>
 
 
-<body
-    class="
+<body class="
         bg-slate-100
         font-sans
         antialiased
         text-slate-800
-    "
->
+    ">
 
-<div
-    class="
+    <div class="
         flex
         min-h-screen
-    "
->
+    ">
 
-    {{-- =========================================================
+        {{-- =========================================================
          SIDEBAR
     ========================================================== --}}
 
-    <aside
-        class="
+        <aside
+            class="
             w-64
             h-screen
             bg-slate-900
@@ -157,69 +144,64 @@
             sticky
             top-0
             overflow-hidden
-        "
-    >
+        ">
 
-        <div>
+            <div>
 
-            {{-- =================================================
+                {{-- =================================================
                  LOGO
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-center
                     px-1
                     py-3
                     mb-6
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         logo
                         flex
                         items-center
                         gap-3
                         w-full
-                    "
-                >
+                    ">
 
-                    {{-- ICON LOGO --}}
+                        {{-- ICON LOGO --}}
 
-                    <div
-                        class="
+                        <div
+                            class="
                             logo-dashboard
                             flex
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
+                        ">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
 
 
-                    {{-- NAMA SIKAM --}}
+                        {{-- NAMA SIKAM --}}
 
-                    <div>
+                        <div>
 
-                        <h2
-                            class="
+                            <h2
+                                class="
                                 text-white
                                 text-2xl
                                 font-extrabold
                                 leading-none
                                 tracking-tight
-                            "
-                        >
-                            SIKAM
-                        </h2>
+                            ">
+                                SIKAM
+                            </h2>
 
-                        <span
-                            class="
+                            <span
+                                class="
                                 block
                                 text-slate-300
                                 text-[7px]
@@ -227,30 +209,28 @@
                                 leading-[1.2]
                                 mt-1
                                 uppercase
-                            "
-                        >
-                            SISTEM INFORMASI KEAMANAN<br>
-                            DAN KETERTIBAN
-                        </span>
+                            ">
+                                SISTEM INFORMASI KEAMANAN<br>
+                                DAN KETERTIBAN
+                            </span>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
-
-            {{-- =================================================
+                {{-- =================================================
                  MENU SIDEBAR
             ================================================== --}}
 
-            <nav class="space-y-1">
+                <nav class="space-y-1">
 
-                {{-- DASHBOARD --}}
+                    {{-- DASHBOARD --}}
 
-                <a
-                    href="{{ route('dashboard') }}"
-                    class="
+                    <a href="{{ route('dashboard') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -261,35 +241,30 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('dashboard')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('dashboard')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-chart-pie
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Dashboard
-                    </span>
+                        <span>
+                            Dashboard
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- REGISTER F --}}
+                    {{-- REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.index') }}"
-                    class="
+                    <a href="{{ route('register-f.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -300,38 +275,33 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('register-f.index')
-                            || request()->routeIs('register-f.create')
-                            || request()->routeIs('register-f.edit')
-                            || request()->routeIs('register-f.show')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('register-f.index') ||
+                        request()->routeIs('register-f.create') ||
+                        request()->routeIs('register-f.edit') ||
+                        request()->routeIs('register-f.show')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-file-shield
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Register F
-                    </span>
+                        <span>
+                            Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY REGISTER F --}}
+                    {{-- HISTORY REGISTER F --}}
 
-                <a
-                    href="{{ route('register-f.history') }}"
-                    class="
+                    <a href="{{ route('register-f.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -342,35 +312,30 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('register-f.history')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('register-f.history')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-clock-rotate-left
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Register F
-                    </span>
+                        <span>
+                            History Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- MAPENALING --}}
+                    {{-- MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.index') }}"
-                    class="
+                    <a href="{{ route('mapenalink.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -381,38 +346,33 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('mapenalink.index')
-                            || request()->routeIs('mapenalink.create')
-                            || request()->routeIs('mapenalink.edit')
-                            || request()->routeIs('mapenalink.show')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('mapenalink.index') ||
+                        request()->routeIs('mapenalink.create') ||
+                        request()->routeIs('mapenalink.edit') ||
+                        request()->routeIs('mapenalink.show')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-user-group
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Mapenaling
-                    </span>
+                        <span>
+                            Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- HISTORY MAPENALING --}}
+                    {{-- HISTORY MAPENALING --}}
 
-                <a
-                    href="{{ route('mapenalink.history') }}"
-                    class="
+                    <a href="{{ route('mapenalink.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -423,63 +383,57 @@
                         text-base
                         transition
 
-                        {{
-                            request()->routeIs('mapenalink.history')
-                                ? 'bg-blue-600 text-white'
-                                : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                        {{ request()->routeIs('mapenalink.history')
+                            ? 'bg-blue-600 text-white'
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-box-archive
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Mapenaling
-                    </span>
+                        <span>
+                            History Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
-            </nav>
+                </nav>
 
-        </div>
+            </div>
 
 
-        {{-- =========================================================
+            {{-- =========================================================
              FOOTER SIDEBAR
         ========================================================== --}}
 
-        <div
-            class="
+            <div
+                class="
                 border-t
                 border-slate-800
                 pt-4
                 px-2
-            "
-        >
+            ">
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-between
                     text-sm
                     text-slate-400
-                "
-            >
+                ">
 
-                <span class="text-xs">
-                    Versi 2.0 Modern
-                </span>
+                    <span class="text-xs">
+                        Versi 2.0 Modern
+                    </span>
 
-                <span
-                    class="
+                    <span
+                        class="
                         bg-emerald-500/10
                         text-emerald-400
                         text-[10px]
@@ -487,37 +441,34 @@
                         py-0.5
                         rounded
                         font-semibold
-                    "
-                >
-                    Online
-                </span>
+                    ">
+                        Online
+                    </span>
+
+                </div>
 
             </div>
 
-        </div>
-
-    </aside>
+        </aside>
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          MAIN
     ========================================================== --}}
 
-    <div
-        class="
+        <div class="
             flex-1
             flex
             flex-col
             overflow-x-hidden
-        "
-    >
+        ">
 
-        {{-- =====================================================
+            {{-- =====================================================
              HEADER
         ====================================================== --}}
 
-        <header
-            class="
+            <header
+                class="
                 bg-slate-900
                 border-b
                 border-slate-700
@@ -529,339 +480,262 @@
                 sticky
                 top-0
                 z-10
-            "
-        >
+            ">
 
-            {{-- JUDUL HEADER --}}
+                {{-- JUDUL HEADER --}}
 
-            <div>
+                <div>
 
-                <h1
-                    class="
+                    <h1
+                        class="
                         text-2xl
                         font-bold
                         text-white
-                    "
-                >
-                    Detail Register F
-                </h1>
+                    ">
+                        Detail Register F
+                    </h1>
 
-                <p
-                    class="
+                    <p
+                        class="
                         text-sm
                         text-slate-400
                         mt-0.5
-                    "
-                >
-                    Riwayat pelanggaran dan hukuman tata tertib WBP
-                </p>
-
-            </div>
-
-
-            {{-- TANGGAL --}}
-
-            <div
-                class="
-                    flex
-                    items-center
-                    space-x-4
-                "
-            >
-
-                @php
-                    $hariIni = \Carbon\Carbon::now();
-                @endphp
-
-                <div
-                    class="
-                        text-right
-                        hidden
-                        sm:block
-                    "
-                >
-
-                    <strong
-                        class="
-                            block
-                            text-sm
-                            text-white
-                        "
-                    >
-                        {{ $hariIni->translatedFormat('d F Y') }}
-                    </strong>
-
-                    <span
-                        class="
-                            block
-                            text-[11px]
-                            text-slate-400
-                        "
-                    >
-                        {{ $hariIni->translatedFormat('l') }}
-                    </span>
+                    ">
+                        Riwayat pelanggaran dan hukuman tata tertib WBP
+                    </p>
 
                 </div>
 
-            </div>
 
-        </header>
+                {{-- TANGGAL --}}
+
+                <div
+                    class="
+                    flex
+                    items-center
+                    space-x-4
+                ">
+
+                    @php
+                        $hariIni = \Carbon\Carbon::now();
+                    @endphp
+
+                    <div
+                        class="
+                        text-right
+                        hidden
+                        sm:block
+                    ">
+
+                        <strong
+                            class="
+                            block
+                            text-sm
+                            text-white
+                        ">
+                            {{ $hariIni->translatedFormat('d F Y') }}
+                        </strong>
+
+                        <span
+                            class="
+                            block
+                            text-[11px]
+                            text-slate-400
+                        ">
+                            {{ $hariIni->translatedFormat('l') }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </header>
 
 
-        {{-- =====================================================
+            {{-- =====================================================
              DATA DETAIL
         ====================================================== --}}
 
-        @php
+            @php
 
-            /*
+                /*
             |--------------------------------------------------------------------------
             | TAHUN
             |--------------------------------------------------------------------------
             */
 
-            $tahun = (int) (
-                request('tahun') ?? now()->year
-            );
+                $tahun = (int) (request('tahun') ?? now()->year);
 
-
-            /*
+                /*
             |--------------------------------------------------------------------------
             | NAMA BULAN
             |--------------------------------------------------------------------------
             */
 
-            $namaBulan = [
+                $namaBulan = [
+                    1 => 'Januari',
+                    2 => 'Februari',
+                    3 => 'Maret',
+                    4 => 'April',
+                    5 => 'Mei',
+                    6 => 'Juni',
+                    7 => 'Juli',
+                    8 => 'Agustus',
+                    9 => 'September',
+                    10 => 'Oktober',
+                    11 => 'November',
+                    12 => 'Desember',
+                ];
 
-                1  => 'Januari',
-                2  => 'Februari',
-                3  => 'Maret',
-                4  => 'April',
-                5  => 'Mei',
-                6  => 'Juni',
-                7  => 'Juli',
-                8  => 'Agustus',
-                9  => 'September',
-                10 => 'Oktober',
-                11 => 'November',
-                12 => 'Desember',
-
-            ];
-
-
-            /*
+                /*
             |--------------------------------------------------------------------------
             | REKAP BULANAN
             |--------------------------------------------------------------------------
             */
 
-            $rekap = [];
+                $rekap = [];
 
-            $totalSemua = 0;
+                $totalSemua = 0;
 
+                for ($bulan = 1; $bulan <= 12; $bulan++) {
+                    $tanggalAwal = sprintf('%04d-%02d-01', $tahun, $bulan);
 
-            for (
-                $bulan = 1;
-                $bulan <= 12;
-                $bulan++
-            ) {
+                    $tanggalAkhir = date('Y-m-t', strtotime($tanggalAwal));
 
-                $tanggalAwal = sprintf(
-                    '%04d-%02d-01',
-                    $tahun,
-                    $bulan
-                );
-
-                $tanggalAkhir = date(
-                    'Y-m-t',
-                    strtotime($tanggalAwal)
-                );
-
-
-                /*
+                    /*
                 |--------------------------------------------------------------------------
                 | REGISTER F AKTIF
                 |--------------------------------------------------------------------------
                 */
 
-                $jumlahAktif = \App\Models\RegisterF::where(
-                    'nama_wbp',
-                    $registerF->nama_wbp
-                )
-                ->whereBetween(
-                    'tanggal_kejadian',
-                    [
-                        $tanggalAwal,
-                        $tanggalAkhir
-                    ]
-                )
-                ->count();
+                    $jumlahAktif = \App\Models\RegisterF::where('nama_wbp', $registerF->nama_wbp)
+                        ->whereBetween('tanggal_kejadian', [$tanggalAwal, $tanggalAkhir])
+                        ->count();
 
-
-                /*
+                    /*
                 |--------------------------------------------------------------------------
                 | HISTORY REGISTER F
                 |--------------------------------------------------------------------------
                 */
 
-                $jumlahHistory = \App\Models\HistoryRegisterF::where(
-                    'nama_wbp',
-                    $registerF->nama_wbp
-                )
-                ->whereBetween(
-                    'tanggal_kejadian',
-                    [
-                        $tanggalAwal,
-                        $tanggalAkhir
-                    ]
-                )
-                ->count();
+                    $jumlahHistory = \App\Models\HistoryRegisterF::where('nama_wbp', $registerF->nama_wbp)
+                        ->whereBetween('tanggal_kejadian', [$tanggalAwal, $tanggalAkhir])
+                        ->count();
 
-
-                /*
+                    /*
                 |--------------------------------------------------------------------------
                 | TOTAL BULAN
                 |--------------------------------------------------------------------------
                 */
 
-                $jumlahBulan =
-                    $jumlahAktif +
-                    $jumlahHistory;
+                    $jumlahBulan = $jumlahAktif + $jumlahHistory;
 
+                    $rekap[$bulan] = [
+                        'aktif' => $jumlahAktif,
+                        'history' => $jumlahHistory,
+                        'total' => $jumlahBulan,
+                    ];
 
-                $rekap[$bulan] = [
+                    $totalSemua += $jumlahBulan;
+                }
 
-                    'aktif'   => $jumlahAktif,
-                    'history' => $jumlahHistory,
-                    'total'   => $jumlahBulan,
-
-                ];
-
-
-                $totalSemua += $jumlahBulan;
-
-            }
-
-
-            /*
+                /*
             |--------------------------------------------------------------------------
             | DATA REGISTER F AKTIF
             |--------------------------------------------------------------------------
             */
 
-            $dataAktif = \App\Models\RegisterF::where(
-                'nama_wbp',
-                $registerF->nama_wbp
-            )
-            ->get()
-            ->map(function ($item) {
+                $dataAktif = \App\Models\RegisterF::where('nama_wbp', $registerF->nama_wbp)
+                    ->get()
+                    ->map(function ($item) {
+                        $item->sumber = 'Aktif';
 
-                $item->sumber = 'Aktif';
+                        return $item;
+                    });
 
-                return $item;
-
-            });
-
-
-            /*
+                /*
             |--------------------------------------------------------------------------
             | DATA HISTORY REGISTER F
             |--------------------------------------------------------------------------
             */
 
-            $dataHistory = \App\Models\HistoryRegisterF::where(
-                'nama_wbp',
-                $registerF->nama_wbp
-            )
-            ->get()
-            ->map(function ($item) {
+                $dataHistory = \App\Models\HistoryRegisterF::where('nama_wbp', $registerF->nama_wbp)
+                    ->get()
+                    ->map(function ($item) {
+                        $item->sumber = 'History';
 
-                $item->sumber = 'History';
+                        return $item;
+                    });
 
-                return $item;
-
-            });
-
-
-            /*
+                /*
             |--------------------------------------------------------------------------
             | GABUNG SELURUH RIWAYAT
             |--------------------------------------------------------------------------
             */
 
-            $seluruhRiwayat = $dataAktif
-                ->concat($dataHistory)
-                ->sortByDesc('tanggal_kejadian')
-                ->values();
+                $seluruhRiwayat = $dataAktif->concat($dataHistory)->sortByDesc('tanggal_kejadian')->values();
 
-        @endphp
+            @endphp
 
 
-        {{-- =====================================================
+            {{-- =====================================================
              CONTENT
         ====================================================== --}}
 
-        <main
-            class="
+            <main class="
                 p-8
                 space-y-8
                 detail-main
-            "
-        >
+            ">
 
-            {{-- =================================================
+                {{-- =================================================
                  JUDUL DETAIL
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     flex-col
                     md:flex-row
                     md:items-center
                     md:justify-between
                     gap-4
-                "
-            >
+                ">
 
-                <div>
+                    <div>
 
-                    <h2
-                        class="
+                        <h2
+                            class="
                             text-xl
                             font-bold
                             text-slate-900
-                        "
-                    >
-                        Detail Register F
-                    </h2>
+                        ">
+                            Detail Register F
+                        </h2>
 
-                    <p
-                        class="
+                        <p
+                            class="
                             text-xs
                             text-slate-500
                             mt-1
-                        "
-                    >
-                        Data riwayat Register F WBP
+                        ">
+                            Data riwayat Register F WBP
 
-                        <strong
-                            class="
+                            <strong
+                                class="
                                 text-slate-700
-                            "
-                        >
-                            {{ $registerF->nama_wbp }}
-                        </strong>
-                    </p>
+                            ">
+                                {{ $registerF->nama_wbp }}
+                            </strong>
+                        </p>
 
-                </div>
+                    </div>
 
 
-                {{-- KEMBALI --}}
+                    {{-- KEMBALI --}}
 
-                <a
-                    href="{{ route('register-f.index') }}"
-                    class="
+                    <a href="{{ route('register-f.index') }}"
+                        class="
                         bg-slate-700
                         hover:bg-slate-800
                         text-white
@@ -876,215 +750,194 @@
                         gap-2
                         transition
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <i class="fa-solid fa-arrow-left"></i>
+                        <i class="fa-solid fa-arrow-left"></i>
 
-                    Kembali ke Register F
+                        Kembali ke Register F
 
-                </a>
+                    </a>
 
-            </div>
+                </div>
 
 
-            {{-- =================================================
+                {{-- =================================================
                  TOTAL PELANGGARAN
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     shadow-sm
                     border
                     border-slate-200
                     p-6
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         flex
                         items-center
                         justify-between
                         gap-4
-                    "
-                >
+                    ">
 
-                    <div>
+                        <div>
 
-                        <span
-                            class="
+                            <span
+                                class="
                                 text-xs
                                 uppercase
                                 font-bold
                                 tracking-wider
                                 text-slate-500
-                            "
-                        >
-                            Total Pelanggaran Register F
-                        </span>
+                            ">
+                                Total Pelanggaran Register F
+                            </span>
 
-                        <p
-                            class="
+                            <p
+                                class="
                                 text-xs
                                 text-slate-400
                                 mt-1
-                            "
-                        >
-                            Tahun {{ $tahun }}
-                        </p>
+                            ">
+                                Tahun {{ $tahun }}
+                            </p>
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 items-baseline
                                 gap-2
                                 mt-2
-                            "
-                        >
+                            ">
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     text-3xl
                                     font-extrabold
                                     text-slate-900
-                                "
-                            >
-                                {{ number_format($totalSemua) }}
-                            </h2>
+                                ">
+                                    {{ number_format($totalSemua) }}
+                                </h2>
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     text-sm
                                     text-slate-500
-                                "
-                            >
-                                kali
-                            </span>
+                                ">
+                                    kali
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            class="
+                            p-3
+                            bg-blue-600
+                            rounded-lg
+                            text-white
+                        ">
+
+                            <i
+                                class="
+                                fa-solid
+                                fa-file-circle-exclamation
+                                text-xl
+                            "></i>
 
                         </div>
 
                     </div>
 
-
-                    <div
-                        class="
-                            p-3
-                            bg-blue-600
-                            rounded-lg
-                            text-white
-                        "
-                    >
-
-                        <i
-                            class="
-                                fa-solid
-                                fa-file-circle-exclamation
-                                text-xl
-                            "
-                        ></i>
-
-                    </div>
-
                 </div>
 
-            </div>
 
-
-            {{-- =================================================
+                {{-- =================================================
                  REKAP BULANAN
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     shadow-sm
                     border
                     border-slate-200
                     overflow-hidden
-                "
-            >
+                ">
 
-                {{-- HEADER REKAP --}}
-
-                <div
-                    class="
-                        p-6
-                        border-b
-                        border-slate-100
-                    "
-                >
+                    {{-- HEADER REKAP --}}
 
                     <div
                         class="
+                        p-6
+                        border-b
+                        border-slate-100
+                    ">
+
+                        <div
+                            class="
                             flex
                             flex-col
                             lg:flex-row
                             lg:items-center
                             lg:justify-between
                             gap-4
-                        "
-                    >
+                        ">
 
-                        <div>
+                            <div>
 
-                            <h2
-                                class="
+                                <h2
+                                    class="
                                     font-bold
                                     text-slate-900
                                     text-lg
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-chart-column
                                         text-blue-600
                                         mr-2
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Jumlah Pelanggaran Per Bulan
+                                    Jumlah Pelanggaran Per Bulan
 
-                            </h2>
+                                </h2>
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-xs
                                     text-slate-500
                                     mt-1
-                                "
-                            >
+                                ">
 
-                                WBP:
+                                    WBP:
 
-                                <strong
-                                    class="
+                                    <strong
+                                        class="
                                         text-slate-700
-                                    "
-                                >
-                                    {{ $registerF->nama_wbp }}
-                                </strong>
+                                    ">
+                                        {{ $registerF->nama_wbp }}
+                                    </strong>
 
-                            </p>
+                                </p>
 
-                        </div>
+                            </div>
 
 
-                        {{-- PILIH TAHUN --}}
+                            {{-- PILIH TAHUN --}}
 
-                        <form
-                            method="GET"
-                            action="{{ route('register-f.show', $registerF->id) }}"
-                        >
+                            <form method="GET" action="{{ route('register-f.show', $registerF->id) }}">
 
-                            <select
-                                name="tahun"
-                                class="
+                                <select name="tahun"
+                                    class="
                                     bg-white
                                     border
                                     border-slate-200
@@ -1098,57 +951,45 @@
                                     focus:ring-blue-500
                                     focus:border-blue-500
                                 "
-                                onchange="this.form.submit()"
-                            >
+                                    onchange="this.form.submit()">
 
-                                @php
-                                    $tahun_sekarang = now()->year;
-                                @endphp
+                                    @php
+                                        $tahun_sekarang = now()->year;
+                                    @endphp
 
-                                @for(
-                                    $t = $tahun_sekarang - 5;
-                                    $t <= $tahun_sekarang + 1;
-                                    $t++
-                                )
+                                    @for ($t = $tahun_sekarang - 5; $t <= $tahun_sekarang + 1; $t++)
+                                        <option value="{{ $t }}" {{ $t == $tahun ? 'selected' : '' }}>
+                                            {{ $t }}
+                                        </option>
+                                    @endfor
 
-                                    <option
-                                        value="{{ $t }}"
-                                        {{ $t == $tahun ? 'selected' : '' }}
-                                    >
-                                        {{ $t }}
-                                    </option>
+                                </select>
 
-                                @endfor
+                            </form>
 
-                            </select>
-
-                        </form>
+                        </div>
 
                     </div>
 
-                </div>
 
+                    {{-- TABLE REKAP --}}
 
-                {{-- TABLE REKAP --}}
-
-                <div
-                    class="
+                    <div
+                        class="
                         overflow-x-auto
                         table-scroll
-                    "
-                >
+                    ">
 
-                    <table
-                        class="
+                        <table
+                            class="
                             w-full
                             text-left
                             text-xs
                             text-slate-600
-                        "
-                    >
+                        ">
 
-                        <thead
-                            class="
+                            <thead
+                                class="
                                 bg-slate-50
                                 text-slate-700
                                 uppercase
@@ -1156,85 +997,118 @@
                                 text-[10px]
                                 border-b
                                 border-slate-200
-                            "
-                        >
+                            ">
 
-                            <tr>
+                                <tr>
 
-                                <th class="p-4">
-                                    No
-                                </th>
+                                    <th class="p-4">
+                                        No
+                                    </th>
 
-                                <th class="p-4">
-                                    Bulan
-                                </th>
+                                    <th class="p-4">
+                                        Bulan
+                                    </th>
 
-                                <th class="p-4">
-                                    Jumlah Pelanggaran
-                                </th>
+                                    <th class="p-4">
+                                        Jumlah Pelanggaran
+                                    </th>
 
-                            </tr>
+                                </tr>
 
-                        </thead>
+                            </thead>
 
 
-                        <tbody
-                            class="
+                            <tbody
+                                class="
                                 divide-y
                                 divide-slate-100
-                            "
-                        >
+                            ">
 
-                            @foreach(
-                                $rekap
-                                as $bulan => $data
-                            )
-
-                                <tr
-                                    class="
+                                @foreach ($rekap as $bulan => $data)
+                                    <tr
+                                        class="
                                         hover:bg-slate-50
                                         transition
-                                    "
-                                >
+                                    ">
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             font-bold
                                             text-slate-800
-                                        "
-                                    >
-                                        {{ $loop->iteration }}
-                                    </td>
+                                        ">
+                                            {{ $loop->iteration }}
+                                        </td>
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             font-semibold
                                             text-slate-700
-                                        "
-                                    >
-                                        {{ $namaBulan[$bulan] }}
+                                        ">
+                                            {{ $namaBulan[$bulan] }}
+                                        </td>
+
+                                        <td class="p-4">
+
+                                            <span
+                                                class="
+                                                text-blue-600
+                                                font-bold
+                                                text-sm
+                                            ">
+                                                {{ $data['total'] }}
+                                            </span>
+
+                                            <span
+                                                class="
+                                                text-slate-500
+                                                ml-1
+                                            ">
+                                                kali
+                                            </span>
+
+                                        </td>
+
+                                    </tr>
+                                @endforeach
+
+
+                                {{-- TOTAL --}}
+
+                                <tr
+                                    class="
+                                    bg-slate-50
+                                    border-t
+                                    border-slate-200
+                                ">
+
+                                    <td colspan="2"
+                                        class="
+                                        p-4
+                                        text-right
+                                        font-bold
+                                        text-slate-800
+                                    ">
+                                        TOTAL
                                     </td>
 
                                     <td class="p-4">
 
                                         <span
                                             class="
-                                                text-blue-600
-                                                font-bold
-                                                text-sm
-                                            "
-                                        >
-                                            {{ $data['total'] }}
+                                            text-blue-600
+                                            font-extrabold
+                                            text-sm
+                                        ">
+                                            {{ $totalSemua }}
                                         </span>
 
                                         <span
                                             class="
-                                                text-slate-500
-                                                ml-1
-                                            "
-                                        >
+                                            text-slate-500
+                                            ml-1
+                                        ">
                                             kali
                                         </span>
 
@@ -1242,155 +1116,97 @@
 
                                 </tr>
 
-                            @endforeach
+                            </tbody>
 
+                        </table>
 
-                            {{-- TOTAL --}}
-
-                            <tr
-                                class="
-                                    bg-slate-50
-                                    border-t
-                                    border-slate-200
-                                "
-                            >
-
-                                <td
-                                    colspan="2"
-                                    class="
-                                        p-4
-                                        text-right
-                                        font-bold
-                                        text-slate-800
-                                    "
-                                >
-                                    TOTAL
-                                </td>
-
-                                <td class="p-4">
-
-                                    <span
-                                        class="
-                                            text-blue-600
-                                            font-extrabold
-                                            text-sm
-                                        "
-                                    >
-                                        {{ $totalSemua }}
-                                    </span>
-
-                                    <span
-                                        class="
-                                            text-slate-500
-                                            ml-1
-                                        "
-                                    >
-                                        kali
-                                    </span>
-
-                                </td>
-
-                            </tr>
-
-                        </tbody>
-
-                    </table>
+                    </div>
 
                 </div>
 
-            </div>
 
-
-            {{-- =================================================
+                {{-- =================================================
                  RIWAYAT PELANGGARAN
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     shadow-sm
                     border
                     border-slate-200
                     overflow-hidden
-                "
-            >
+                ">
 
-                {{-- HEADER --}}
+                    {{-- HEADER --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         p-6
                         border-b
                         border-slate-100
-                    "
-                >
+                    ">
 
-                    <h2
-                        class="
+                        <h2
+                            class="
                             font-bold
                             text-slate-900
                             text-lg
-                        "
-                    >
+                        ">
 
-                        <i
-                            class="
+                            <i
+                                class="
                                 fa-solid
                                 fa-list
                                 text-blue-600
                                 mr-2
-                            "
-                        ></i>
+                            "></i>
 
-                        Riwayat Pelanggaran
+                            Riwayat Pelanggaran
 
-                    </h2>
+                        </h2>
 
-                    <p
-                        class="
+                        <p
+                            class="
                             text-xs
                             text-slate-500
                             mt-1
-                        "
-                    >
+                        ">
 
-                        Seluruh Register F milik
+                            Seluruh Register F milik
 
-                        <strong
-                            class="
+                            <strong
+                                class="
                                 text-slate-700
-                            "
-                        >
-                            {{ $registerF->nama_wbp }}
-                        </strong>
+                            ">
+                                {{ $registerF->nama_wbp }}
+                            </strong>
 
-                    </p>
+                        </p>
 
-                </div>
+                    </div>
 
 
-                {{-- TABLE --}}
+                    {{-- TABLE --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         overflow-x-auto
                         table-scroll
-                    "
-                >
+                    ">
 
-                    <table
-                        class="
+                        <table
+                            class="
                             detail-table
                             w-full
                             text-left
                             text-xs
                             text-slate-600
-                        "
-                    >
+                        ">
 
-                        <thead
-                            class="
+                            <thead
+                                class="
                                 bg-slate-50
                                 text-slate-700
                                 uppercase
@@ -1398,188 +1214,138 @@
                                 text-[10px]
                                 border-b
                                 border-slate-200
-                            "
-                        >
+                            ">
 
-                            <tr>
+                                <tr>
 
-                                <th class="p-4">
-                                    No
-                                </th>
+                                    <th class="p-4">
+                                        No
+                                    </th>
 
-                                <th class="p-4">
-                                    Tanggal
-                                </th>
+                                    <th class="p-4">
+                                        Tanggal
+                                    </th>
 
-                                <th class="p-4">
-                                    Jenis Pelanggaran
-                                </th>
+                                    <th class="p-4">
+                                        Jenis Pelanggaran
+                                    </th>
 
-                                <th class="p-4">
-                                    Kronologi
-                                </th>
+                                    <th class="p-4">
+                                        Kronologi
+                                    </th>
 
-                                <th class="p-4">
-                                    Hukuman Tata Tertib
-                                </th>
+                                    <th class="p-4">
+                                        Hukuman Tata Tertib
+                                    </th>
 
-                                <th class="p-4">
-                                    Selesai Hukuman
-                                </th>
+                                    <th class="p-4">
+                                        Selesai Hukuman
+                                    </th>
 
-                                <th class="p-4">
-                                    Selesai Register F
-                                </th>
+                                    <th class="p-4">
+                                        Selesai Register F
+                                    </th>
 
-                                <th class="p-4">
-                                    Status Data
-                                </th>
+                                    <th class="p-4">
+                                        Status Data
+                                    </th>
 
-                                <th class="p-4">
-                                    Keterangan
-                                </th>
+                                    <th class="p-4">
+                                        Keterangan
+                                    </th>
 
-                            </tr>
+                                </tr>
 
-                        </thead>
+                            </thead>
 
 
-                        <tbody
-                            class="
+                            <tbody
+                                class="
                                 divide-y
                                 divide-slate-100
-                            "
-                        >
+                            ">
 
-                            @forelse(
+                                @forelse(
                                 $seluruhRiwayat
                                 as $row
                             )
 
-                                @php
+                                    @php
 
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | JENIS PELANGGARAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $jenisPelanggaran = strtolower(
-                                        trim(
-                                            $row->jenis_pelanggaran
-                                            ?? ''
-                                        )
-                                    );
+                                        $jenisPelanggaran = strtolower(trim($row->jenis_pelanggaran ?? ''));
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | TANGGAL MULAI HUKUMAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $tanggalMulai = !empty(
-                                        $row->tanggal_mulai_hukuman
-                                    )
-                                        ? \Carbon\Carbon::parse(
-                                            $row->tanggal_mulai_hukuman
-                                        )
-                                        : null;
+                                        $tanggalMulai = !empty($row->tanggal_mulai_hukuman)
+                                            ? \Carbon\Carbon::parse($row->tanggal_mulai_hukuman)
+                                            : null;
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | DATA HUKUMAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $tutupanSelesai = null;
-                                    $laranganMulai = null;
-                                    $laranganSelesai = null;
-                                    $kebersihanMulai = null;
-                                    $kebersihanSelesai = null;
+                                        $tutupanSelesai = null;
+                                        $laranganMulai = null;
+                                        $laranganSelesai = null;
+                                        $kebersihanMulai = null;
+                                        $kebersihanSelesai = null;
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | PELANGGARAN BERAT
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    if (
-                                        $jenisPelanggaran === 'berat'
-                                        && $tanggalMulai
-                                    ) {
+                                        if ($jenisPelanggaran === 'berat' && $tanggalMulai) {
+                                            // Tutupan sunyi 12 hari
+                                            $tutupanSelesai = $tanggalMulai->copy()->addDays(11);
 
-                                        // Tutupan sunyi 12 hari
-                                        $tutupanSelesai =
-                                            $tanggalMulai
-                                                ->copy()
-                                                ->addDays(11);
+                                            // Larangan dimulai setelah tutupan
+                                            $laranganMulai = $tutupanSelesai->copy()->addDay();
 
+                                            // Larangan 12 hari
+                                            $laranganSelesai = $laranganMulai->copy()->addDays(11);
 
-                                        // Larangan dimulai setelah tutupan
-                                        $laranganMulai =
-                                            $tutupanSelesai
-                                                ->copy()
-                                                ->addDay();
+                                            // Kebersihan dimulai bersamaan
+                                            $kebersihanMulai = $laranganMulai->copy();
 
+                                            // Kebersihan 30 hari
+                                            $kebersihanSelesai = $kebersihanMulai->copy()->addDays(29);
+                                        }
 
-                                        // Larangan 12 hari
-                                        $laranganSelesai =
-                                            $laranganMulai
-                                                ->copy()
-                                                ->addDays(11);
-
-
-                                        // Kebersihan dimulai bersamaan
-                                        $kebersihanMulai =
-                                            $laranganMulai
-                                                ->copy();
-
-
-                                        // Kebersihan 30 hari
-                                        $kebersihanSelesai =
-                                            $kebersihanMulai
-                                                ->copy()
-                                                ->addDays(29);
-
-                                    }
-
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | SELESAI HUKUMAN
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $tanggalSelesaiHukuman =
-                                        !empty(
-                                            $row->tanggal_selesai_hukuman
-                                        )
-                                            ? \Carbon\Carbon::parse(
-                                                $row->tanggal_selesai_hukuman
-                                            )
+                                        $tanggalSelesaiHukuman = !empty($row->tanggal_selesai_hukuman)
+                                            ? \Carbon\Carbon::parse($row->tanggal_selesai_hukuman)
                                             : null;
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | SELESAI REGISTER F
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $tanggalSelesaiRegister =
-                                        !empty(
-                                            $row->tanggal_selesai_register_f
-                                        )
-                                            ? \Carbon\Carbon::parse(
-                                                $row->tanggal_selesai_register_f
-                                            )
+                                        $tanggalSelesaiRegister = !empty($row->tanggal_selesai_register_f)
+                                            ? \Carbon\Carbon::parse($row->tanggal_selesai_register_f)
                                             : null;
 
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | FALLBACK UNTUK DATA BERAT LAMA
                                     |--------------------------------------------------------------------------
@@ -1590,95 +1356,70 @@
                                     |
                                     */
 
-                                    if (
-                                        $jenisPelanggaran === 'berat'
-                                        && $tutupanSelesai
-                                        && !$tanggalSelesaiRegister
-                                    ) {
+                                        if (
+                                            $jenisPelanggaran === 'berat' &&
+                                            $tutupanSelesai &&
+                                            !$tanggalSelesaiRegister
+                                        ) {
+                                            $tanggalSelesaiRegister = $tutupanSelesai->copy()->addMonths(13);
+                                        }
 
-                                        $tanggalSelesaiRegister =
-                                            $tutupanSelesai
-                                                ->copy()
-                                                ->addMonths(13);
-
-                                    }
-
-
-                                    /*
+                                        /*
                                     |--------------------------------------------------------------------------
                                     | STATUS
                                     |--------------------------------------------------------------------------
                                     */
 
-                                    $sudahSelesai = false;
+                                        $sudahSelesai = false;
 
-                                    if (
-                                        $tanggalSelesaiRegister
-                                        && $tanggalSelesaiRegister->startOfDay()->lte(
-                                            now()->startOfDay()
-                                        )
-                                    ) {
+                                        if (
+                                            $tanggalSelesaiRegister &&
+                                            $tanggalSelesaiRegister->startOfDay()->lte(now()->startOfDay())
+                                        ) {
+                                            $sudahSelesai = true;
+                                        }
 
-                                        $sudahSelesai = true;
-
-                                    }
-
-                                @endphp
+                                    @endphp
 
 
-                                <tr
-                                    class="
+                                    <tr
+                                        class="
                                         hover:bg-slate-50
                                         transition
-                                    "
-                                >
+                                    ">
 
-                                    {{-- NO --}}
+                                        {{-- NO --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             font-bold
                                             text-slate-800
-                                        "
-                                    >
-                                        {{ $loop->iteration }}
-                                    </td>
+                                        ">
+                                            {{ $loop->iteration }}
+                                        </td>
 
 
-                                    {{-- TANGGAL --}}
+                                        {{-- TANGGAL --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        @if(
-                                            !empty(
-                                                $row->tanggal_kejadian
-                                            )
-                                        )
+                                            @if (!empty($row->tanggal_kejadian))
+                                                {{ \Carbon\Carbon::parse($row->tanggal_kejadian)->format('d/m/Y') }}
+                                            @else
+                                                -
+                                            @endif
 
-                                            {{ \Carbon\Carbon::parse(
-                                                $row->tanggal_kejadian
-                                            )->format('d/m/Y') }}
-
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- JENIS PELANGGARAN --}}
+                                        {{-- JENIS PELANGGARAN --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        @if(
-                                            $jenisPelanggaran === 'berat'
-                                        )
-
-                                            <span
-                                                class="
+                                            @if ($jenisPelanggaran === 'berat')
+                                                <span
+                                                    class="
                                                     inline-flex
                                                     items-center
                                                     gap-1
@@ -1689,27 +1430,21 @@
                                                     rounded
                                                     text-[10px]
                                                     font-bold
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-triangle-exclamation
                                                         text-[9px]
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                                Berat
+                                                    Berat
 
-                                            </span>
-
-                                        @elseif(
-                                            $jenisPelanggaran === 'sedang'
-                                        )
-
-                                            <span
-                                                class="
+                                                </span>
+                                            @elseif($jenisPelanggaran === 'sedang')
+                                                <span
+                                                    class="
                                                     inline-flex
                                                     items-center
                                                     gap-1
@@ -1720,27 +1455,21 @@
                                                     rounded
                                                     text-[10px]
                                                     font-bold
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-circle-exclamation
                                                         text-[9px]
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                                Sedang
+                                                    Sedang
 
-                                            </span>
-
-                                        @elseif(
-                                            $jenisPelanggaran === 'ringan'
-                                        )
-
-                                            <span
-                                                class="
+                                                </span>
+                                            @elseif($jenisPelanggaran === 'ringan')
+                                                <span
+                                                    class="
                                                     inline-flex
                                                     items-center
                                                     gap-1
@@ -1751,25 +1480,21 @@
                                                     rounded
                                                     text-[10px]
                                                     font-bold
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-circle-info
                                                         text-[9px]
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                                Ringan
+                                                    Ringan
 
-                                            </span>
-
-                                        @else
-
-                                            <span
-                                                class="
+                                                </span>
+                                            @else
+                                                <span
+                                                    class="
                                                     inline-flex
                                                     items-center
                                                     bg-slate-100
@@ -1779,307 +1504,246 @@
                                                     rounded
                                                     text-[10px]
                                                     font-semibold
-                                                "
-                                            >
-                                                -
-                                            </span>
+                                                ">
+                                                    -
+                                                </span>
+                                            @endif
 
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- KRONOLOGI --}}
+                                        {{-- KRONOLOGI --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             kronologi-cell
-                                        "
-                                    >
+                                        ">
 
-                                        {!! nl2br(
-                                            e(
-                                                $row->kronologi
-                                                ?? '-'
-                                            )
-                                        ) !!}
+                                            {!! nl2br(e($row->kronologi ?? '-')) !!}
 
-                                    </td>
+                                        </td>
 
 
-                                    {{-- HUKUMAN --}}
+                                        {{-- HUKUMAN --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             hukuman-cell
-                                        "
-                                    >
+                                        ">
 
-                                        @if(
-                                            $jenisPelanggaran === 'berat'
-                                            && $tanggalMulai
-                                        )
-
-                                            <div
-                                                class="
+                                            @if ($jenisPelanggaran === 'berat' && $tanggalMulai)
+                                                <div
+                                                    class="
                                                     space-y-3
-                                                "
-                                            >
+                                                ">
 
-                                                {{-- TUTUPAN SUNYI --}}
+                                                    {{-- TUTUPAN SUNYI --}}
 
-                                                <div>
+                                                    <div>
 
-                                                    <div
-                                                        class="
+                                                        <div
+                                                            class="
                                                             font-semibold
                                                             text-red-700
-                                                        "
-                                                    >
-                                                        <i
-                                                            class="
+                                                        ">
+                                                            <i
+                                                                class="
                                                                 fa-solid
                                                                 fa-door-closed
                                                                 mr-1
-                                                            "
-                                                        ></i>
+                                                            "></i>
 
-                                                        Tutupan Sunyi
-                                                    </div>
+                                                            Tutupan Sunyi
+                                                        </div>
 
-                                                    <div
-                                                        class="
+                                                        <div
+                                                            class="
                                                             text-[11px]
                                                             text-slate-500
                                                             mt-1
-                                                        "
-                                                    >
+                                                        ">
 
-                                                        {{ $tanggalMulai->format('d/m/Y') }}
+                                                            {{ $tanggalMulai->format('d/m/Y') }}
 
-                                                        s/d
+                                                            s/d
 
-                                                        {{ $tutupanSelesai->format('d/m/Y') }}
+                                                            {{ $tutupanSelesai->format('d/m/Y') }}
 
-                                                        <span
-                                                            class="
+                                                            <span
+                                                                class="
                                                                 text-slate-400
-                                                            "
-                                                        >
-                                                            (12 hari)
-                                                        </span>
+                                                            ">
+                                                                (12 hari)
+                                                            </span>
+
+                                                        </div>
 
                                                     </div>
 
-                                                </div>
 
+                                                    {{-- LARANGAN --}}
 
-                                                {{-- LARANGAN --}}
+                                                    <div>
 
-                                                <div>
-
-                                                    <div
-                                                        class="
+                                                        <div
+                                                            class="
                                                             font-semibold
                                                             text-amber-700
-                                                        "
-                                                    >
+                                                        ">
 
-                                                        <i
-                                                            class="
+                                                            <i
+                                                                class="
                                                                 fa-solid
                                                                 fa-ban
                                                                 mr-1
-                                                            "
-                                                        ></i>
+                                                            "></i>
 
-                                                        Larangan Kunjungan,
-                                                        Wartel & Belanja Koperasi
+                                                            Larangan Kunjungan,
+                                                            Wartel & Belanja Koperasi
 
-                                                    </div>
+                                                        </div>
 
-                                                    <div
-                                                        class="
+                                                        <div
+                                                            class="
                                                             text-[11px]
                                                             text-slate-500
                                                             mt-1
-                                                        "
-                                                    >
+                                                        ">
 
-                                                        {{ $laranganMulai->format('d/m/Y') }}
+                                                            {{ $laranganMulai->format('d/m/Y') }}
 
-                                                        s/d
+                                                            s/d
 
-                                                        {{ $laranganSelesai->format('d/m/Y') }}
+                                                            {{ $laranganSelesai->format('d/m/Y') }}
 
-                                                        <span
-                                                            class="
+                                                            <span
+                                                                class="
                                                                 text-slate-400
-                                                            "
-                                                        >
-                                                            (12 hari)
-                                                        </span>
+                                                            ">
+                                                                (12 hari)
+                                                            </span>
+
+                                                        </div>
 
                                                     </div>
 
-                                                </div>
 
+                                                    {{-- KEBERSIHAN --}}
 
-                                                {{-- KEBERSIHAN --}}
+                                                    <div>
 
-                                                <div>
-
-                                                    <div
-                                                        class="
+                                                        <div
+                                                            class="
                                                             font-semibold
                                                             text-blue-700
-                                                        "
-                                                    >
+                                                        ">
 
-                                                        <i
-                                                            class="
+                                                            <i
+                                                                class="
                                                                 fa-solid
                                                                 fa-broom
                                                                 mr-1
-                                                            "
-                                                        ></i>
+                                                            "></i>
 
-                                                        Pembinaan Kebersihan
+                                                            Pembinaan Kebersihan
 
-                                                    </div>
+                                                        </div>
 
-                                                    <div
-                                                        class="
+                                                        <div
+                                                            class="
                                                             text-[11px]
                                                             text-slate-500
                                                             mt-1
-                                                        "
-                                                    >
+                                                        ">
 
-                                                        {{ $kebersihanMulai->format('d/m/Y') }}
+                                                            {{ $kebersihanMulai->format('d/m/Y') }}
 
-                                                        s/d
+                                                            s/d
 
-                                                        {{ $kebersihanSelesai->format('d/m/Y') }}
+                                                            {{ $kebersihanSelesai->format('d/m/Y') }}
 
-                                                        <span
-                                                            class="
+                                                            <span
+                                                                class="
                                                                 text-slate-400
-                                                            "
-                                                        >
-                                                            (30 hari)
-                                                        </span>
+                                                            ">
+                                                                (30 hari)
+                                                            </span>
 
-                                                    </div>
+                                                        </div>
 
-                                                    <div
-                                                        class="
+                                                        <div
+                                                            class="
                                                             text-[10px]
                                                             text-slate-400
                                                             mt-1
-                                                        "
-                                                    >
-                                                        Tetap mengikuti kegiatan pembinaan.
+                                                        ">
+                                                            Tetap mengikuti kegiatan pembinaan.
+                                                        </div>
+
                                                     </div>
 
                                                 </div>
+                                            @else
+                                                {!! nl2br(e($row->hukuman_tata_tertib ?? '-')) !!}
+                                            @endif
 
-                                            </div>
-
-                                        @else
-
-                                            {!! nl2br(
-                                                e(
-                                                    $row->hukuman_tata_tertib
-                                                    ?? '-'
-                                                )
-                                            ) !!}
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- SELESAI HUKUMAN --}}
+                                        {{-- SELESAI HUKUMAN --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        @if(
-                                            $tanggalSelesaiHukuman
-                                        )
+                                            @if ($tanggalSelesaiHukuman)
+                                                {{ $tanggalSelesaiHukuman->format('d/m/Y') }}
+                                            @elseif($jenisPelanggaran === 'berat' && $kebersihanSelesai)
+                                                {{ $kebersihanSelesai->format('d/m/Y') }}
+                                            @else
+                                                -
+                                            @endif
 
-                                            {{ $tanggalSelesaiHukuman->format('d/m/Y') }}
-
-                                        @elseif(
-                                            $jenisPelanggaran === 'berat'
-                                            && $kebersihanSelesai
-                                        )
-
-                                            {{ $kebersihanSelesai->format('d/m/Y') }}
-
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- SELESAI REGISTER F --}}
+                                        {{-- SELESAI REGISTER F --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        @if(
-                                            $tanggalSelesaiRegister
-                                        )
-
-                                            <div
-                                                class="
-                                                    font-semibold
-                                                    text-slate-700
-                                                "
-                                            >
-                                                {{ $tanggalSelesaiRegister->format('d/m/Y') }}
-                                            </div>
-
-                                            @if(
-                                                $jenisPelanggaran === 'berat'
-                                            )
-
+                                            @if ($tanggalSelesaiRegister)
                                                 <div
                                                     class="
+                                                    font-semibold
+                                                    text-slate-700
+                                                ">
+                                                    {{ $tanggalSelesaiRegister->format('d/m/Y') }}
+                                                </div>
+
+                                                @if ($jenisPelanggaran === 'berat')
+                                                    <div
+                                                        class="
                                                         text-[10px]
                                                         text-slate-400
                                                         mt-1
-                                                    "
-                                                >
-                                                    Tutupan sunyi + 13 bulan
-                                                </div>
-
+                                                    ">
+                                                        Tutupan sunyi + 13 bulan
+                                                    </div>
+                                                @endif
+                                            @else
+                                                -
                                             @endif
 
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- STATUS DATA --}}
+                                        {{-- STATUS DATA --}}
 
-                                    <td class="p-4">
+                                        <td class="p-4">
 
-                                        @if(
-                                            $sudahSelesai
-                                        )
-
-                                            <span
-                                                class="
+                                            @if ($sudahSelesai)
+                                                <span
+                                                    class="
                                                     bg-emerald-100
                                                     text-emerald-700
                                                     px-2.5
@@ -2090,25 +1754,21 @@
                                                     inline-flex
                                                     items-center
                                                     gap-1
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-circle-check
                                                         text-[9px]
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                                Selesai
+                                                    Selesai
 
-                                            </span>
-
-                                        @else
-
-                                            <span
-                                                class="
+                                                </span>
+                                            @else
+                                                <span
+                                                    class="
                                                     bg-amber-100
                                                     text-amber-700
                                                     px-2.5
@@ -2119,81 +1779,62 @@
                                                     inline-flex
                                                     items-center
                                                     gap-1
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-clock
                                                         text-[9px]
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                                Belum Selesai
+                                                    Belum Selesai
 
-                                            </span>
+                                                </span>
+                                            @endif
 
-                                        @endif
-
-                                    </td>
+                                        </td>
 
 
-                                    {{-- KETERANGAN --}}
+                                        {{-- KETERANGAN --}}
 
-                                    <td
-                                        class="
+                                        <td
+                                            class="
                                             p-4
                                             keterangan-cell
-                                        "
-                                    >
+                                        ">
 
-                                        @if(
-                                            !empty(
-                                                $row->keterangan
-                                            )
-                                        )
+                                            @if (!empty($row->keterangan))
+                                                {!! nl2br(e($row->keterangan)) !!}
+                                            @else
+                                                -
+                                            @endif
 
-                                            {!! nl2br(
-                                                e(
-                                                    $row->keterangan
-                                                )
-                                            ) !!}
+                                        </td>
 
-                                        @else
-
-                                            -
-
-                                        @endif
-
-                                    </td>
-
-                                </tr>
+                                    </tr>
 
 
-                            @empty
+                                @empty
 
-                                <tr>
+                                    <tr>
 
-                                    <td
-                                        colspan="9"
-                                        class="
+                                        <td colspan="9"
+                                            class="
                                             p-12
                                             text-center
-                                        "
-                                    >
+                                        ">
 
-                                        <div
-                                            class="
+                                            <div
+                                                class="
                                                 flex
                                                 flex-col
                                                 items-center
                                                 justify-center
-                                            "
-                                        >
+                                            ">
 
-                                            <div
-                                                class="
+                                                <div
+                                                    class="
                                                     w-14
                                                     h-14
                                                     bg-slate-100
@@ -2202,85 +1843,78 @@
                                                     items-center
                                                     justify-center
                                                     mb-3
-                                                "
-                                            >
+                                                ">
 
-                                                <i
-                                                    class="
+                                                    <i
+                                                        class="
                                                         fa-solid
                                                         fa-file-circle-xmark
                                                         text-slate-300
                                                         text-xl
-                                                    "
-                                                ></i>
+                                                    "></i>
 
-                                            </div>
+                                                </div>
 
 
-                                            <p
-                                                class="
+                                                <p
+                                                    class="
                                                     font-semibold
                                                     text-slate-700
                                                     text-sm
-                                                "
-                                            >
-                                                Belum ada riwayat Register F
-                                            </p>
+                                                ">
+                                                    Belum ada riwayat Register F
+                                                </p>
 
 
-                                            <p
-                                                class="
+                                                <p
+                                                    class="
                                                     text-xs
                                                     text-slate-400
                                                     mt-1
-                                                "
-                                            >
-                                                Riwayat pelanggaran WBP
-                                                akan tampil di sini.
-                                            </p>
+                                                ">
+                                                    Riwayat pelanggaran WBP
+                                                    akan tampil di sini.
+                                                </p>
 
-                                        </div>
+                                            </div>
 
-                                    </td>
+                                        </td>
 
-                                </tr>
+                                    </tr>
+                                @endforelse
 
-                            @endforelse
+                            </tbody>
 
-                        </tbody>
+                        </table>
 
-                    </table>
+                    </div>
 
                 </div>
 
-            </div>
 
-
-            {{-- =================================================
+                {{-- =================================================
                  INFORMASI
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     p-6
                     shadow-sm
                     border
                     border-slate-200
-                "
-            >
-
-                <div
-                    class="
-                        flex
-                        items-start
-                        gap-4
-                    "
-                >
+                ">
 
                     <div
                         class="
+                        flex
+                        items-start
+                        gap-4
+                    ">
+
+                        <div
+                            class="
                             w-10
                             h-10
                             bg-blue-50
@@ -2290,123 +1924,114 @@
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i
-                            class="
+                            <i
+                                class="
                                 fa-solid
                                 fa-circle-info
-                            "
-                        ></i>
+                            "></i>
 
-                    </div>
+                        </div>
 
 
-                    <div>
+                        <div>
 
-                        <h3
-                            class="
+                            <h3
+                                class="
                                 font-bold
                                 text-slate-900
                                 text-sm
-                            "
-                        >
-                            Informasi Detail Register F
-                        </h3>
+                            ">
+                                Informasi Detail Register F
+                            </h3>
 
 
-                        <p
-                            class="
+                            <p
+                                class="
                                 text-xs
                                 text-slate-500
                                 mt-1
                                 leading-relaxed
-                            "
-                        >
-                            Halaman ini menampilkan seluruh
-                            riwayat pelanggaran Register F
-                            berdasarkan nama WBP. Data yang
-                            masih aktif diambil dari Register F,
-                            sedangkan data yang telah selesai
-                            ditampilkan dari History Register F.
-                        </p>
+                            ">
+                                Halaman ini menampilkan seluruh
+                                riwayat pelanggaran Register F
+                                berdasarkan nama WBP. Data yang
+                                masih aktif diambil dari Register F,
+                                sedangkan data yang telah selesai
+                                ditampilkan dari History Register F.
+                            </p>
 
 
-                        {{-- INFORMASI BERAT --}}
+                            {{-- INFORMASI BERAT --}}
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 mt-4
                                 p-4
                                 bg-red-50
                                 border
                                 border-red-100
                                 rounded-lg
-                            "
-                        >
+                            ">
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     text-xs
                                     font-bold
                                     text-red-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-triangle-exclamation
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Pelanggaran Berat
+                                    Pelanggaran Berat
 
-                            </div>
+                                </div>
 
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     text-[11px]
                                     text-red-600
                                     leading-relaxed
-                                "
-                            >
+                                ">
 
-                                Tutupan sunyi selama 12 hari,
-                                dilanjutkan larangan kunjungan,
-                                wartel, dan belanja koperasi
-                                selama 12 hari, serta pembinaan
-                                kebersihan selama 30 hari dan
-                                tetap mengikuti kegiatan pembinaan.
+                                    Tutupan sunyi selama 12 hari,
+                                    dilanjutkan larangan kunjungan,
+                                    wartel, dan belanja koperasi
+                                    selama 12 hari, serta pembinaan
+                                    kebersihan selama 30 hari dan
+                                    tetap mengikuti kegiatan pembinaan.
 
-                                <br><br>
+                                    <br><br>
 
-                                Selesai Register F dihitung
-                                berdasarkan tanggal selesai
-                                tutupan sunyi ditambah 13 bulan.
+                                    Selesai Register F dihitung
+                                    berdasarkan tanggal selesai
+                                    tutupan sunyi ditambah 13 bulan.
+
+                                </div>
 
                             </div>
 
-                        </div>
 
+                            {{-- STATUS --}}
 
-                        {{-- STATUS --}}
-
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 flex-wrap
                                 gap-3
                                 mt-4
-                            "
-                        >
+                            ">
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     bg-amber-50
                                     text-amber-700
                                     border
@@ -2416,24 +2041,22 @@
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-clock
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Belum Selesai
+                                    Belum Selesai
 
-                            </span>
+                                </span>
 
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     bg-emerald-50
                                     text-emerald-700
                                     border
@@ -2443,20 +2066,20 @@
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-circle-check
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Selesai
+                                    Selesai
 
-                            </span>
+                                </span>
+
+                            </div>
 
                         </div>
 
@@ -2464,13 +2087,11 @@
 
                 </div>
 
-            </div>
+            </main>
 
-        </main>
+        </div>
 
     </div>
-
-</div>
 
 </body>
 

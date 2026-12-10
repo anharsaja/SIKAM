@@ -5,10 +5,7 @@
 
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>
         Edit Mapenaling - SIKAM
@@ -26,14 +23,10 @@
          FONT AWESOME
     ========================================================== --}}
 
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
     <style>
-
         body {
             min-height: 100vh;
         }
@@ -67,12 +60,10 @@
             font-size: 2rem;
 
             box-shadow:
-                0 8px 20px rgba(
-                    37,
+                0 8px 20px rgba(37,
                     99,
                     235,
-                    0.25
-                );
+                    0.25);
 
         }
 
@@ -98,31 +89,28 @@
             }
 
         }
-
     </style>
 
 </head>
 
 
-<body
-    class="
+<body class="
         bg-slate-100
         font-sans
         antialiased
         text-slate-800
-    "
->
+    ">
 
 
-<div class="flex min-h-screen">
+    <div class="flex min-h-screen">
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          SIDEBAR
     ========================================================== --}}
 
-    <aside
-        class="
+        <aside
+            class="
             w-64
             h-screen
             bg-slate-900
@@ -135,73 +123,68 @@
             sticky
             top-0
             overflow-hidden
-        "
-    >
+        ">
 
-        <div>
+            <div>
 
 
-            {{-- =================================================
+                {{-- =================================================
                  LOGO
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-center
                     px-1
                     py-3
                     mb-6
-                "
-            >
+                ">
 
-                <div
-                    class="
+                    <div
+                        class="
                         logo
                         flex
                         items-center
                         gap-3
                         w-full
-                    "
-                >
+                    ">
 
-                    {{-- ICON / LOGO DI KIRI --}}
+                        {{-- ICON / LOGO DI KIRI --}}
 
-                    <div
-                        class="
+                        <div
+                            class="
                             logo-dashboard
                             flex
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i class="fa-solid fa-shield-halved"></i>
+                            <i class="fa-solid fa-shield-halved"></i>
 
-                    </div>
+                        </div>
 
 
-                    {{-- TULISAN DI SEBELAH KANAN LOGO --}}
+                        {{-- TULISAN DI SEBELAH KANAN LOGO --}}
 
-                    <div>
+                        <div>
 
-                        <h2
-                            class="
+                            <h2
+                                class="
                                 text-white
                                 text-2xl
                                 font-extrabold
                                 leading-none
                                 tracking-tight
-                            "
-                        >
-                            SIKAM
-                        </h2>
+                            ">
+                                SIKAM
+                            </h2>
 
 
-                        <span
-                            class="
+                            <span
+                                class="
                                 block
                                 text-slate-300
                                 text-[7px]
@@ -209,33 +192,31 @@
                                 leading-[1.2]
                                 mt-1
                                 uppercase
-                            "
-                        >
-                            SISTEM INFORMASI KEAMANAN<br>
-                            DAN KETERTIBAN
-                        </span>
+                            ">
+                                SISTEM INFORMASI KEAMANAN<br>
+                                DAN KETERTIBAN
+                            </span>
+
+                        </div>
 
                     </div>
 
                 </div>
 
-            </div>
 
-
-            {{-- =================================================
+                {{-- =================================================
                  MENU SIDEBAR
             ================================================== --}}
 
-            <nav class="space-y-1">
+                <nav class="space-y-1">
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      DASHBOARD
                 ================================================== --}}
 
-                <a
-                    href="{{ route('dashboard') }}"
-                    class="
+                    <a href="{{ route('dashboard') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -248,34 +229,30 @@
 
                         {{ request()->routeIs('dashboard')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-chart-pie
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Dashboard
-                    </span>
+                        <span>
+                            Dashboard
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      REGISTER F
                 ================================================== --}}
 
-                <a
-                    href="{{ route('register-f.index') }}"
-                    class="
+                    <a href="{{ route('register-f.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -286,39 +263,35 @@
                         text-base
                         transition
 
-                        {{ request()->routeIs('register-f.index')
-                            || request()->routeIs('register-f.create')
-                            || request()->routeIs('register-f.edit')
-                            || request()->routeIs('register-f.show')
+                        {{ request()->routeIs('register-f.index') ||
+                        request()->routeIs('register-f.create') ||
+                        request()->routeIs('register-f.edit') ||
+                        request()->routeIs('register-f.show')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-file-shield
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Register F
-                    </span>
+                        <span>
+                            Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      HISTORY REGISTER F
                 ================================================== --}}
 
-                <a
-                    href="{{ route('register-f.history') }}"
-                    class="
+                    <a href="{{ route('register-f.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -331,34 +304,30 @@
 
                         {{ request()->routeIs('register-f.history')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-clock-rotate-left
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Register F
-                    </span>
+                        <span>
+                            History Register F
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      MAPENALING
                 ================================================== --}}
 
-                <a
-                    href="{{ route('mapenalink.index') }}"
-                    class="
+                    <a href="{{ route('mapenalink.index') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -369,38 +338,34 @@
                         text-base
                         transition
 
-                        {{ request()->routeIs('mapenalink.index')
-                            || request()->routeIs('mapenalink.create')
-                            || request()->routeIs('mapenalink.edit')
+                        {{ request()->routeIs('mapenalink.index') ||
+                        request()->routeIs('mapenalink.create') ||
+                        request()->routeIs('mapenalink.edit')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-user-group
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        Mapenaling
-                    </span>
+                        <span>
+                            Mapenaling
+                        </span>
 
-                </a>
+                    </a>
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      HISTORY MAPENALING
                 ================================================== --}}
 
-                <a
-                    href="{{ route('mapenalink.history') }}"
-                    class="
+                    <a href="{{ route('mapenalink.history') }}"
+                        class="
                         flex
                         items-center
                         gap-4
@@ -413,62 +378,57 @@
 
                         {{ request()->routeIs('mapenalink.history')
                             ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                        }}
-                    "
-                >
+                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
+                    ">
 
-                    <i
-                        class="
+                        <i
+                            class="
                             fa-solid
                             fa-box-archive
                             w-5
                             text-center
-                        "
-                    ></i>
+                        "></i>
 
-                    <span>
-                        History Mapenaling
-                    </span>
+                        <span>
+                            History Mapenaling
+                        </span>
 
-                </a>
-
-
-            </nav>
-
-        </div>
+                    </a>
 
 
-        {{-- =========================================================
+                </nav>
+
+            </div>
+
+
+            {{-- =========================================================
              FOOTER SIDEBAR
         ========================================================== --}}
 
-        <div
-            class="
+            <div
+                class="
                 border-t
                 border-slate-800
                 pt-4
                 px-2
-            "
-        >
+            ">
 
-            <div
-                class="
+                <div
+                    class="
                     flex
                     items-center
                     justify-between
                     text-sm
                     text-slate-400
-                "
-            >
+                ">
 
-                <span class="text-xs">
-                    Versi 2.0 Modern
-                </span>
+                    <span class="text-xs">
+                        Versi 2.0 Modern
+                    </span>
 
 
-                <span
-                    class="
+                    <span
+                        class="
                         bg-emerald-500/10
                         text-emerald-400
                         text-[10px]
@@ -476,39 +436,36 @@
                         py-0.5
                         rounded
                         font-semibold
-                    "
-                >
-                    Online
-                </span>
+                    ">
+                        Online
+                    </span>
+
+                </div>
 
             </div>
 
-        </div>
-
-    </aside>
+        </aside>
 
 
 
-    {{-- =========================================================
+        {{-- =========================================================
          MAIN CONTENT
     ========================================================== --}}
 
-    <div
-        class="
+        <div class="
             flex-1
             flex
             flex-col
             overflow-x-hidden
-        "
-    >
+        ">
 
 
-        {{-- =====================================================
+            {{-- =====================================================
              HEADER
         ====================================================== --}}
 
-        <header
-            class="
+            <header
+                class="
                 bg-slate-900
                 border-b
                 border-slate-700
@@ -520,152 +477,139 @@
                 sticky
                 top-0
                 z-10
-            "
-        >
+            ">
 
 
-            {{-- =================================================
+                {{-- =================================================
                  JUDUL HEADER
             ================================================== --}}
 
-            <div>
+                <div>
 
-                <h1
-                    class="
+                    <h1
+                        class="
                         text-xl
                         font-bold
                         text-white
-                    "
-                >
-                    Edit Mapenaling
-                </h1>
-
-
-                <p
-                    class="
-                        text-xs
-                        text-slate-400
-                    "
-                >
-                    Perbarui data WBP Mapenaling
-                </p>
-
-            </div>
-
-
-            {{-- =================================================
-                 KANAN HEADER
-            ================================================== --}}
-
-            <div
-                class="
-                    flex
-                    items-center
-                    space-x-4
-                "
-            >
-
-                {{-- TANGGAL --}}
-
-                @php
-
-                    $hariIni = \Carbon\Carbon::now();
-
-                @endphp
-
-
-                <div
-                    class="
-                        text-right
-                        hidden
-                        sm:block
-                    "
-                >
-
-                    <strong
-                        class="
-                            block
-                            text-sm
-                            text-white
-                        "
-                    >
-                        {{ $hariIni->translatedFormat('d F Y') }}
-                    </strong>
-
-
-                    <span
-                        class="
-                            block
-                            text-[11px]
-                            text-slate-400
-                        "
-                    >
-                        {{ $hariIni->translatedFormat('l') }}
-                    </span>
-
-                </div>
-
-            </div>
-
-        </header>
-
-
-
-        {{-- =====================================================
-             MAIN
-        ====================================================== --}}
-
-        <main
-            class="
-                p-8
-                space-y-8
-            "
-        >
-
-
-            {{-- =================================================
-                 PAGE HEADER
-            ================================================== --}}
-
-            <div
-                class="
-                    flex
-                    items-center
-                    justify-between
-                "
-            >
-
-                <div>
-
-                    <h2
-                        class="
-                            text-lg
-                            font-bold
-                            text-slate-900
-                        "
-                    >
-                        Form Edit Mapenaling
-                    </h2>
+                    ">
+                        Edit Mapenaling
+                    </h1>
 
 
                     <p
                         class="
-                            text-xs
-                            text-slate-500
-                            mt-1
-                        "
-                    >
-                        Silakan perbarui informasi WBP di bawah ini.
+                        text-xs
+                        text-slate-400
+                    ">
+                        Perbarui data WBP Mapenaling
                     </p>
 
                 </div>
 
 
-                {{-- KEMBALI --}}
+                {{-- =================================================
+                 KANAN HEADER
+            ================================================== --}}
 
-                <a
-                    href="{{ route('mapenalink.index') }}"
+                <div
                     class="
+                    flex
+                    items-center
+                    space-x-4
+                ">
+
+                    {{-- TANGGAL --}}
+
+                    @php
+
+                        $hariIni = \Carbon\Carbon::now();
+
+                    @endphp
+
+
+                    <div
+                        class="
+                        text-right
+                        hidden
+                        sm:block
+                    ">
+
+                        <strong
+                            class="
+                            block
+                            text-sm
+                            text-white
+                        ">
+                            {{ $hariIni->translatedFormat('d F Y') }}
+                        </strong>
+
+
+                        <span
+                            class="
+                            block
+                            text-[11px]
+                            text-slate-400
+                        ">
+                            {{ $hariIni->translatedFormat('l') }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            {{-- =====================================================
+             MAIN
+        ====================================================== --}}
+
+            <main class="
+                p-8
+                space-y-8
+            ">
+
+
+                {{-- =================================================
+                 PAGE HEADER
+            ================================================== --}}
+
+                <div
+                    class="
+                    flex
+                    items-center
+                    justify-between
+                ">
+
+                    <div>
+
+                        <h2
+                            class="
+                            text-lg
+                            font-bold
+                            text-slate-900
+                        ">
+                            Form Edit Mapenaling
+                        </h2>
+
+
+                        <p
+                            class="
+                            text-xs
+                            text-slate-500
+                            mt-1
+                        ">
+                            Silakan perbarui informasi WBP di bawah ini.
+                        </p>
+
+                    </div>
+
+
+                    {{-- KEMBALI --}}
+
+                    <a href="{{ route('mapenalink.index') }}"
+                        class="
                         bg-white
                         border
                         border-slate-200
@@ -681,59 +625,53 @@
                         gap-2
                         transition
                         shadow-sm
-                    "
-                >
+                    ">
 
-                    <i
-                        class="fa-solid fa-arrow-left"
-                    ></i>
+                        <i class="fa-solid fa-arrow-left"></i>
 
-                    Kembali
+                        Kembali
 
-                </a>
+                    </a>
 
-            </div>
+                </div>
 
 
 
-            {{-- =================================================
+                {{-- =================================================
                  FORM CARD
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     shadow-sm
                     border
                     border-slate-200
                     overflow-hidden
-                "
-            >
+                ">
 
 
-                {{-- =================================================
+                    {{-- =================================================
                      FORM HEADER
                 ================================================== --}}
 
-                <div
-                    class="
+                    <div
+                        class="
                         p-6
                         border-b
                         border-slate-100
-                    "
-                >
-
-                    <div
-                        class="
-                            flex
-                            items-center
-                            gap-3
-                        "
-                    >
+                    ">
 
                         <div
                             class="
+                            flex
+                            items-center
+                            gap-3
+                        ">
+
+                            <div
+                                class="
                                 w-10
                                 h-10
                                 bg-blue-50
@@ -742,65 +680,61 @@
                                 flex
                                 items-center
                                 justify-center
-                            "
-                        >
+                            ">
 
-                            <i
-                                class="
+                                <i
+                                    class="
                                     fa-solid
                                     fa-user-pen
-                                "
-                            ></i>
+                                "></i>
 
-                        </div>
+                            </div>
 
 
-                        <div>
+                            <div>
 
-                            <h3
-                                class="
+                                <h3
+                                    class="
                                     font-bold
                                     text-slate-900
                                     text-sm
-                                "
-                            >
-                                Data WBP
-                            </h3>
+                                ">
+                                    Data WBP
+                                </h3>
 
 
-                            <p
-                                class="
+                                <p
+                                    class="
                                     text-xs
                                     text-slate-500
                                     mt-1
-                                "
-                            >
-                                Edit informasi Mapenaling
-                            </p>
+                                ">
+                                    Edit informasi Mapenaling
+                                </p>
+
+                            </div>
 
                         </div>
 
                     </div>
 
-                </div>
-
-
-
-                {{-- =================================================
-                     FORM BODY
-                ================================================== --}}
-
-                <div class="p-6">
 
 
                     {{-- =================================================
+                     FORM BODY
+                ================================================== --}}
+
+                    <div class="p-6">
+
+
+                        {{-- =================================================
                          ERROR VALIDASI
                     ================================================== --}}
 
-                    @if($errors->any())
+                        @if ($errors->any())
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 mb-6
                                 bg-red-50
                                 border
@@ -813,44 +747,39 @@
                                 flex
                                 items-start
                                 gap-3
-                            "
-                        >
+                            ">
 
-                            <i
-                                class="
+                                <i
+                                    class="
                                     fa-solid
                                     fa-circle-exclamation
                                     mt-0.5
-                                "
-                            ></i>
+                                "></i>
 
 
-                            <ul class="space-y-1">
+                                <ul class="space-y-1">
 
-                                @foreach($errors->all() as $error)
+                                    @foreach ($errors->all() as $error)
+                                        <li>
+                                            {{ $error }}
+                                        </li>
+                                    @endforeach
 
-                                    <li>
-                                        {{ $error }}
-                                    </li>
+                                </ul>
 
-                                @endforeach
+                            </div>
 
-                            </ul>
-
-                        </div>
-
-                    @endif
+                        @endif
 
 
 
-                    {{-- =================================================
+                        {{-- =================================================
                          PESAN ERROR SESSION
                     ================================================== --}}
 
-                    @if(session('error'))
-
-                        <div
-                            class="
+                        @if (session('error'))
+                            <div
+                                class="
                                 mb-6
                                 bg-red-50
                                 border
@@ -863,100 +792,86 @@
                                 flex
                                 items-center
                                 gap-3
-                            "
-                        >
+                            ">
 
-                            <i
-                                class="
+                                <i
+                                    class="
                                     fa-solid
                                     fa-circle-exclamation
-                                "
-                            ></i>
+                                "></i>
 
 
-                            <span>
-                                {{ session('error') }}
-                            </span>
+                                <span>
+                                    {{ session('error') }}
+                                </span>
 
-                        </div>
-
-                    @endif
-
-
-
-                    {{-- =================================================
-                         FORM
-                    ================================================== --}}
-
-                    <form
-                        action="{{ route('mapenalink.update', $mapenalink->id) }}"
-                        method="POST"
-                        class="space-y-6"
-                    >
-
-                        @csrf
-
-                        @method('PUT')
+                            </div>
+                        @endif
 
 
 
                         {{-- =================================================
+                         FORM
+                    ================================================== --}}
+
+                        <form action="{{ route('mapenalink.update', $mapenalink->id) }}" method="POST"
+                            class="space-y-6">
+
+                            @csrf
+
+                            @method('PUT')
+
+
+
+                            {{-- =================================================
                              NAMA WBP
                         ================================================== --}}
 
-                        <div>
+                            <div>
 
-                            <label
-                                for="nama_wbp"
-                                class="
+                                <label for="nama_wbp"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Nama WBP
+                                    Nama WBP
 
-                                <span class="text-red-500">
-                                    *
-                                </span>
+                                    <span class="text-red-500">
+                                        *
+                                    </span>
 
-                            </label>
+                                </label>
 
 
-                            <div class="relative">
+                                <div class="relative">
 
-                                <div
-                                    class="
+                                    <div
+                                        class="
                                         absolute
                                         left-3
                                         top-1/2
                                         -translate-y-1/2
                                         text-slate-400
-                                    "
-                                >
+                                    ">
 
-                                    <i
-                                        class="
+                                        <i
+                                            class="
                                             fa-solid
                                             fa-user
                                             text-xs
-                                        "
-                                    ></i>
+                                        "></i>
 
-                                </div>
+                                    </div>
 
 
-                                <input
-                                    type="text"
-                                    id="nama_wbp"
-                                    name="nama_wbp"
-                                    value="{{ old('nama_wbp', $mapenalink->nama_wbp) }}"
-                                    required
-                                    autocomplete="off"
-                                    class="
+                                    <input type="text" id="nama_wbp" name="nama_wbp"
+                                        value="{{ old('nama_wbp', $mapenalink->nama_wbp) }}" required
+                                        autocomplete="off"
+                                        class="
                                         w-full
                                         bg-slate-50
                                         border
@@ -972,75 +887,64 @@
                                         focus:ring-blue-500
                                         focus:border-blue-500
                                         transition
-                                    "
-                                >
+                                    ">
+
+                                </div>
 
                             </div>
 
-                        </div>
 
 
-
-                        {{-- =================================================
+                            {{-- =================================================
                              TANGGAL MASUK
                         ================================================== --}}
 
-                        <div>
+                            <div>
 
-                            <label
-                                for="tanggal_masuk"
-                                class="
+                                <label for="tanggal_masuk"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Tanggal Masuk
+                                    Tanggal Masuk
 
-                                <span class="text-red-500">
-                                    *
-                                </span>
+                                    <span class="text-red-500">
+                                        *
+                                    </span>
 
-                            </label>
+                                </label>
 
 
-                            <div class="relative">
+                                <div class="relative">
 
-                                <div
-                                    class="
+                                    <div
+                                        class="
                                         absolute
                                         left-3
                                         top-1/2
                                         -translate-y-1/2
                                         text-slate-400
                                         pointer-events-none
-                                    "
-                                >
+                                    ">
 
-                                    <i
-                                        class="
+                                        <i
+                                            class="
                                             fa-regular
                                             fa-calendar
                                             text-xs
-                                        "
-                                    ></i>
+                                        "></i>
 
-                                </div>
+                                    </div>
 
 
-                                <input
-                                    type="date"
-                                    id="tanggal_masuk"
-                                    name="tanggal_masuk"
-                                    value="{{ old(
-                                        'tanggal_masuk',
-                                        \Carbon\Carbon::parse($mapenalink->tanggal_masuk)->format('Y-m-d')
-                                    ) }}"
-                                    required
-                                    class="
+                                    <input type="date" id="tanggal_masuk" name="tanggal_masuk"
+                                        value="{{ old('tanggal_masuk', \Carbon\Carbon::parse($mapenalink->tanggal_masuk)->format('Y-m-d')) }}"
+                                        required
+                                        class="
                                         w-full
                                         bg-slate-50
                                         border
@@ -1056,58 +960,54 @@
                                         focus:ring-blue-500
                                         focus:border-blue-500
                                         transition
-                                    "
-                                >
+                                    ">
+
+                                </div>
+
+
+                                <p
+                                    class="
+                                    text-[10px]
+                                    text-slate-400
+                                    mt-2
+                                ">
+
+                                    <i
+                                        class="
+                                        fa-solid
+                                        fa-circle-info
+                                        mr-1
+                                    "></i>
+
+                                    Tanggal selesai akan dihitung otomatis
+                                    7 hari setelah tanggal masuk.
+
+                                </p>
 
                             </div>
 
 
-                            <p
-                                class="
-                                    text-[10px]
-                                    text-slate-400
-                                    mt-2
-                                "
-                            >
 
-                                <i
-                                    class="
-                                        fa-solid
-                                        fa-circle-info
-                                        mr-1
-                                    "
-                                ></i>
-
-                                Tanggal selesai akan dihitung otomatis
-                                7 hari setelah tanggal masuk.
-
-                            </p>
-
-                        </div>
-
-
-
-                        {{-- =================================================
+                            {{-- =================================================
                              TANGGAL SELESAI
                         ================================================== --}}
 
-                        <div>
+                            <div>
 
-                            <label
-                                class="
+                                <label
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
-                                Tanggal Selesai
-                            </label>
+                                ">
+                                    Tanggal Selesai
+                                </label>
 
 
-                            <div
-                                class="
+                                <div
+                                    class="
                                     bg-blue-50
                                     border
                                     border-blue-100
@@ -1117,11 +1017,10 @@
                                     flex
                                     items-center
                                     gap-3
-                                "
-                            >
+                                ">
 
-                                <div
-                                    class="
+                                    <div
+                                        class="
                                         w-8
                                         h-8
                                         bg-blue-600
@@ -1130,108 +1029,94 @@
                                         flex
                                         items-center
                                         justify-center
-                                    "
-                                >
+                                    ">
 
-                                    <i
-                                        class="
+                                        <i
+                                            class="
                                             fa-solid
                                             fa-calendar-check
                                             text-xs
-                                        "
-                                    ></i>
+                                        "></i>
 
-                                </div>
+                                    </div>
 
 
-                                <div>
+                                    <div>
 
-                                    <p
-                                        id="tanggalSelesaiPreview"
-                                        class="
+                                        <p id="tanggalSelesaiPreview"
+                                            class="
                                             text-sm
                                             font-bold
                                             text-blue-700
-                                        "
-                                    >
-                                        -
-                                    </p>
+                                        ">
+                                            -
+                                        </p>
 
 
-                                    <p
-                                        class="
+                                        <p
+                                            class="
                                             text-[10px]
                                             text-blue-500
-                                        "
-                                    >
-                                        Otomatis 7 hari setelah tanggal masuk
-                                    </p>
+                                        ">
+                                            Otomatis 7 hari setelah tanggal masuk
+                                        </p>
+
+                                    </div>
 
                                 </div>
 
                             </div>
 
-                        </div>
 
 
-
-                        {{-- =================================================
+                            {{-- =================================================
                              DARI / ASAL
                         ================================================== --}}
 
-                        <div>
+                            <div>
 
-                            <label
-                                for="asal"
-                                class="
+                                <label for="asal"
+                                    class="
                                     block
                                     text-xs
                                     font-bold
                                     text-slate-700
                                     mb-2
-                                "
-                            >
+                                ">
 
-                                Dari
+                                    Dari
 
-                                <span class="text-red-500">
-                                    *
-                                </span>
+                                    <span class="text-red-500">
+                                        *
+                                    </span>
 
-                            </label>
+                                </label>
 
 
-                            <div class="relative">
+                                <div class="relative">
 
-                                <div
-                                    class="
+                                    <div
+                                        class="
                                         absolute
                                         left-3
                                         top-1/2
                                         -translate-y-1/2
                                         text-slate-400
-                                    "
-                                >
+                                    ">
 
-                                    <i
-                                        class="
+                                        <i
+                                            class="
                                             fa-solid
                                             fa-location-dot
                                             text-xs
-                                        "
-                                    ></i>
+                                        "></i>
 
-                                </div>
+                                    </div>
 
 
-                                <input
-                                    type="text"
-                                    id="asal"
-                                    name="asal"
-                                    value="{{ old('asal', $mapenalink->asal) }}"
-                                    required
-                                    autocomplete="off"
-                                    class="
+                                    <input type="text" id="asal" name="asal"
+                                        value="{{ old('asal', $mapenalink->asal) }}" required autocomplete="off"
+                                        class="
                                         w-full
                                         bg-slate-50
                                         border
@@ -1247,48 +1132,44 @@
                                         focus:ring-blue-500
                                         focus:border-blue-500
                                         transition
-                                    "
-                                >
+                                    ">
+
+                                </div>
 
                             </div>
 
-                        </div>
-
-
-
-                        {{-- =================================================
-                             GARIS
-                        ================================================== --}}
-
-                        <div
-                            class="
-                                border-t
-                                border-slate-100
-                                pt-6
-                            "
-                        >
 
 
                             {{-- =================================================
-                                 BUTTON
-                            ================================================== --}}
+                             GARIS
+                        ================================================== --}}
 
                             <div
                                 class="
+                                border-t
+                                border-slate-100
+                                pt-6
+                            ">
+
+
+                                {{-- =================================================
+                                 BUTTON
+                            ================================================== --}}
+
+                                <div
+                                    class="
                                     flex
                                     flex-col-reverse
                                     sm:flex-row
                                     sm:justify-end
                                     gap-3
-                                "
-                            >
+                                ">
 
 
-                                {{-- BATAL --}}
+                                    {{-- BATAL --}}
 
-                                <a
-                                    href="{{ route('mapenalink.index') }}"
-                                    class="
+                                    <a href="{{ route('mapenalink.index') }}"
+                                        class="
                                         bg-white
                                         border
                                         border-slate-200
@@ -1304,26 +1185,23 @@
                                         justify-center
                                         gap-2
                                         transition
-                                    "
-                                >
+                                    ">
 
-                                    <i
-                                        class="
+                                        <i
+                                            class="
                                             fa-solid
                                             fa-xmark
-                                        "
-                                    ></i>
+                                        "></i>
 
-                                    Batal
+                                        Batal
 
-                                </a>
+                                    </a>
 
 
-                                {{-- UPDATE --}}
+                                    {{-- UPDATE --}}
 
-                                <button
-                                    type="submit"
-                                    class="
+                                    <button type="submit"
+                                        class="
                                         bg-blue-600
                                         hover:bg-blue-700
                                         text-white
@@ -1338,58 +1216,54 @@
                                         gap-2
                                         transition
                                         shadow-sm
-                                    "
-                                >
+                                    ">
 
-                                    <i
-                                        class="
+                                        <i
+                                            class="
                                             fa-solid
                                             fa-floppy-disk
-                                        "
-                                    ></i>
+                                        "></i>
 
-                                    Update Data
+                                        Update Data
 
-                                </button>
+                                    </button>
+
+                                </div>
 
                             </div>
 
-                        </div>
 
+                        </form>
 
-                    </form>
+                    </div>
 
                 </div>
 
-            </div>
 
 
-
-            {{-- =================================================
+                {{-- =================================================
                  INFORMASI
             ================================================== --}}
 
-            <div
-                class="
+                <div
+                    class="
                     bg-white
                     rounded-xl
                     p-6
                     shadow-sm
                     border
                     border-slate-200
-                "
-            >
-
-                <div
-                    class="
-                        flex
-                        items-start
-                        gap-4
-                    "
-                >
+                ">
 
                     <div
                         class="
+                        flex
+                        items-start
+                        gap-4
+                    ">
+
+                        <div
+                            class="
                             w-10
                             h-10
                             bg-blue-50
@@ -1399,60 +1273,55 @@
                             items-center
                             justify-center
                             flex-shrink-0
-                        "
-                    >
+                        ">
 
-                        <i
-                            class="
+                            <i
+                                class="
                                 fa-solid
                                 fa-circle-info
-                            "
-                        ></i>
+                            "></i>
 
-                    </div>
+                        </div>
 
 
-                    <div>
+                        <div>
 
-                        <h3
-                            class="
+                            <h3
+                                class="
                                 font-bold
                                 text-slate-900
                                 text-sm
-                            "
-                        >
-                            Informasi Mapenaling
-                        </h3>
+                            ">
+                                Informasi Mapenaling
+                            </h3>
 
 
-                        <p
-                            class="
+                            <p
+                                class="
                                 text-xs
                                 text-slate-500
                                 mt-1
                                 leading-relaxed
-                            "
-                        >
+                            ">
 
-                            Perubahan tanggal masuk akan otomatis
-                            menghitung ulang tanggal selesai
-                            Mapenaling menjadi 7 hari setelah
-                            tanggal masuk.
+                                Perubahan tanggal masuk akan otomatis
+                                menghitung ulang tanggal selesai
+                                Mapenaling menjadi 7 hari setelah
+                                tanggal masuk.
 
-                        </p>
+                            </p>
 
 
-                        <div
-                            class="
+                            <div
+                                class="
                                 flex
                                 flex-wrap
                                 gap-3
                                 mt-4
-                            "
-                        >
+                            ">
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     bg-blue-50
                                     text-blue-700
                                     border
@@ -1462,24 +1331,22 @@
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-calendar-check
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Selesai otomatis +7 hari
+                                    Selesai otomatis +7 hari
 
-                            </span>
+                                </span>
 
 
-                            <span
-                                class="
+                                <span
+                                    class="
                                     bg-emerald-50
                                     text-emerald-700
                                     border
@@ -1489,20 +1356,20 @@
                                     rounded-lg
                                     text-[10px]
                                     font-semibold
-                                "
-                            >
+                                ">
 
-                                <i
-                                    class="
+                                    <i
+                                        class="
                                         fa-solid
                                         fa-circle-check
                                         mr-1
-                                    "
-                                ></i>
+                                    "></i>
 
-                                Data tersimpan otomatis
+                                    Data tersimpan otomatis
 
-                            </span>
+                                </span>
+
+                            </div>
 
                         </div>
 
@@ -1510,116 +1377,112 @@
 
                 </div>
 
-            </div>
 
+            </main>
 
-        </main>
+        </div>
 
     </div>
 
-</div>
 
 
-
-{{-- =============================================================
+    {{-- =============================================================
      JAVASCRIPT
      PREVIEW TANGGAL SELESAI +7 HARI
 ============================================================== --}}
 
-<script>
+    <script>
+        function hitungTanggalSelesai() {
 
-function hitungTanggalSelesai() {
-
-    const tanggalMasuk =
-        document.getElementById(
-            'tanggal_masuk'
-        );
-
-
-    const preview =
-        document.getElementById(
-            'tanggalSelesaiPreview'
-        );
+            const tanggalMasuk =
+                document.getElementById(
+                    'tanggal_masuk'
+                );
 
 
-    if (!tanggalMasuk || !preview) {
-
-        return;
-
-    }
-
-
-    if (!tanggalMasuk.value) {
-
-        preview.textContent = '-';
-
-        return;
-
-    }
+            const preview =
+                document.getElementById(
+                    'tanggalSelesaiPreview'
+                );
 
 
-    const tanggal =
-        new Date(
-            tanggalMasuk.value + 'T00:00:00'
-        );
+            if (!tanggalMasuk || !preview) {
+
+                return;
+
+            }
 
 
-    tanggal.setDate(
-        tanggal.getDate() + 7
-    );
+            if (!tanggalMasuk.value) {
+
+                preview.textContent = '-';
+
+                return;
+
+            }
 
 
-    const hari =
-        String(
-            tanggal.getDate()
-        ).padStart(2, '0');
+            const tanggal =
+                new Date(
+                    tanggalMasuk.value + 'T00:00:00'
+                );
 
 
-    const bulan =
-        String(
-            tanggal.getMonth() + 1
-        ).padStart(2, '0');
+            tanggal.setDate(
+                tanggal.getDate() + 7
+            );
 
 
-    const tahun =
-        tanggal.getFullYear();
+            const hari =
+                String(
+                    tanggal.getDate()
+                ).padStart(2, '0');
 
 
-    preview.textContent =
-        hari + '/' + bulan + '/' + tahun;
+            const bulan =
+                String(
+                    tanggal.getMonth() + 1
+                ).padStart(2, '0');
 
-}
+
+            const tahun =
+                tanggal.getFullYear();
 
 
+            preview.textContent =
+                hari + '/' + bulan + '/' + tahun;
 
-/* =========================================================
-   TAMPILKAN SAAT HALAMAN DIBUKA
-========================================================= */
-
-hitungTanggalSelesai();
+        }
 
 
 
-/* =========================================================
-   UPDATE SAAT TANGGAL DIUBAH
-========================================================= */
+        /* =========================================================
+           TAMPILKAN SAAT HALAMAN DIBUKA
+        ========================================================= */
 
-const tanggalMasuk =
-    document.getElementById(
-        'tanggal_masuk'
-    );
+        hitungTanggalSelesai();
 
 
-if (tanggalMasuk) {
 
-    tanggalMasuk.addEventListener(
-        'change',
-        hitungTanggalSelesai
-    );
+        /* =========================================================
+           UPDATE SAAT TANGGAL DIUBAH
+        ========================================================= */
 
-}
+        const tanggalMasuk =
+            document.getElementById(
+                'tanggal_masuk'
+            );
 
-</script>
+
+        if (tanggalMasuk) {
+
+            tanggalMasuk.addEventListener(
+                'change',
+                hitungTanggalSelesai
+            );
+
+        }
+    </script>
 
 
 </body>
