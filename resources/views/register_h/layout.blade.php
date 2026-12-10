@@ -23,7 +23,7 @@
                     <span class="block text-[11px] text-slate-400">{{ now()->translatedFormat('l') }}</span>
                 </div>
             </header>
-            <main class="space-y-8 p-6 sm:p-8">
+            <main class="space-y-6 p-8">
                 @if (session('success'))
                     <div class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800" role="status">{{ session('success') }}</div>
                 @endif

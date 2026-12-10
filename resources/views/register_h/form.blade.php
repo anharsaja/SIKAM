@@ -30,7 +30,7 @@
 @endpush
 
 @section('content')
-<div class="mx-auto w-full max-w-5xl space-y-6">
+<div class="space-y-6">
     {{-- Breadcrumb --}}
     <div class="flex items-center gap-2 text-xs text-slate-500">
         <a href="{{ route('register-h.index') }}" class="transition hover:text-blue-600">Register H</a>
@@ -39,7 +39,7 @@
     </div>
 
     {{-- Form card --}}
-    <div class="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="mx-auto w-full max-w-5xl overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         {{-- Form header --}}
         <div class="flex items-center gap-4 bg-slate-900 px-6 py-5 text-white">
             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-600">
@@ -47,7 +47,7 @@
             </div>
             <div>
                 <h2 class="text-lg font-bold">{{ $isEdit ? 'Edit Register H' : 'Form Register H' }}</h2>
-                <p class="mt-0.5 text-xs text-slate-400">Lengkapi data pelanggaran ringan atau sedang WBP</p>
+                <p class="mt-0.5 text-xs text-slate-400">Lengkapi data pelanggaran WBP</p>
             </div>
         </div>
 
@@ -78,16 +78,18 @@
                     </div>
                 </div>
 
-                <label class="block text-xs font-semibold text-slate-700" for="nama_wbp">
-                    Nama WBP <span class="text-red-500">*</span>
-                    <div class="relative mt-2">
+                <div>
+                    <label class="mb-2 block text-xs font-semibold text-slate-700" for="nama_wbp">
+                        Nama WBP <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
                         <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
                         <input id="nama_wbp" type="text" name="nama_wbp" required maxlength="255"
                             value="{{ old('nama_wbp', $registerH?->nama_wbp) }}"
                             placeholder="Masukkan nama WBP"
                             class="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-4 text-sm text-slate-700 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
-                </label>
+                </div>
             </section>
 
             {{-- Data pelanggaran --}}
@@ -103,19 +105,23 @@
                 </div>
 
                 <div class="mb-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-                    <label class="block text-xs font-semibold text-slate-700" for="tanggal_kejadian">
-                        Tanggal Kejadian <span class="text-red-500">*</span>
-                        <div class="relative mt-2">
+                    <div>
+                        <label class="mb-2 block text-xs font-semibold text-slate-700" for="tanggal_kejadian">
+                            Tanggal Kejadian <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
                             <i class="fa-regular fa-calendar absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
                             <input id="tanggal_kejadian" type="date" name="tanggal_kejadian" required
                                 value="{{ old('tanggal_kejadian', $registerH?->tanggal_kejadian?->format('Y-m-d')) }}"
                                 class="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-4 text-sm text-slate-700 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
-                    </label>
+                    </div>
 
-                    <label class="block text-xs font-semibold text-slate-700" for="jenis_pelanggaran">
-                        Jenis Pelanggaran <span class="text-red-500">*</span>
-                        <div class="relative mt-2">
+                    <div>
+                        <label class="mb-2 block text-xs font-semibold text-slate-700" for="jenis_pelanggaran">
+                            Jenis Pelanggaran <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative">
                             <i class="fa-solid fa-scale-balanced absolute left-3 top-1/2 z-10 -translate-y-1/2 text-xs text-slate-400"></i>
                             <select id="jenis_pelanggaran" name="jenis_pelanggaran" required class="w-full appearance-none rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-10 text-sm text-slate-700 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <option value="">Pilih Tingkat Pelanggaran</option>
@@ -125,15 +131,17 @@
                             <i class="fa-solid fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
                         </div>
                         <p class="mt-1.5 text-[10px] text-slate-400">Pilih tingkat pelanggaran ringan atau sedang.</p>
-                    </label>
+                    </div>
                 </div>
 
-                <label class="block text-xs font-semibold text-slate-700" for="kronologi">
-                    Kronologi Kejadian <span class="text-red-500">*</span>
+                <div>
+                    <label class="mb-2 block text-xs font-semibold text-slate-700" for="kronologi">
+                        Kronologi Kejadian <span class="text-red-500">*</span>
+                    </label>
                     <textarea id="kronologi" name="kronologi" rows="6" required
                         placeholder="Masukkan kronologi kejadian secara lengkap"
-                        class="mt-2 w-full resize-y rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('kronologi', $registerH?->kronologi) }}</textarea>
-                </label>
+                        class="w-full resize-y rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('kronologi', $registerH?->kronologi) }}</textarea>
+                </div>
             </section>
 
             {{-- Rincian hukuman --}}
@@ -249,7 +257,7 @@
     </div>
 
     {{-- Information card --}}
-    <div class="w-full rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="mx-auto w-full max-w-5xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <div class="flex items-start gap-4">
             <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                 <i class="fa-solid fa-circle-info"></i>
