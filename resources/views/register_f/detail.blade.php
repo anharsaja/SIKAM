@@ -354,6 +354,8 @@
             */
 
                 $seluruhRiwayat = $dataAktif->concat($dataHistory)->sortByDesc('tanggal_kejadian')->values();
+                $totalRiwayatAktif = $dataAktif->count();
+                $totalRiwayatArsip = $dataHistory->count();
 
             @endphp
 
@@ -372,72 +374,23 @@
                  JUDUL DETAIL
             ================================================== --}}
 
-                <div
-                    class="
-                    flex
-                    flex-col
-                    md:flex-row
-                    md:items-center
-                    md:justify-between
-                    gap-4
-                ">
-
+                <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                     <div>
-
-                        <h2
-                            class="
-                            text-xl
-                            font-bold
-                            text-slate-900
-                        ">
-                            Detail Register F
-                        </h2>
-
-                        <p
-                            class="
-                            text-xs
-                            text-slate-500
-                            mt-1
-                        ">
-                            Data riwayat Register F WBP
-
-                            <strong
-                                class="
-                                text-slate-700
-                            ">
-                                {{ $registerF->nama_wbp }}
-                            </strong>
-                        </p>
-
+                        <div class="mb-2 flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                                <i class="fa-solid fa-users"></i> Ringkasan WBP · Register F
+                            </span>
+                            <span class="rounded-lg border border-emerald-100 bg-emerald-50 px-3 py-1.5 text-[10px] font-bold text-emerald-700">{{ $totalRiwayatAktif }} aktif</span>
+                            <span class="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-[10px] font-bold text-slate-600">{{ $totalRiwayatArsip }} arsip</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-slate-900">Detail Register F</h2>
+                        <p class="mt-1 text-xs text-slate-500">Riwayat pelanggaran untuk <strong class="text-slate-700">{{ $registerF->nama_wbp }}</strong></p>
                     </div>
 
-
-                    {{-- KEMBALI --}}
-
                     <a href="{{ route('register-f.index') }}"
-                        class="
-                        bg-slate-700
-                        hover:bg-slate-800
-                        text-white
-                        text-xs
-                        font-semibold
-                        px-4
-                        py-2.5
-                        rounded-lg
-                        inline-flex
-                        items-center
-                        justify-center
-                        gap-2
-                        transition
-                        shadow-sm
-                    ">
-
-                        <i class="fa-solid fa-arrow-left"></i>
-
-                        Kembali ke Register F
-
+                        class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-700 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Register F
                     </a>
-
                 </div>
 
 
@@ -445,95 +398,35 @@
                  TOTAL PELANGGARAN
             ================================================== --}}
 
-                <div
-                    class="
-                    bg-white
-                    rounded-xl
-                    shadow-sm
-                    border
-                    border-slate-200
-                    p-6
-                ">
-
-                    <div
-                        class="
-                        flex
-                        items-center
-                        justify-between
-                        gap-4
-                    ">
-
+                <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><i class="fa-solid fa-file-circle-exclamation"></i></span>
                         <div>
-
-                            <span
-                                class="
-                                text-xs
-                                uppercase
-                                font-bold
-                                tracking-wider
-                                text-slate-500
-                            ">
-                                Total Pelanggaran Register F
-                            </span>
-
-                            <p
-                                class="
-                                text-xs
-                                text-slate-400
-                                mt-1
-                            ">
-                                Tahun {{ $tahun }}
-                            </p>
-
-                            <div
-                                class="
-                                flex
-                                items-baseline
-                                gap-2
-                                mt-2
-                            ">
-
-                                <h2
-                                    class="
-                                    text-3xl
-                                    font-extrabold
-                                    text-slate-900
-                                ">
-                                    {{ number_format($totalSemua) }}
-                                </h2>
-
-                                <span
-                                    class="
-                                    text-sm
-                                    text-slate-500
-                                ">
-                                    kali
-                                </span>
-
-                            </div>
-
+                            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Total riwayat</p>
+                            <p class="mt-1 text-sm font-bold text-slate-900">{{ number_format($totalRiwayatAktif + $totalRiwayatArsip) }} data</p>
                         </div>
-
-
-                        <div
-                            class="
-                            p-3
-                            bg-blue-600
-                            rounded-lg
-                            text-white
-                        ">
-
-                            <i
-                                class="
-                                fa-solid
-                                fa-file-circle-exclamation
-                                text-xl
-                            "></i>
-
+                    </article>
+                    <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600"><i class="fa-solid fa-folder-open"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Register F aktif</p>
+                            <p class="mt-1 text-sm font-bold text-slate-900">{{ number_format($totalRiwayatAktif) }} data</p>
                         </div>
-
-                    </div>
-
+                    </article>
+                    <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600"><i class="fa-solid fa-box-archive"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Riwayat arsip</p>
+                            <p class="mt-1 text-sm font-bold text-slate-900">{{ number_format($totalRiwayatArsip) }} data</p>
+                        </div>
+                    </article>
+                    <article class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600"><i class="fa-solid fa-calendar-days"></i></span>
+                        <div>
+                            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pelanggaran tahun {{ $tahun }}</p>
+                            <p class="mt-1 text-sm font-bold text-slate-900">{{ number_format($totalSemua) }} kejadian</p>
+                        </div>
+                    </article>
                 </div>
 
 
@@ -570,53 +463,23 @@
                             gap-4
                         ">
 
-                            <div>
-
-                                <h2
-                                    class="
-                                    font-bold
-                                    text-slate-900
-                                    text-lg
-                                ">
-
-                                    <i
-                                        class="
-                                        fa-solid
-                                        fa-chart-column
-                                        text-blue-600
-                                        mr-2
-                                    "></i>
-
-                                    Jumlah Pelanggaran Per Bulan
-
-                                </h2>
-
-                                <p
-                                    class="
-                                    text-xs
-                                    text-slate-500
-                                    mt-1
-                                ">
-
-                                    WBP:
-
-                                    <strong
-                                        class="
-                                        text-slate-700
-                                    ">
-                                        {{ $registerF->nama_wbp }}
-                                    </strong>
-
-                                </p>
-
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                </span>
+                                <div>
+                                    <h2 class="text-lg font-bold text-slate-900">Jumlah pelanggaran per bulan</h2>
+                                    <p class="mt-1 text-xs text-slate-500">Rekap 12 bulan untuk {{ $registerF->nama_wbp }}</p>
+                                </div>
                             </div>
 
 
                             {{-- PILIH TAHUN --}}
 
                             <form method="GET" action="{{ route('register-f.show', $registerF->id) }}">
+                                <label class="sr-only" for="registerFYear">Pilih tahun rekap</label>
 
-                                <select name="tahun"
+                                <select id="registerFYear" name="tahun"
                                     class="
                                     bg-white
                                     border
@@ -821,49 +684,29 @@
 
                     {{-- HEADER --}}
 
-                    <div
-                        class="
-                        p-6
-                        border-b
-                        border-slate-100
-                    ">
+                    <div class="border-b border-slate-100 p-6">
+                        <div class="flex items-center gap-3">
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                                <i class="fa-solid fa-list"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900">Riwayat pelanggaran</h2>
+                                <p class="mt-1 text-xs text-slate-500">Seluruh Register F milik <strong class="text-slate-700">{{ $registerF->nama_wbp }}</strong></p>
+                            </div>
+                        </div>
 
-                        <h2
-                            class="
-                            font-bold
-                            text-slate-900
-                            text-lg
-                        ">
-
-                            <i
-                                class="
-                                fa-solid
-                                fa-list
-                                text-blue-600
-                                mr-2
-                            "></i>
-
-                            Riwayat Pelanggaran
-
-                        </h2>
-
-                        <p
-                            class="
-                            text-xs
-                            text-slate-500
-                            mt-1
-                        ">
-
-                            Seluruh Register F milik
-
-                            <strong
-                                class="
-                                text-slate-700
-                            ">
-                                {{ $registerF->nama_wbp }}
-                            </strong>
-
-                        </p>
+                        <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                            <label class="relative block w-full sm:max-w-sm">
+                                <span class="sr-only">Cari riwayat Register F</span>
+                                <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+                                <input id="registerFHistorySearch" type="search" autocomplete="off"
+                                    placeholder="Cari tanggal, kronologi, hukuman..."
+                                    class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-4 text-xs text-slate-700 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </label>
+                            <p class="text-[11px] text-slate-500" aria-live="polite">
+                                <span id="registerFHistoryCount">{{ count($seluruhRiwayat) }}</span> data ditampilkan
+                            </p>
+                        </div>
 
                     </div>
 
@@ -1063,6 +906,7 @@
 
 
                                     <tr
+                                        data-register-history-row
                                         class="
                                         hover:bg-slate-50
                                         transition
@@ -1562,6 +1406,11 @@
 
                                     </tr>
                                 @endforelse
+                                <tr id="registerFNoHistoryResults" class="hidden">
+                                    <td colspan="9" class="p-8 text-center text-sm text-slate-500">
+                                        Tidak ada riwayat yang cocok dengan pencarian.
+                                    </td>
+                                </tr>
 
                             </tbody>
 
@@ -1578,12 +1427,11 @@
 
                 <div
                     class="
-                    bg-white
+                    bg-blue-50
                     rounded-xl
                     p-6
-                    shadow-sm
                     border
-                    border-slate-200
+                    border-blue-100
                 ">
 
                     <div
@@ -1597,12 +1445,13 @@
                             class="
                             w-10
                             h-10
-                            bg-blue-50
+                            bg-white
                             text-blue-600
                             rounded-lg
                             flex
                             items-center
                             justify-center
+                            shadow-sm
                             {{-- flex-shrink-0 --}}
                             shrink-0
                         ">
@@ -1621,7 +1470,7 @@
                             <h3
                                 class="
                                 font-bold
-                                text-slate-900
+                                text-blue-900
                                 text-sm
                             ">
                                 Informasi Detail Register F
@@ -1631,7 +1480,7 @@
                             <p
                                 class="
                                 text-xs
-                                text-slate-500
+                                text-blue-800
                                 mt-1
                                 leading-relaxed
                             ">
@@ -1773,6 +1622,31 @@
         </div>
 
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const search = document.getElementById('registerFHistorySearch');
+            const rows = [...document.querySelectorAll('[data-register-history-row]')];
+            const count = document.getElementById('registerFHistoryCount');
+            const emptyState = document.getElementById('registerFNoHistoryResults');
+
+            if (!search || !count || !emptyState) return;
+
+            search.addEventListener('input', () => {
+                const query = search.value.trim().toLocaleLowerCase();
+                let visibleRows = 0;
+
+                rows.forEach((row) => {
+                    const matches = row.textContent.toLocaleLowerCase().includes(query);
+                    row.hidden = !matches;
+                    if (matches) visibleRows += 1;
+                });
+
+                count.textContent = visibleRows;
+                emptyState.classList.toggle('hidden', rows.length === 0 || visibleRows > 0 || query === '');
+            });
+        });
+    </script>
 
 </body>
 
