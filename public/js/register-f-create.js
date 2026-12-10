@@ -43,14 +43,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateJenisPelanggaran() {
-        bagianBerat.classList.add('hidden-section');
-        bagianSedangRingan.classList.add('hidden-section');
+        const isBerat = jenisPelanggaran.value === 'berat';
+        const isSedangRingan = ['sedang', 'ringan'].includes(jenisPelanggaran.value);
 
-        if (jenisPelanggaran.value === 'berat') {
-            bagianBerat.classList.remove('hidden-section');
-        } else if (['sedang', 'ringan'].includes(jenisPelanggaran.value)) {
-            bagianSedangRingan.classList.remove('hidden-section');
-        }
+        bagianBerat.classList.toggle('hidden-section', !isBerat);
+        bagianSedangRingan.classList.toggle('hidden-section', !isSedangRingan);
+
+        bagianBerat.querySelectorAll('input, select, textarea').forEach((control) => {
+            control.disabled = !isBerat;
+        });
+        bagianSedangRingan.querySelectorAll('input, select, textarea').forEach((control) => {
+            control.disabled = !isSedangRingan;
+        });
     }
 
     function hitungBerat() {

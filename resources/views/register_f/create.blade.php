@@ -991,7 +991,8 @@
                                         text-xs
                                     "></i>
 
-                                    <input type="date" id="tanggal_mulai_berat" name="tanggal_mulai_hukuman"
+                                    <input type="date" id="tanggal_mulai_berat" name="tanggal_mulai_berat"
+                                        value="{{ old('tanggal_mulai_berat') }}"
                                         class="
                                         w-full
                                         bg-white

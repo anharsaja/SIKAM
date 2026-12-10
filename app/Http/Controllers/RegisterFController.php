@@ -902,12 +902,12 @@ class RegisterFController extends Controller
             $tanggalMulai =
                 $request->validate([
 
-                    'tanggal_mulai_hukuman' => [
+                    'tanggal_mulai_berat' => [
                         'required',
                         'date'
                     ],
 
-                ])['tanggal_mulai_hukuman'];
+                ])['tanggal_mulai_berat'];
 
 
             $hukuman =
