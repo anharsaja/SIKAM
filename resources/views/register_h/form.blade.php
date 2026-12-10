@@ -85,7 +85,7 @@
                         <input id="nama_wbp" type="text" name="nama_wbp" required maxlength="255"
                             value="{{ old('nama_wbp', $registerH?->nama_wbp) }}"
                             placeholder="Masukkan nama WBP"
-                            class="form-input pl-9">
+                            class="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-4 text-sm text-slate-700 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
                 </label>
             </section>
@@ -109,7 +109,7 @@
                             <i class="fa-regular fa-calendar absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
                             <input id="tanggal_kejadian" type="date" name="tanggal_kejadian" required
                                 value="{{ old('tanggal_kejadian', $registerH?->tanggal_kejadian?->format('Y-m-d')) }}"
-                                class="form-input pl-9">
+                                class="w-full rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-4 text-sm text-slate-700 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
                     </label>
 
@@ -117,7 +117,7 @@
                         Jenis Pelanggaran <span class="text-red-500">*</span>
                         <div class="relative mt-2">
                             <i class="fa-solid fa-scale-balanced absolute left-3 top-1/2 z-10 -translate-y-1/2 text-xs text-slate-400"></i>
-                            <select id="jenis_pelanggaran" name="jenis_pelanggaran" required class="form-input appearance-none pl-9 pr-10">
+                            <select id="jenis_pelanggaran" name="jenis_pelanggaran" required class="w-full appearance-none rounded-lg border border-slate-200 bg-slate-50 py-3 pl-9 pr-10 text-sm text-slate-700 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
                                 <option value="">Pilih Tingkat Pelanggaran</option>
                                 <option value="ringan" @selected(old('jenis_pelanggaran', $registerH?->jenis_pelanggaran) === 'ringan')>Pelanggaran Ringan</option>
                                 <option value="sedang" @selected(old('jenis_pelanggaran', $registerH?->jenis_pelanggaran) === 'sedang')>Pelanggaran Sedang</option>
@@ -132,7 +132,7 @@
                     Kronologi Kejadian <span class="text-red-500">*</span>
                     <textarea id="kronologi" name="kronologi" rows="6" required
                         placeholder="Masukkan kronologi kejadian secara lengkap"
-                        class="form-input mt-2 resize-y px-4">{{ old('kronologi', $registerH?->kronologi) }}</textarea>
+                        class="mt-2 w-full resize-y rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('kronologi', $registerH?->kronologi) }}</textarea>
                 </label>
             </section>
 
@@ -163,7 +163,7 @@
                                     Ketentuan Hukuman <span class="text-red-500">*</span>
                                     <div class="relative mt-2">
                                         <i class="fa-solid fa-list-check absolute left-3 top-1/2 z-10 -translate-y-1/2 text-xs text-slate-400"></i>
-                                        <select name="parameter_hukuman[]" required class="form-input appearance-none border-amber-200 pl-9 pr-10">
+                                        <select name="parameter_hukuman[]" required class="w-full appearance-none rounded-lg border border-amber-200 bg-white py-3 pl-9 pr-10 text-sm text-slate-700 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
                                             <option value="">Pilih Ketentuan Hukuman</option>
                                             @foreach ([
                                                 'kunjungan' => 'Tidak mendapat kunjungan',
@@ -187,7 +187,7 @@
                                         <i class="fa-solid fa-hashtag absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
                                         <input type="number" name="jumlah_hari[]" min="1" required
                                             value="{{ $item['hari'] ?? '' }}" placeholder="Masukkan jumlah hari"
-                                            class="form-input penalty-days border-amber-200 pl-9">
+                                            class="penalty-days w-full rounded-lg border border-amber-200 bg-white py-3 pl-9 pr-4 text-sm text-slate-700 placeholder-slate-400 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
                                     </div>
                                 </label>
 
@@ -197,7 +197,7 @@
                                         <i class="fa-regular fa-calendar absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
                                         <input type="date" name="tanggal_mulai_hukuman[]" required
                                             value="{{ $item['tanggal_mulai'] ?? '' }}"
-                                            class="form-input penalty-start border-amber-200 pl-9">
+                                            class="penalty-start w-full rounded-lg border border-amber-200 bg-white py-3 pl-9 pr-4 text-sm text-slate-700 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
                                     </div>
                                 </label>
                             </div>
@@ -231,7 +231,7 @@
 
                 <textarea id="keterangan" name="keterangan" rows="4"
                     placeholder="Masukkan keterangan tambahan jika diperlukan"
-                    class="form-input resize-y px-4">{{ old('keterangan', $registerH?->keterangan) }}</textarea>
+                    class="w-full resize-y rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 placeholder-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('keterangan', $registerH?->keterangan) }}</textarea>
             </section>
 
             {{-- Actions --}}
