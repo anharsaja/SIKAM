@@ -9,3 +9,113 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+html,
+body {
+    min-height: 100%;
+}
+
+body.sidebar-open {
+    overflow: hidden;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.sidebar-close {
+    width: 2.25rem;
+    height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(51 65 85);
+    border-radius: .5rem;
+    background: rgb(30 41 59);
+    color: #cbd5e1;
+}
+
+.app-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    max-height: 100vh;
+}
+
+.mobile-sidebar-toggle {
+    display: none;
+}
+
+.app-sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .app-sidebar {
+        position: fixed;
+        z-index: 50;
+        left: 0;
+        top: 0;
+        width: 16rem;
+        max-width: calc(100vw - 3rem);
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+        box-shadow: 0 20px 30px rgb(15 23 42 / 30%);
+    }
+
+    .app-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .mobile-sidebar-toggle {
+        display: inline-flex;
+        position: fixed;
+        z-index: 40;
+        left: 1rem;
+        bottom: 1rem;
+        width: 3rem;
+        height: 3rem;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 9999px;
+        background: #2563eb;
+        color: #fff;
+        box-shadow: 0 8px 20px rgb(37 99 235 / 35%);
+    }
+
+    .app-sidebar-overlay {
+        display: block;
+        position: fixed;
+        z-index: 45;
+        inset: 0;
+        border: 0;
+        background: rgb(15 23 42 / 55%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .2s ease;
+    }
+
+    .app-sidebar-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .sidebar-close {
+        display: inline-flex;
+    }
+
+    table {
+        min-width: 760px;
+    }
+}
+
+@media (max-width: 640px) {
+    main {
+        padding: 1rem !important;
+    }
+
+    header {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+}

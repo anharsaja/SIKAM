@@ -1,14 +1,17 @@
-<aside class="flex h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto bg-slate-900 p-4 text-slate-300 shadow-xl">
+<aside id="appSidebar" class="app-sidebar flex w-64 shrink-0 flex-col justify-between overflow-y-auto bg-slate-900 p-4 text-slate-300 shadow-xl">
     <div>
-        <a href="{{ route('dashboard') }}" class="mb-7 flex items-center gap-3 rounded-xl px-2 py-3">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-xl text-white shadow-lg">
-                <i class="fa-solid fa-shield-halved"></i>
-            </span>
-            <span>
-                <strong class="block text-2xl font-extrabold leading-none text-white">SIKAM</strong>
-                <small class="mt-1 block text-[8px] font-semibold uppercase leading-tight tracking-wide text-slate-400">Sistem Informasi Keamanan<br>dan Ketertiban</small>
-            </span>
-        </a>
+        <div class="mb-7 flex items-center justify-between">
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-xl px-2 py-3">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-xl text-white shadow-lg">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </span>
+                <span>
+                    <strong class="block text-2xl font-extrabold leading-none text-white">SIKAM</strong>
+                    <small class="mt-1 block text-[8px] font-semibold uppercase leading-tight tracking-wide text-slate-400">Sistem Informasi Keamanan<br>dan Ketertiban</small>
+                </span>
+            </a>
+            <button type="button" class="sidebar-close lg:hidden" aria-label="Tutup menu"><i class="fa-solid fa-xmark"></i></button>
+        </div>
 
         <nav class="space-y-1" aria-label="Navigasi utama">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition {{ request()->routeIs('dashboard') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
@@ -42,3 +45,7 @@
         </div>
     </div>
 </aside>
+<button type="button" id="mobileSidebarToggle" class="mobile-sidebar-toggle" aria-label="Buka menu">
+    <i class="fa-solid fa-bars"></i>
+</button>
+<button type="button" id="appSidebarOverlay" class="app-sidebar-overlay" aria-label="Tutup menu"></button>

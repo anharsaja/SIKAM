@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Register H') - SIKAM</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/register-h.css') }}">
     @stack('head')
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
@@ -31,6 +30,5 @@
             </main>
         </div>
     </div>
-    <script src="{{ asset('js/register-h-actions.js') }}" defer></script>
 </body>
 </html>
