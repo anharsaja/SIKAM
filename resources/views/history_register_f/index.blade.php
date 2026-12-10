@@ -715,7 +715,8 @@
                                         <td
                                             class="
                                             p-4
-                                            min-w-[160px]
+                                            {{-- min-w-[160px] --}}
+                                            min-w-40
                                         ">
 
                                             <div
@@ -737,8 +738,10 @@
                                         <td
                                             class="
                                             p-4
-                                            min-w-[220px]
-                                            max-w-[300px]
+                                            {{-- min-w-[220px] --}}
+                                            min-w-55
+                                            {{-- max-w-[300px] --}}
+                                            max-w-75
                                         ">
 
                                             <div class="line-clamp-3">
@@ -776,7 +779,8 @@
                                         <td
                                             class="
                                             p-4
-                                            min-w-[180px]
+                                            {{-- min-w-[180px] --}}
+                                            min-w-45
                                         ">
 
                                             {!! nl2br(e($row->hukuman_tata_tertib ?? '-')) !!}
@@ -879,7 +883,8 @@
                                         <td
                                             class="
                                             p-4
-                                            min-w-[160px]
+                                            {{-- min-w-[160px] --}}
+                                            min-w-40
                                         ">
 
                                             @if (!empty($row->keterangan))

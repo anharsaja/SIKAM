@@ -698,7 +698,8 @@
                                         <td
                                             class="
                                             p-4
-                                            min-w-[180px]
+                                            {{-- min-w-[180px] --}}
+                                            min-w-45
                                         ">
 
                                             <span
@@ -717,7 +718,8 @@
                                         <td
                                             class="
                                             p-4
-                                            min-w-[170px]
+                                            {{-- min-w-[170px] --}}
+                                            min-w-42
                                         ">
                                             {{ $row->asal_instansi ?? ($row->asal ?? '-') }}
                                         </td>

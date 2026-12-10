@@ -1548,7 +1548,8 @@
                                                     flex
                                                     items-center
                                                     justify-center
-                                                    flex-shrink-0
+                                                    {{-- flex-shrink-0 --}}
+                                                    shrink-0
                                                 ">
 
                                                     <i
@@ -2146,7 +2147,8 @@
                             flex
                             items-center
                             justify-center
-                            flex-shrink-0
+                            {{-- flex-shrink-0 --}}
+                            shrink-0
                         ">
 
                             <i

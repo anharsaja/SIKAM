@@ -1,5 +1,5 @@
 <div class="overflow-x-auto">
-    <table class="w-full min-w-[1100px] text-left text-xs text-slate-600">
+    <table class="w-full min-w-275 text-left text-xs text-slate-600">
         <thead class="border-b border-slate-200 bg-slate-50 text-[10px] font-semibold uppercase text-slate-700">
             <tr>
                 <th class="p-4">No</th>

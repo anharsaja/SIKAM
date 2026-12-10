@@ -934,7 +934,8 @@
                     <div
                         class="
                         overflow-x-auto
-                        max-h-[350px]
+                        {{-- max-h-[350px] --}}
+                        max-h-87.5
                         overflow-y-auto
                         table-scroll
                     ">
@@ -956,7 +957,8 @@
                                 text-[10px]
                                 sticky
                                 top-0
-                                z-[1]
+                                {{-- z-[1] --}}
+                                z-1
                             ">
 
                                 <tr>

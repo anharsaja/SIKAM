@@ -524,7 +524,8 @@
                                     rounded-lg
                                     px-4
                                     py-3
-                                    min-h-[120px]
+                                    {{-- min-h-[120px] --}}
+                                    min-h-30
                                     leading-relaxed
                                     focus:outline-none
                                     focus:ring-2
@@ -1100,7 +1101,8 @@
                                     rounded-lg
                                     px-4
                                     py-3
-                                    min-h-[100px]
+                                    {{-- min-h-[100px] --}}
+                                    min-h-25
                                     leading-relaxed
                                     focus:outline-none
                                     focus:ring-2
@@ -1214,7 +1216,8 @@
                             flex
                             items-center
                             justify-center
-                            flex-shrink-0
+                            {{-- flex-shrink-0 --}}
+                            shrink-0
                         ">
 
                             <i class="fa-solid fa-circle-info"></i>
