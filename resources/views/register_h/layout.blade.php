@@ -15,7 +15,7 @@
         <div class="min-w-0 flex-1 overflow-x-hidden">
             <header class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-700 bg-slate-900 px-6 py-4 shadow-sm sm:px-8">
                 <div>
-                    <h1 class="text-2xl font-bold text-white">@yield('title', 'Register H')</h1>
+                    <h1 class="text-2xl font-bold text-white">Register H</h1>
                     <p class="mt-0.5 text-sm text-slate-400">Data pelanggaran dan hukuman tata tertib WBP</p>
                 </div>
                 <div class="hidden text-right sm:block">

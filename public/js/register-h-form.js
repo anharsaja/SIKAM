@@ -17,13 +17,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!days || days < 1 || !startValue) {
             output.textContent = '';
+            output.classList.add('hidden');
             return;
         }
 
         const [year, month, day] = startValue.split('-').map(Number);
         const end = new Date(year, month - 1, day);
         end.setDate(end.getDate() + days - 1);
-        output.textContent = `Perkiraan tanggal selesai: ${formatDate(end)}`;
+        output.textContent = `Tanggal selesai hukuman: ${formatDate(end)}`;
+        output.classList.remove('hidden');
     }
 
     function updateTitles() {
@@ -31,8 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
         allRows.forEach((row, index) => {
             const title = row.querySelector('.penalty-title');
             const remove = row.querySelector('.remove-penalty');
-            if (title) title.textContent = `Hukuman ${index + 1}`;
-            if (remove) remove.classList.toggle('invisible', allRows.length === 1);
+            if (title) title.textContent = `Ketentuan Hukuman ${index + 1}`;
+            if (remove) {
+                remove.classList.toggle('hidden', allRows.length === 1);
+                remove.classList.toggle('flex', allRows.length > 1);
+            }
             updateRow(row);
         });
     }
@@ -45,7 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
         clone.querySelectorAll('input').forEach((input) => { input.value = ''; });
         clone.querySelectorAll('select').forEach((select) => { select.selectedIndex = 0; });
         const remove = clone.querySelector('.remove-penalty');
-        remove?.classList.remove('invisible');
+        remove?.classList.remove('hidden');
+        remove?.classList.add('flex');
+        const output = clone.querySelector('.penalty-end');
+        output?.classList.add('hidden');
+        if (output) output.textContent = '';
         rows.appendChild(clone);
         updateTitles();
     });
