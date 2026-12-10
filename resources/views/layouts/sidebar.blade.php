@@ -1,3 +1,8 @@
+<button id="mobileSidebarToggle" type="button" class="mobile-sidebar-toggle" aria-controls="appSidebar" aria-expanded="false" aria-label="Buka menu navigasi">
+    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+</button>
+<div id="appSidebarOverlay" class="app-sidebar-overlay" aria-hidden="true"></div>
+
 <aside id="appSidebar" class="app-sidebar flex w-64 shrink-0 flex-col justify-between overflow-y-auto bg-slate-900 p-4 text-slate-300 shadow-xl">
     <div>
         <div class="mb-7 flex items-center justify-between">
