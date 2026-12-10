@@ -6,6 +6,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MapenalinkController;
 use App\Http\Controllers\RegisterFController;
 use App\Http\Controllers\RegisterHController;
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\UserManagementController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -56,5 +58,15 @@ Route::middleware('auth')->group(function () {
         Route::put('/{id}', 'update')->name('update');
         Route::delete('/{id}', 'destroy')->name('destroy');
         Route::get('/{id}', 'show')->name('show');
+    });
+
+    Route::get('/settings/account', [AccountController::class, 'edit'])->name('settings.account');
+    Route::put('/settings/account', [AccountController::class, 'update'])->name('settings.account.update');
+
+    Route::prefix('admin')->middleware('admin')->group(function () {
+        Route::get('/users', [UserManagementController::class, 'index'])->name('users.index');
+        Route::post('/users', [UserManagementController::class, 'store'])->name('users.store');
+        Route::put('/users/{id}', [UserManagementController::class, 'update'])->name('users.update');
+        Route::delete('/users/{id}', [UserManagementController::class, 'destroy'])->name('users.destroy');
     });
 });

@@ -22,3 +22,27 @@ sidebar?.querySelectorAll('a').forEach((link) => {
 window.addEventListener('resize', () => {
     if (window.innerWidth >= 1024) setSidebar(false);
 });
+
+const addUserModal = document.getElementById('addUserModal');
+const openAddUserModal = document.getElementById('openAddUserModal');
+const closeAddUserModal = document.getElementById('closeAddUserModal');
+const cancelAddUserModal = document.getElementById('cancelAddUserModal');
+
+function setAddUserModal(open) {
+    if (!addUserModal) return;
+    addUserModal.classList.toggle('hidden', !open);
+    addUserModal.classList.toggle('flex', open);
+    document.body.classList.toggle('sidebar-open', open);
+}
+
+openAddUserModal?.addEventListener('click', () => setAddUserModal(true));
+closeAddUserModal?.addEventListener('click', () => setAddUserModal(false));
+cancelAddUserModal?.addEventListener('click', () => setAddUserModal(false));
+addUserModal?.addEventListener('click', (event) => {
+    if (event.target === addUserModal) setAddUserModal(false);
+});
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setAddUserModal(false);
+});
+
+if (document.body.dataset.openAddUser === 'true') setAddUserModal(true);

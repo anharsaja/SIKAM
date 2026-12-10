@@ -31,7 +31,7 @@
                 </a>
             @endif
             <a href="{{ route('register-h.history') }}" class="flex items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition {{ request()->routeIs('register-h.history*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
-                <i class="fa-solid fa-box-archive w-5 text-center"></i><span>Histori Register H</span>
+                <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i><span>Histori Register H</span>
             </a>
             @if(auth()->user()?->isAdmin())
                 <a href="{{ route('mapenalink.index') }}" class="flex items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition {{ request()->routeIs('mapenalink.index', 'mapenalink.create', 'mapenalink.edit') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
@@ -40,6 +40,18 @@
             @endif
             <a href="{{ route('mapenalink.history') }}" class="flex items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition {{ request()->routeIs('mapenalink.history*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                 <i class="fa-solid fa-box-archive w-5 text-center"></i><span>Histori Mapenalink</span>
+            </a>
+
+            <div class="my-3 border-t border-slate-700"></div>
+
+            @if(auth()->user()?->isAdmin())
+                <a href="{{ route('users.index') }}" class="flex items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition {{ request()->routeIs('users.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                    <i class="fa-solid fa-users w-5 text-center"></i><span>User</span>
+                </a>
+            @endif
+
+            <a href="{{ route('settings.account') }}" class="flex items-center gap-4 rounded-lg px-4 py-3 text-sm font-medium transition {{ request()->routeIs('settings.*') ? 'bg-blue-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
+                <i class="fa-solid fa-user-gear w-5 text-center"></i><span>Pengaturan Akun</span>
             </a>
         </nav>
     </div>

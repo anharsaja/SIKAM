@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
                 'fullname' => 'Administrator SIKAM',
                 'email' => 'admin@sikam.local',
                 'password' => 'admin',
-                'address' => null,
+                'address' => 'lorem ipsum dolor sit amet, consectetur adipiscing elit.',
                 'role' => 'admin',
             ]
         );
@@ -32,7 +32,7 @@ class DatabaseSeeder extends Seeder
                 'fullname' => 'Pengguna SIKAM',
                 'email' => 'user@sikam.local',
                 'password' => 'user',
-                'address' => null,
+                'address' => 'lorem ipsum dolor sit amet, consectetur adipiscing elit.',
                 'role' => 'user',
             ]
         );
