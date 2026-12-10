@@ -469,6 +469,21 @@ body:not(.theme-dark) main .panel-card {
     .sidebar-close {
         display: none !important;
     }
+
+    .app-sidebar {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: 100vh;
+        max-height: 100vh;
+    }
+
+    @supports (height: 100dvh) {
+        .app-sidebar {
+            height: 100dvh;
+            max-height: 100dvh;
+        }
+    }
 }
 
 body.sidebar-open #mobileSidebarToggle {
