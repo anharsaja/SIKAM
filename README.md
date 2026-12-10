@@ -1,59 +1,389 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIKAM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**SIKAM (Sistem Informasi Keamanan dan Ketertiban)** adalah aplikasi berbasis Laravel untuk mengelola data pelanggaran dan ketertiban Warga Binaan Pemasyarakatan (WBP), termasuk Register F, Register H, Mapenalink, histori, akun pengguna, dan dashboard.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Login dan logout pengguna
+- Hak akses **Admin** dan **User**
+- Dashboard statistik
+- Register F untuk pelanggaran berat
+- Register H untuk pelanggaran ringan dan sedang
+- Manajemen Mapenalink
+- Histori Register F, Register H, dan Mapenalink
+- Pengaturan profil dan kata sandi
+- Manajemen pengguna untuk admin
+- Tampilan responsif untuk desktop dan mobile
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Komponen | Versi/Detail |
+|---|---|
+| Laravel | 12.x |
+| PHP | 8.2 atau lebih baru |
+| Database | MySQL/MariaDB atau SQLite |
+| Frontend | Blade, Tailwind CSS, Vite |
+| Node.js | 18 atau lebih baru |
+| Database GUI | HeidiSQL, phpMyAdmin, atau sejenisnya |
 
-## Learning Laravel
+## Persyaratan Sistem
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Windows dengan Laragon
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Pastikan perangkat telah memiliki:
 
-## Laravel Sponsors
+- Laragon versi terbaru
+- PHP 8.2 atau lebih baru
+- Composer
+- Node.js dan npm
+- MySQL atau MariaDB
+- Git
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Pemeriksaan versi dapat dilakukan melalui Terminal/Command Prompt:
 
-### Premium Partners
+```bash
+php -v
+composer --version
+node --version
+npm --version
+git --version
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+> Jika Laragon sudah aktif, jalankan semua perintah PHP dan Composer melalui Terminal Laragon agar PHP dan ekstensi yang dibutuhkan dikenali.
 
-## Contributing
+## Instalasi untuk Pengguna Baru
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 1. Clone repository
 
-## Code of Conduct
+Buka Terminal Laragon atau Command Prompt, lalu masuk ke folder web Laragon:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cd C:\laragon\www
+```
 
-## Security Vulnerabilities
+Clone repository dan masuk ke folder proyek:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone <URL_REPOSITORY_GITHUB> sikam-laravel
+cd sikam-laravel
+```
 
-## License
+Ganti `<URL_REPOSITORY_GITHUB>` dengan URL repository yang diberikan oleh pemilik proyek.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 2. Aktifkan Laragon
+
+Buka Laragon, lalu klik **Start All** untuk mengaktifkan Apache, MySQL, dan layanan pendukung.
+
+### 3. Instal dependency PHP
+
+```bash
+composer install
+```
+
+Perintah tersebut mengunduh semua library PHP yang digunakan oleh Laravel ke folder `vendor`.
+
+### 4. Instal dependency frontend
+
+```bash
+npm install
+```
+
+Perintah tersebut mengunduh library frontend seperti Tailwind CSS dan Vite.
+
+### 5. Buat file konfigurasi lingkungan
+
+Salin file contoh konfigurasi:
+
+```bash
+copy .env.example .env
+```
+
+Atau pada PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Buat application key:
+
+```bash
+php artisan key:generate
+```
+
+Application key digunakan Laravel untuk mengenkripsi data dan sesi aplikasi.
+
+### 6. Buat database
+
+Buka HeidiSQL atau phpMyAdmin dari Laragon, lalu buat database baru.
+
+Contoh nama database:
+
+```text
+agung
+```
+
+Atau buat melalui MySQL Command Line:
+
+```sql
+CREATE DATABASE agung CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 7. Sesuaikan konfigurasi database
+
+Buka file `.env`, lalu ubah bagian database. Contoh konfigurasi Laragon:
+
+```env
+APP_NAME="SIKAM"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://sikam-laravel.test
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=agung
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Keterangan:
+
+- `DB_DATABASE`: nama database yang baru dibuat
+- `DB_USERNAME`: biasanya `root` pada Laragon
+- `DB_PASSWORD`: kosong bila Laragon menggunakan password default kosong
+- `APP_URL`: sesuaikan dengan URL akses yang digunakan
+
+Jika Laragon tidak membuat virtual host otomatis, URL akses dapat menggunakan:
+
+```text
+http://127.0.0.1:8000
+```
+
+### 8. Jalankan migrasi database
+
+```bash
+php artisan migrate
+```
+
+Perintah ini membuat tabel-tabel aplikasi pada database.
+
+### 9. Buat akun awal
+
+Akun administrator dan pengguna bawaan dapat dibuat melalui seeder:
+
+```bash
+php artisan db:seed
+```
+
+Akun bawaan:
+
+| Peran | Username | Password |
+|---|---|---|
+| Administrator | `admin` | `admin` |
+| User | `user` | `user` |
+
+> Demi keamanan, segera ubah password akun bawaan setelah login pertama kali.
+
+Untuk membuat ulang database beserta data awal di lingkungan pengembangan:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+> Peringatan: perintah `migrate:fresh --seed` akan menghapus seluruh data pada database.
+
+### 10. Jalankan aplikasi
+
+Kompilasi aset frontend:
+
+```bash
+npm run build
+```
+
+Untuk mode pengembangan dengan pembaruan otomatis:
+
+```bash
+npm run dev
+```
+
+Buka Terminal lain, lalu jalankan server Laravel:
+
+```bash
+php artisan serve
+```
+
+Akses aplikasi melalui:
+
+```text
+http://127.0.0.1:8000
+```
+
+Jika Laragon menggunakan virtual host, buka URL yang ditentukan pada `.env`, misalnya:
+
+```text
+http://sikam-laravel.test
+```
+
+## Jalankan dengan Laragon tanpa artisan serve
+
+Bila proyek berada di folder berikut:
+
+```text
+C:\laragon\www\sikam-laravel
+```
+
+Laragon biasanya dapat mengakses proyek melalui:
+
+```text
+http://sikam-laravel.test
+```
+
+Pastikan Laragon sudah menjalankan Apache dan MySQL melalui **Start All**, lalu nyalakan Vite untuk aset frontend:
+
+```bash
+npm run dev
+```
+
+Atau bangun aset untuk dipakai permanen:
+
+```bash
+npm run build
+```
+
+## Konfigurasi Alternatif: SQLite
+
+Untuk penggunaan lokal yang sederhana, aplikasi juga dapat menggunakan SQLite.
+
+1. Buat file database:
+
+```powershell
+New-Item database\database.sqlite
+```
+
+2. Ubah `.env`:
+
+```env
+DB_CONNECTION=sqlite
+DB_DATABASE=C:\laragon\www\sikam-laravel\database\database.sqlite
+```
+
+Hilangkan atau beri komentar pada pengaturan MySQL seperti `DB_HOST`, `DB_PORT`, `DB_USERNAME`, dan `DB_PASSWORD`.
+
+3. Jalankan migrasi dan seeder:
+
+```bash
+php artisan migrate --seed
+```
+
+## Perintah Pengembangan
+
+| Tujuan | Perintah |
+|---|---|
+| Menjalankan server Laravel | `php artisan serve` |
+| Menjalankan Vite mode development | `npm run dev` |
+| Membangun aset production | `npm run build` |
+| Menjalankan migrasi | `php artisan migrate` |
+| Menjalankan seeder | `php artisan db:seed` |
+| Migrasi ulang dan isi data awal | `php artisan migrate:fresh --seed` |
+| Menghapus cache konfigurasi | `php artisan optimize:clear` |
+| Menyimpan cache Blade | `php artisan view:cache` |
+| Menjalankan test | `php artisan test` |
+| Memperbaiki format PHP | `vendor/bin/pint` |
+
+## Struktur Direktori Penting
+
+```text
+app/                  Logika aplikasi, controller, model, dan middleware
+bootstrap/            Bootstrap Laravel
+config/               Konfigurasi aplikasi
+database/migrations/  Struktur database
+database/seeders/     Data awal pengguna
+public/               File publik dan hasil build frontend
+resources/views/      Template Blade
+resources/css/        CSS sumber Tailwind
+resources/js/         JavaScript frontend
+routes/web.php        Route halaman aplikasi
+storage/              Log, cache, session, dan file aplikasi
+tests/                Pengujian otomatis
+```
+
+## Troubleshooting
+
+### `vendor/autoload.php` tidak ditemukan
+
+```bash
+composer install
+```
+
+### `node_modules` tidak ditemukan atau aset tidak muncul
+
+```bash
+npm install
+npm run build
+```
+
+### Tabel database belum tersedia
+
+```bash
+php artisan migrate
+```
+
+### Perubahan `.env` tidak terbaca
+
+```bash
+php artisan optimize:clear
+```
+
+### Error application key
+
+```bash
+php artisan key:generate
+php artisan optimize:clear
+```
+
+### Koneksi database gagal
+
+Periksa kembali:
+
+- Apakah MySQL/MariaDB sudah aktif?
+- Nama database sudah benar?
+- Username dan password pada `.env` sudah benar?
+- Port database sesuai, biasanya `3306`?
+
+### Error permission pada Linux/Mac
+
+```bash
+chmod -R 775 storage bootstrap/cache
+```
+
+### Port `8000` sudah digunakan
+
+Gunakan port lain:
+
+```bash
+php artisan serve --port=8080
+```
+
+Kemudian buka:
+
+```text
+http://127.0.0.1:8080
+```
+
+## Testing
+
+```bash
+php artisan test
+```
+
+## Catatan Serah Terima
+
+- Jangan commit file `.env` ke Git.
+- Jangan commit folder `vendor` atau `node_modules`.
+- Gunakan password database yang sesuai dengan lingkungan penerima.
+- Ganti password akun bawaan setelah instalasi selesai.
+- Untuk deployment server produksi, atur `APP_ENV=production`, `APP_DEBUG=false`, dan `APP_URL` sesuai domain server.
+
+## Lisensi
+
+Project ini ditujukan untuk pengembangan dan pengelolaan Sistem Informasi Keamanan dan Ketertiban SIKAM.
