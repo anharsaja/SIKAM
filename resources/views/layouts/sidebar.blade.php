@@ -71,7 +71,3 @@
         </div>
     </div>
 </aside>
-<button type="button" id="mobileSidebarToggle" class="mobile-sidebar-toggle" aria-label="Buka menu">
-    <i class="fa-solid fa-bars"></i>
-</button>
-<button type="button" id="appSidebarOverlay" class="app-sidebar-overlay" aria-label="Tutup menu"></button>
