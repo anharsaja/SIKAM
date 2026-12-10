@@ -4,12 +4,24 @@ namespace Tests\Feature;
 
 use App\Models\HistoryRegisterH;
 use App\Models\RegisterH;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class RegisterHTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create([
+            'username' => 'testadmin',
+            'fullname' => 'Test Admin',
+            'role' => 'admin',
+        ]));
+    }
 
     public function test_register_h_saves_light_or_medium_penalties_and_calculated_dates(): void
     {

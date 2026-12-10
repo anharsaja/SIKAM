@@ -128,8 +128,14 @@ class RegisterHController extends Controller
         return $this->prepareRecord($validated);
     }
 
+    private function ensureAdmin(): void
+    {
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Akses khusus administrator.');
+    }
+
     public function index(Request $request)
     {
+        $this->ensureAdmin();
         $this->archiveExpired();
         $search = trim((string) $request->query('search', ''));
         $query = RegisterH::query();
@@ -182,11 +188,14 @@ class RegisterHController extends Controller
 
     public function create()
     {
+        $this->ensureAdmin();
+
         return view('register_h.form', ['registerH' => null]);
     }
 
     public function store(Request $request)
     {
+        $this->ensureAdmin();
         RegisterH::create($this->validateRecord($request));
 
         return redirect()->route('register-h.index')->with('success', 'Data Register H berhasil ditambahkan.');
@@ -194,6 +203,8 @@ class RegisterHController extends Controller
 
     public function show(int $id)
     {
+        $this->ensureAdmin();
+
         return view('register_h.detail', [
             'record' => RegisterH::findOrFail($id),
             'isHistory' => false,
@@ -210,11 +221,14 @@ class RegisterHController extends Controller
 
     public function edit(int $id)
     {
+        $this->ensureAdmin();
+
         return view('register_h.form', ['registerH' => RegisterH::findOrFail($id)]);
     }
 
     public function update(Request $request, int $id)
     {
+        $this->ensureAdmin();
         $record = RegisterH::findOrFail($id);
         $record->update($this->validateRecord($request));
         $this->archiveExpired();
@@ -224,6 +238,7 @@ class RegisterHController extends Controller
 
     public function destroy(int $id)
     {
+        $this->ensureAdmin();
         RegisterH::findOrFail($id)->delete();
 
         return redirect()->route('register-h.index')->with('success', 'Data Register H berhasil dihapus.');
@@ -231,6 +246,7 @@ class RegisterHController extends Controller
 
     public function destroyHistory(int $id)
     {
+        $this->ensureAdmin();
         HistoryRegisterH::findOrFail($id)->delete();
 
         return redirect()->route('register-h.history')->with('success', 'Riwayat Register H berhasil dihapus.');

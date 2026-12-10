@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+
     <style>
         /* =========================================================
            LOGO
@@ -1973,6 +1975,7 @@
 
                                                 {{-- HAPUS --}}
 
+                                                @if(auth()->user()?->isAdmin())
                                                 <form
                                                     action="{{ route('register-f.history.destroy', $row->id) }}"
                                                     method="POST"
@@ -2012,6 +2015,7 @@
                                                     </button>
 
                                                 </form>
+                                                @endif
 
                                             </div>
 

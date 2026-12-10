@@ -654,7 +654,7 @@ class RegisterFController extends Controller
 
     public function index(Request $request)
     {
-        $this->pindahkanYangSudahSelesai();
+        $this->ensureAdmin();
 
 
         $search =
@@ -830,6 +830,9 @@ class RegisterFController extends Controller
 
     public function create()
     {
+        $this->ensureAdmin();
+
+
         return view(
             'register_f.create'
         );
@@ -844,6 +847,9 @@ class RegisterFController extends Controller
 
     public function store(Request $request)
     {
+        $this->ensureAdmin();
+
+
         /*
         |--------------------------------------------------------------------------
         | VALIDASI DATA UTAMA
@@ -1129,6 +1135,9 @@ class RegisterFController extends Controller
 
     public function show($id)
     {
+        $this->ensureAdmin();
+
+
         $registerF =
             RegisterF::findOrFail(
                 $id
@@ -1341,6 +1350,9 @@ class RegisterFController extends Controller
 
     public function edit($id)
     {
+        $this->ensureAdmin();
+
+
         $registerF =
             RegisterF::findOrFail(
                 $id
@@ -1366,6 +1378,7 @@ class RegisterFController extends Controller
         Request $request,
         $id
     ) {
+        $this->ensureAdmin();
 
         $registerF =
             RegisterF::findOrFail(
@@ -1647,6 +1660,9 @@ class RegisterFController extends Controller
 
     public function destroy($id)
     {
+        $this->ensureAdmin();
+
+
         $registerF =
             RegisterF::findOrFail(
                 $id
@@ -1675,6 +1691,9 @@ class RegisterFController extends Controller
 
     public function destroyHistory($id)
     {
+        $this->ensureAdmin();
+
+
         $history =
             HistoryRegisterF::findOrFail(
                 $id
@@ -1692,5 +1711,10 @@ class RegisterFController extends Controller
                 'success',
                 'History Register F berhasil dihapus.'
             );
+    }
+
+    private function ensureAdmin(): void
+    {
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Akses khusus administrator.');
     }
 }

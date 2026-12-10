@@ -14,6 +14,11 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        if (! auth()->user()?->isAdmin()) {
+            return redirect()->route('register-f.history');
+        }
+
+
         /*
         |--------------------------------------------------------------------------
         | TANGGAL HARI INI

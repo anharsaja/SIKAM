@@ -24,6 +24,8 @@
     <link rel="stylesheet" href="{{ asset('css/register-f-create.css') }}">
     <script src="{{ asset('js/register-f-create.js') }}" defer></script>
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+
 </head>
 
 

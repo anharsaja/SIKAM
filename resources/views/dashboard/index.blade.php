@@ -33,6 +33,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+
     <style>
         /* =========================================================
            HERO SIKAM
@@ -518,7 +520,7 @@
 
                     {{-- BULAN INI --}}
 
-                    <div
+                    {{-- <div
                         class="
                         bg-slate-900
                         text-white
@@ -586,7 +588,7 @@
 
                         </div>
 
-                    </div>
+                    </div> --}}
 
 
 

@@ -28,8 +28,10 @@
                     <td class="max-w-xs whitespace-pre-line p-4">{{ \Illuminate\Support\Str::limit($record->keterangan ?: '—', 80) }}</td>
                     <td class="p-4"><div class="flex items-center justify-center gap-2">
                         <a class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100" title="Detail" href="{{ $isHistory ? route('register-h.history.show', $record->id) : route('register-h.show', $record->id) }}"><i class="fa-solid fa-eye"></i></a>
+                        @if(auth()->user()?->isAdmin())
                         @unless ($isHistory)<a class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100" title="Edit" href="{{ route('register-h.edit', $record->id) }}"><i class="fa-solid fa-pen"></i></a>@endunless
                         <form method="POST" action="{{ $isHistory ? route('register-h.history.destroy', $record->id) : route('register-h.destroy', $record->id) }}" data-confirm-delete>@csrf @method('DELETE')<button class="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-700 hover:bg-red-100" title="Hapus"><i class="fa-solid fa-trash"></i></button></form>
+                        @endif
                     </div></td>
                 </tr>
             @empty

@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\DB;
 
 class MapenalinkController extends Controller
 {
+    private function ensureAdmin(): void
+    {
+        abort_unless(auth()->user()?->isAdmin(), 403, 'Akses khusus administrator.');
+    }
+
     /*
     |--------------------------------------------------------------------------
     | MAPENALINK AKTIF
@@ -18,6 +23,8 @@ class MapenalinkController extends Controller
 
     public function index()
     {
+        $this->ensureAdmin();
+
         $hariIni = Carbon::today();
 
         /*
@@ -121,6 +128,8 @@ class MapenalinkController extends Controller
 
     public function create()
     {
+        $this->ensureAdmin();
+
         return view(
             'mapenalink.create'
         );
@@ -135,6 +144,8 @@ class MapenalinkController extends Controller
 
     public function store(Request $request)
     {
+        $this->ensureAdmin();
+
         $validated = $request->validate(
             [
                 'nama_wbp' => [
@@ -226,6 +237,8 @@ class MapenalinkController extends Controller
 
     public function edit($id)
     {
+        $this->ensureAdmin();
+
         $mapenalink = Mapenalink::findOrFail(
             $id
         );
@@ -247,6 +260,7 @@ class MapenalinkController extends Controller
         Request $request,
         $id
     ) {
+        $this->ensureAdmin();
 
         $mapenalink = Mapenalink::findOrFail(
             $id
@@ -356,6 +370,8 @@ class MapenalinkController extends Controller
 
     public function destroy($id)
     {
+        $this->ensureAdmin();
+
         $mapenalink = Mapenalink::findOrFail(
             $id
         );
@@ -380,6 +396,8 @@ class MapenalinkController extends Controller
 
     public function destroyHistory($id)
     {
+        $this->ensureAdmin();
+
         $history = HistoryMapenalink::findOrFail($id);
 
         $history->delete();
