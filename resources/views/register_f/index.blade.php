@@ -57,7 +57,6 @@
 
         }
 
-
         @media (max-width: 768px) {
 
             .logo-dashboard {
@@ -393,292 +392,7 @@
          SIDEBAR
     ========================================================== --}}
 
-        <aside
-            class="
-            w-64
-            h-screen
-            bg-slate-900
-            text-slate-300
-            flex
-            flex-col
-            justify-between
-            p-4
-            flex-shrink-0
-            sticky
-            top-0
-            overflow-hidden
-        ">
-
-            <div>
-
-                {{-- LOGO --}}
-
-                <div
-                    class="
-                    flex
-                    items-center
-                    justify-center
-                    px-1
-                    py-3
-                    mb-6
-                ">
-
-                    <div
-                        class="
-                        flex
-                        items-center
-                        gap-3
-                        w-full
-                    ">
-
-                        <div
-                            class="
-                            logo-dashboard
-                            flex
-                            items-center
-                            justify-center
-                            flex-shrink-0
-                        ">
-
-                            <i class="fa-solid fa-shield-halved"></i>
-
-                        </div>
-
-
-                        <div>
-
-                            <h2
-                                class="
-                                text-white
-                                text-2xl
-                                font-extrabold
-                                leading-none
-                                tracking-tight
-                            ">
-                                SIKAM
-                            </h2>
-
-
-                            <span
-                                class="
-                                block
-                                text-slate-300
-                                text-[7px]
-                                font-medium
-                                leading-[1.2]
-                                mt-1
-                                uppercase
-                            ">
-                                SISTEM INFORMASI KEAMANAN<br>
-                                DAN KETERTIBAN
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                {{-- MENU --}}
-
-                <nav class="space-y-1">
-
-
-                    {{-- DASHBOARD --}}
-
-                    <a href="{{ route('dashboard') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('dashboard')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i class="fa-solid fa-chart-pie w-5 text-center"></i>
-
-                        <span>
-                            Dashboard
-                        </span>
-
-                    </a>
-
-
-                    {{-- REGISTER F --}}
-
-                    <a href="{{ route('register-f.index') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('register-f.index') ||
-                        request()->routeIs('register-f.create') ||
-                        request()->routeIs('register-f.edit') ||
-                        request()->routeIs('register-f.show')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i class="fa-solid fa-file-shield w-5 text-center"></i>
-
-                        <span>
-                            Register F
-                        </span>
-
-                    </a>
-
-
-                    {{-- HISTORY REGISTER F --}}
-
-                    <a href="{{ route('register-f.history') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('register-f.history')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i class="fa-solid fa-clock-rotate-left w-5 text-center"></i>
-
-                        <span>
-                            History Register F
-                        </span>
-
-                    </a>
-
-
-                    {{-- MAPENALING --}}
-
-                    <a href="{{ route('mapenalink.index') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('mapenalink.index') ||
-                        request()->routeIs('mapenalink.create') ||
-                        request()->routeIs('mapenalink.edit')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i class="fa-solid fa-user-group w-5 text-center"></i>
-
-                        <span>
-                            Mapenaling
-                        </span>
-
-                    </a>
-
-
-                    {{-- HISTORY MAPENALING --}}
-
-                    <a href="{{ route('mapenalink.history') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('mapenalink.history')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i class="fa-solid fa-box-archive w-5 text-center"></i>
-
-                        <span>
-                            History Mapenaling
-                        </span>
-
-                    </a>
-
-                </nav>
-
-            </div>
-
-
-            {{-- FOOTER SIDEBAR --}}
-
-            <div
-                class="
-                border-t
-                border-slate-800
-                pt-5
-                px-2
-            ">
-
-                <div
-                    class="
-                    flex
-                    items-center
-                    justify-between
-                    text-sm
-                ">
-
-                    <span
-                        class="
-                        text-slate-400
-                        text-sm
-                    ">
-                        Versi 2.0 Modern
-                    </span>
-
-
-                    <span
-                        class="
-                        bg-emerald-500/10
-                        text-emerald-400
-                        text-xs
-                        px-2.5
-                        py-1.5
-                        rounded-md
-                        font-semibold
-                    ">
-                        Online
-                    </span>
-
-                </div>
-
-            </div>
-
-        </aside>
+        @include('layouts.sidebar')
 
 
         {{-- =========================================================
@@ -2146,29 +1860,13 @@
                                 leading-relaxed
                             ">
 
-                                <strong>
-                                    Pelanggaran Berat
-                                </strong>
-                                terdiri dari tutupan sunyi selama
-                                12 hari, tidak diperbolehkan kunjungan,
-                                wartel, dan belanja koperasi selama
-                                12 hari, serta pembinaan kebersihan
-                                selama 30 hari.
-
-                                Selesai Register F untuk pelanggaran
-                                berat dihitung dari selesai tutupan
-                                sunyi ditambah 13 bulan.
-
-                                Sedangkan pelanggaran
-                                <strong>
-                                    Sedang
-                                </strong>
-                                dan
-                                <strong>
-                                    Ringan
-                                </strong>
-                                mengikuti jumlah hari hukuman yang
-                                ditentukan.
+                                Register F hanya digunakan untuk
+                                <strong>pelanggaran berat</strong>.
+                                Hukuman meliputi tutupan sunyi 12 hari,
+                                larangan kunjungan, wartel, dan koperasi
+                                12 hari, serta pembinaan kebersihan 30 hari.
+                                Tanggal selesai Register F dihitung 13 bulan
+                                setelah masa tutupan sunyi berakhir.
 
                             </p>
 
@@ -2186,6 +1884,7 @@
                                 <span
                                     class="
                                     badge-ringan
+                                    hidden
                                     px-3
                                     py-1.5
                                     rounded-lg
@@ -2210,6 +1909,7 @@
                                 <span
                                     class="
                                     badge-sedang
+                                    hidden
                                     px-3
                                     py-1.5
                                     rounded-lg

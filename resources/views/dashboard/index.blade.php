@@ -270,320 +270,7 @@
          SIDEBAR
     ========================================================== --}}
 
-        <aside
-            class="
-            w-64
-            h-screen
-            bg-slate-900
-            text-slate-300
-            flex
-            flex-col
-            justify-between
-            p-4
-            flex-shrink-0
-            sticky
-            top-0
-            overflow-hidden
-        ">
-
-            <div>
-
-                {{-- LOGO --}}
-
-                <div
-                    class="
-                    flex
-                    items-center
-                    justify-center
-                    px-1
-                    py-3
-                    mb-6
-                ">
-
-                    <div
-                        class="
-                        logo
-                        flex
-                        items-center
-                        gap-3
-                        w-full
-                    ">
-
-                        <div
-                            class="
-                            logo-dashboard
-                            flex
-                            items-center
-                            justify-center
-                            flex-shrink-0
-                        ">
-
-                            <i class="fa-solid fa-shield-halved"></i>
-
-                        </div>
-
-
-                        <div>
-
-                            <h2
-                                class="
-                                text-white
-                                text-2xl
-                                font-extrabold
-                                leading-none
-                                tracking-tight
-                            ">
-                                SIKAM
-                            </h2>
-
-
-                            <span
-                                class="
-                                block
-                                text-slate-300
-                                text-[7px]
-                                font-medium
-                                leading-[1.2]
-                                mt-1
-                                uppercase
-                            ">
-                                SISTEM INFORMASI KEAMANAN<br>
-                                DAN KETERTIBAN
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                {{-- MENU --}}
-
-                <nav class="space-y-1">
-
-
-                    {{-- DASHBOARD --}}
-
-                    <a href="{{ route('dashboard') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('dashboard')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i
-                            class="
-                            fa-solid
-                            fa-chart-pie
-                            w-5
-                            text-center
-                        "></i>
-
-                        <span>
-                            Dashboard
-                        </span>
-
-                    </a>
-
-
-                    {{-- REGISTER F --}}
-
-                    <a href="{{ route('register-f.index') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('register-f.index') ||
-                        request()->routeIs('register-f.create') ||
-                        request()->routeIs('register-f.edit') ||
-                        request()->routeIs('register-f.show')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i
-                            class="
-                            fa-solid
-                            fa-file-shield
-                            w-5
-                            text-center
-                        "></i>
-
-                        <span>
-                            Register F
-                        </span>
-
-                    </a>
-
-
-                    {{-- HISTORY REGISTER F --}}
-
-                    <a href="{{ route('register-f.history') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('register-f.history')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i
-                            class="
-                            fa-solid
-                            fa-clock-rotate-left
-                            w-5
-                            text-center
-                        "></i>
-
-                        <span>
-                            History Register F
-                        </span>
-
-                    </a>
-
-
-                    {{-- MAPENALING --}}
-
-                    <a href="{{ route('mapenalink.index') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('mapenalink.index') ||
-                        request()->routeIs('mapenalink.create') ||
-                        request()->routeIs('mapenalink.edit')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i
-                            class="
-                            fa-solid
-                            fa-user-group
-                            w-5
-                            text-center
-                        "></i>
-
-                        <span>
-                            Mapenaling
-                        </span>
-
-                    </a>
-
-
-                    {{-- HISTORY MAPENALING --}}
-
-                    <a href="{{ route('mapenalink.history') }}"
-                        class="
-                        flex
-                        items-center
-                        gap-4
-                        px-5
-                        py-4
-                        rounded-lg
-                        font-medium
-                        text-base
-                        transition
-
-                        {{ request()->routeIs('mapenalink.history')
-                            ? 'bg-blue-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}
-                    ">
-
-                        <i
-                            class="
-                            fa-solid
-                            fa-box-archive
-                            w-5
-                            text-center
-                        "></i>
-
-                        <span>
-                            History Mapenaling
-                        </span>
-
-                    </a>
-
-                </nav>
-
-            </div>
-
-
-            {{-- FOOTER SIDEBAR --}}
-
-            <div
-                class="
-                border-t
-                border-slate-800
-                pt-4
-                px-2
-            ">
-
-                <div
-                    class="
-                    flex
-                    items-center
-                    justify-between
-                    text-sm
-                    text-slate-400
-                ">
-
-                    <span class="text-xs">
-                        Versi 2.0 Modern
-                    </span>
-
-
-                    <span
-                        class="
-                        bg-emerald-500/10
-                        text-emerald-400
-                        text-[10px]
-                        px-2
-                        py-0.5
-                        rounded
-                        font-semibold
-                    ">
-                        Online
-                    </span>
-
-                </div>
-
-            </div>
-
-        </aside>
+        @include('layouts.sidebar')
 
 
 
@@ -721,7 +408,7 @@
                         <p>
                             Sistem informasi untuk membantu pengelolaan
                             data keamanan dan ketertiban, khususnya
-                            MAPENALINK dan Register F secara terintegrasi.
+                            MAPENALINK, Register F, dan Register H secara terintegrasi.
                         </p>
 
                     </div>
@@ -731,7 +418,7 @@
 
 
                 {{-- =====================================================
-                 4 CARD
+                 KARTU RINGKASAN
             ====================================================== --}}
 
                 <div
@@ -813,6 +500,20 @@
 
                     </div>
 
+
+
+                    {{-- TOTAL REGISTER H --}}
+
+                    <div class="bg-slate-900 text-white rounded-xl p-5 shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-xs uppercase font-bold tracking-wider text-slate-400">Total Register H</span>
+                                <h2 class="text-3xl font-extrabold mt-1">{{ number_format($totalRegisterHSemua) }}</h2>
+                                <p class="text-[10px] text-slate-400 mt-2">Pelanggaran ringan dan sedang</p>
+                            </div>
+                            <div class="p-2.5 bg-violet-600 rounded-lg"><i class="fa-solid fa-file-circle-check"></i></div>
+                        </div>
+                    </div>
 
 
                     {{-- BULAN INI --}}

@@ -6,6 +6,8 @@ use App\Models\Mapenalink;
 use App\Models\HistoryMapenalink;
 use App\Models\RegisterF;
 use App\Models\HistoryRegisterF;
+use App\Models\RegisterH;
+use App\Models\HistoryRegisterH;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -89,6 +91,10 @@ class DashboardController extends Controller
             $totalRegisterAktif
             +
             $totalRegisterHistory;
+        $totalRegisterHSemua =
+            RegisterH::count()
+            +
+            HistoryRegisterH::count();
 
 
         /*
@@ -586,6 +592,7 @@ class DashboardController extends Controller
                 'totalRegisterAktif',
                 'totalRegisterHistory',
                 'totalRegisterSemua',
+                                'totalRegisterHSemua',
                 'jumlahRegisterBulanIni',
                 'rekapRegister',
                 'detailRegisterBulanan',

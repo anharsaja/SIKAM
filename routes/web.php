@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MapenalinkController;
 use App\Http\Controllers\RegisterFController;
+use App\Http\Controllers\RegisterHController;
 
 
 /*
@@ -308,3 +309,23 @@ Route::get(
     [RegisterFController::class, 'show']
 )
 ->name('register-f.show');
+
+
+/*
+|--------------------------------------------------------------------------
+| REGISTER H (PELANGGARAN RINGAN / SEDANG)
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('register-h')->name('register-h.')->controller(RegisterHController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/history', 'history')->name('history');
+    Route::get('/history/{id}', 'showHistory')->name('history.show');
+    Route::delete('/history/{id}', 'destroyHistory')->name('history.destroy');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/', 'store')->name('store');
+    Route::get('/{id}/edit', 'edit')->name('edit');
+    Route::put('/{id}', 'update')->name('update');
+    Route::delete('/{id}', 'destroy')->name('destroy');
+    Route::get('/{id}', 'show')->name('show');
+});

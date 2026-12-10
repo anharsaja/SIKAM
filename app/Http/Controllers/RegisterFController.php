@@ -871,7 +871,7 @@ class RegisterFController extends Controller
 
                 'jenis_pelanggaran' => [
                     'required',
-                    'in:ringan,sedang,berat'
+                    'in:berat'
                 ],
 
                 'keterangan' => [
@@ -1400,7 +1400,7 @@ class RegisterFController extends Controller
 
                 'jenis_pelanggaran' => [
                     'required',
-                    'in:ringan,sedang,berat'
+                    'in:berat'
                 ],
 
                 'keterangan' => [
