@@ -966,9 +966,9 @@
                                         Jenis Pelanggaran
                                     </th>
 
-                                    <th class="p-4">
+                                    {{-- <th class="p-4">
                                         Kronologi Kejadian
-                                    </th>
+                                    </th> --}}
 
                                     <th class="p-4">
                                         Tanggal Kejadian
@@ -986,9 +986,9 @@
                                         Status
                                     </th>
 
-                                    <th class="p-4">
+                                    {{-- <th class="p-4">
                                         Keterangan
-                                    </th>
+                                    </th> --}}
 
                                     <th class="p-4 text-center">
                                         Aksi
@@ -1081,8 +1081,7 @@
 
                                                 'icon' => 'fa-broom',
                                             ];
-                                        }
-                                        /*
+                                        } /*
                                     |--------------------------------------------------------------------------
                                     | PELANGGARAN SEDANG
                                     |--------------------------------------------------------------------------
@@ -1105,8 +1104,7 @@
                                                     'icon' => 'fa-gavel',
                                                 ];
                                             }
-                                        }
-                                        /*
+                                        } /*
                                     |--------------------------------------------------------------------------
                                     | PELANGGARAN RINGAN
                                     |--------------------------------------------------------------------------
@@ -1129,8 +1127,7 @@
                                                     'icon' => 'fa-gavel',
                                                 ];
                                             }
-                                        }
-                                        /*
+                                        } /*
                                     |--------------------------------------------------------------------------
                                     | FALLBACK DATA LAMA
                                     |--------------------------------------------------------------------------
@@ -1207,7 +1204,7 @@
 
                                             $iconJenis = 'fa-triangle-exclamation';
 
-                                            $labelJenis = 'Pelanggaran Berat';
+                                            $labelJenis = 'Berat';
                                         } elseif (str_contains($jenis, 'sedang')) {
                                             $badgeClass = 'badge-sedang';
 
@@ -1333,7 +1330,7 @@
 
                                         {{-- KRONOLOGI --}}
 
-                                        <td
+                                        {{-- <td
                                             class="
                                             p-4
                                             kronologi-cell
@@ -1345,7 +1342,7 @@
                                                 -
                                             @endif
 
-                                        </td>
+                                        </td> --}}
 
 
                                         {{-- TANGGAL KEJADIAN --}}
@@ -1574,7 +1571,7 @@
 
                                         {{-- KETERANGAN --}}
 
-                                        <td
+                                        {{-- <td
                                             class="
                                             p-4
                                             keterangan-cell
@@ -1586,7 +1583,7 @@
                                                 -
                                             @endif
 
-                                        </td>
+                                        </td> --}}
 
 
                                         {{-- AKSI --}}
@@ -1596,6 +1593,7 @@
                                             <div
                                                 class="
                                                 flex
+                                                flex-col
                                                 items-center
                                                 justify-center
                                                 gap-2
@@ -1657,8 +1655,7 @@
 
                                                 {{-- HAPUS --}}
 
-                                                <form
-                                                    action="{{ route('register-f.destroy', $row->id) }}"
+                                                <form action="{{ route('register-f.destroy', $row->id) }}"
                                                     method="POST"
                                                     onsubmit="
                                                     return confirm(

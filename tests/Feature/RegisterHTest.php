@@ -124,4 +124,38 @@ class RegisterHTest extends TestCase
         $this->get(route('mapenalink.history'))->assertOk();
         $this->get(route('mapenalink.create'))->assertOk();
     }
+
+    public function test_dashboard_shows_monthly_register_h_counts_from_active_and_history_records(): void
+    {
+        $year = now()->year;
+
+        RegisterH::create([
+            'nama_wbp' => 'WBP Aktif',
+            'tanggal_kejadian' => "{$year}-01-10",
+            'jenis_pelanggaran' => 'ringan',
+        ]);
+
+        HistoryRegisterH::create([
+            'nama_wbp' => 'WBP Histori',
+            'tanggal_kejadian' => "{$year}-01-15",
+            'jenis_pelanggaran' => 'sedang',
+        ]);
+
+        RegisterH::create([
+            'nama_wbp' => 'WBP Tahun Lalu',
+            'tanggal_kejadian' => ($year - 1) . '-01-20',
+            'jenis_pelanggaran' => 'ringan',
+        ]);
+
+        $this->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Jumlah Register H per Bulan')
+            ->assertSee('Perbandingan Register F dan H per Bulan')
+            ->assertSee("label: 'Register F'", false)
+            ->assertSee("label: 'Register H'", false)
+            ->assertViewHas('rekapRegisterH', function (array $rekapRegisterH): bool {
+                return $rekapRegisterH[1] === 2
+                    && $rekapRegisterH[2] === 0;
+            });
+    }
 }

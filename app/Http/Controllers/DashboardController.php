@@ -8,6 +8,7 @@ use App\Models\RegisterF;
 use App\Models\HistoryRegisterF;
 use App\Models\RegisterH;
 use App\Models\HistoryRegisterH;
+// use App\Models\User;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -17,37 +18,7 @@ class DashboardController extends Controller
         if (! auth()->user()?->isAdmin()) {
             return redirect()->route('register-f.history');
         }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | TANGGAL HARI INI
-        |--------------------------------------------------------------------------
-        |
-        | Digunakan untuk:
-        | - Tahun dashboard
-        | - Bulan berjalan
-        | - Tanggal hari ini
-        |
-        */
-
         $hariIni = Carbon::now()->locale('en');
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | NAMA BULAN
-        |--------------------------------------------------------------------------
-        |
-        | Sengaja menggunakan bahasa Inggris karena tampilan yang diinginkan:
-        |
-        | January
-        | February
-        | March
-        | ...
-        |
-        */
-
         $namaBulan = [
             1  => 'January',
             2  => 'February',
@@ -63,35 +34,8 @@ class DashboardController extends Controller
             12 => 'December',
         ];
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | TOTAL REGISTER F AKTIF
-        |--------------------------------------------------------------------------
-        */
-
         $totalRegisterAktif = RegisterF::count();
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | TOTAL HISTORY REGISTER F
-        |--------------------------------------------------------------------------
-        */
-
         $totalRegisterHistory = HistoryRegisterF::count();
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | TOTAL SEMUA REGISTER F
-        |--------------------------------------------------------------------------
-        |
-        | Total Register F:
-        | Register F aktif + History Register F
-        |
-        */
-
         $totalRegisterSemua =
             $totalRegisterAktif
             +
@@ -101,42 +45,13 @@ class DashboardController extends Controller
             +
             HistoryRegisterH::count();
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | REGISTER F BULAN INI
-        |--------------------------------------------------------------------------
-        */
-
         $jumlahRegisterBulanIni = 0;
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | REKAP REGISTER F PER BULAN
-        |--------------------------------------------------------------------------
-        |
-        | Data aktif dan history digabung berdasarkan:
-        |
-        | tanggal_kejadian
-        |
-        | Contoh:
-        |
-        | Januari  = Register F aktif + History Januari
-        | Februari = Register F aktif + History Februari
-        |
-        */
 
         $rekapRegister = [];
 
 
         for ($bulan = 1; $bulan <= 12; $bulan++) {
 
-            /*
-            |--------------------------------------------------------------------------
-            | REGISTER F AKTIF BULAN TERSEBUT
-            |--------------------------------------------------------------------------
-            */
 
             $jumlahAktif = RegisterF::whereYear(
                 'tanggal_kejadian',
@@ -149,12 +64,6 @@ class DashboardController extends Controller
             ->count();
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | HISTORY REGISTER F BULAN TERSEBUT
-            |--------------------------------------------------------------------------
-            */
-
             $jumlahHistory = HistoryRegisterF::whereYear(
                 'tanggal_kejadian',
                 $hariIni->year
@@ -166,33 +75,14 @@ class DashboardController extends Controller
             ->count();
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | TOTAL BULAN
-            |--------------------------------------------------------------------------
-            */
-
             $totalBulan =
                 $jumlahAktif
                 +
                 $jumlahHistory;
 
 
-            /*
-            |--------------------------------------------------------------------------
-            | SIMPAN REKAP
-            |--------------------------------------------------------------------------
-            */
-
             $rekapRegister[$bulan] =
                 $totalBulan;
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | JIKA BULAN INI
-            |--------------------------------------------------------------------------
-            */
 
             if ($bulan == $hariIni->month) {
 
@@ -203,51 +93,30 @@ class DashboardController extends Controller
 
         }
 
+        $rekapRegisterH = [];
 
-        /*
-        |--------------------------------------------------------------------------
-        | DETAIL REGISTER F PER BULAN
-        |--------------------------------------------------------------------------
-        |
-        | BAGIAN INI DIGUNAKAN OLEH:
-        |
-        | Tombol "Lihat Detail"
-        |
-        | Ketika user klik:
-        |
-        | Januari
-        | Februari
-        | Maret
-        | dst.
-        |
-        | Maka nama WBP dan seluruh detail Register F
-        | pada bulan tersebut akan muncul.
-        |
-        */
+        for ($bulan = 1; $bulan <= 12; $bulan++) {
+            $jumlahAktif = RegisterH::whereYear(
+                'tanggal_kejadian',
+                $hariIni->year
+            )
+                ->whereMonth('tanggal_kejadian', $bulan)
+                ->count();
+
+            $jumlahHistory = HistoryRegisterH::whereYear(
+                'tanggal_kejadian',
+                $hariIni->year
+            )
+                ->whereMonth('tanggal_kejadian', $bulan)
+                ->count();
+
+            $rekapRegisterH[$bulan] = $jumlahAktif + $jumlahHistory;
+        }
 
         $detailRegisterBulanan = [];
 
 
         for ($bulan = 1; $bulan <= 12; $bulan++) {
-
-            /*
-            |--------------------------------------------------------------------------
-            | SIAPKAN ARRAY BULAN
-            |--------------------------------------------------------------------------
-            */
-
-            $detailRegisterBulanan[$bulan] = [];
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | AMBIL REGISTER F AKTIF
-            |--------------------------------------------------------------------------
-            |
-            | Hanya mengambil data berdasarkan tanggal kejadian
-            | pada tahun dashboard dan bulan yang sedang diproses.
-            |
-            */
 
             $dataAktif = RegisterF::whereYear(
                 'tanggal_kejadian',
@@ -263,106 +132,33 @@ class DashboardController extends Controller
             )
             ->get();
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | MASUKKAN REGISTER F AKTIF KE DETAIL
-            |--------------------------------------------------------------------------
-            */
-
             foreach ($dataAktif as $row) {
 
                 $detailRegisterBulanan[$bulan][] = [
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | IDENTITAS WBP
-                    |--------------------------------------------------------------------------
-                    */
-
                     'nama_wbp' =>
                         $row->nama_wbp,
-
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | KRONOLOGI
-                    |--------------------------------------------------------------------------
-                    |
-                    | Sesuai field database:
-                    | kronologi_kejadian
-                    |
-                    */
 
                     'kronologi' =>
                         $row->kronologi_kejadian,
 
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | TANGGAL KEJADIAN
-                    |--------------------------------------------------------------------------
-                    */
-
                     'tanggal_kejadian' =>
                         $row->tanggal_kejadian,
-
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | HUKUMAN
-                    |--------------------------------------------------------------------------
-                    */
-
                     'hukuman_tata_tertib' =>
                         $row->hukuman_tata_tertib,
-
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | TANGGAL MULAI HUKUMAN
-                    |--------------------------------------------------------------------------
-                    */
 
                     'tanggal_mulai_hukuman' =>
                         $row->tanggal_mulai_hukuman,
 
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | TANGGAL SELESAI HUKUMAN
-                    |--------------------------------------------------------------------------
-                    */
-
                     'tanggal_selesai_hukuman' =>
                         $row->tanggal_selesai_hukuman,
-
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | TANGGAL SELESAI REGISTER F
-                    |--------------------------------------------------------------------------
-                    */
 
                     'tanggal_selesai_register_f' =>
                         $row->tanggal_selesai_register_f,
 
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | KETERANGAN
-                    |--------------------------------------------------------------------------
-                    */
-
                     'keterangan' =>
                         $row->keterangan,
-
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | SUMBER DATA
-                    |--------------------------------------------------------------------------
-                    */
 
                     'sumber' =>
                         'Aktif',
@@ -370,17 +166,6 @@ class DashboardController extends Controller
                 ];
 
             }
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | AMBIL HISTORY REGISTER F
-            |--------------------------------------------------------------------------
-            |
-            | History juga dimasukkan supaya detail per bulan
-            | menampilkan seluruh kejadian, bukan hanya data aktif.
-            |
-            */
 
             $dataHistory = HistoryRegisterF::whereYear(
                 'tanggal_kejadian',
@@ -396,42 +181,16 @@ class DashboardController extends Controller
             )
             ->get();
 
-
-            /*
-            |--------------------------------------------------------------------------
-            | MASUKKAN HISTORY KE DETAIL
-            |--------------------------------------------------------------------------
-            */
-
             foreach ($dataHistory as $row) {
 
                 $detailRegisterBulanan[$bulan][] = [
 
-                    /*
-                    |--------------------------------------------------------------------------
-                    | NAMA WBP
-                    |--------------------------------------------------------------------------
-                    */
-
                     'nama_wbp' =>
                         $row->nama_wbp,
-
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | KRONOLOGI
-                    |--------------------------------------------------------------------------
-                    */
 
                     'kronologi' =>
                         $row->kronologi_kejadian,
 
-
-                    /*
-                    |--------------------------------------------------------------------------
-                    | TANGGAL KEJADIAN
-                    |--------------------------------------------------------------------------
-                    */
 
                     'tanggal_kejadian' =>
                         $row->tanggal_kejadian,
@@ -597,9 +356,10 @@ class DashboardController extends Controller
                 'totalRegisterAktif',
                 'totalRegisterHistory',
                 'totalRegisterSemua',
-                                'totalRegisterHSemua',
+                'totalRegisterHSemua',
                 'jumlahRegisterBulanIni',
                 'rekapRegister',
+                'rekapRegisterH',
                 'detailRegisterBulanan',
                 'totalMapenalinkKeseluruhan',
                 'jumlahMapenalinkBelumSelesai',

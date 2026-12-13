@@ -776,7 +776,7 @@
                                     font-bold
                                     text-slate-900
                                 ">
-                                    Jumlah Register F per Bulan
+                                    Perbandingan Register F dan H per Bulan
                                 </h3>
 
 
@@ -785,7 +785,7 @@
                                     text-xs
                                     text-slate-500
                                 ">
-                                    Statistik tren tahun {{ $hariIni->year }}
+                                    Jumlah registrasi per bulan tahun {{ $hariIni->year }}
                                 </p>
 
                             </div>
@@ -1101,6 +1101,119 @@
 
                                         </td>
 
+                                    </tr>
+                                @endforeach
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+
+                {{-- REKAP REGISTER H PER BULAN --}}
+
+                <div
+                    class="
+                    bg-white
+                    rounded-xl
+                    p-6
+                    shadow-sm
+                    border
+                    border-slate-200
+                ">
+
+                    <div
+                        class="
+                        flex
+                        justify-between
+                        items-center
+                        mb-4
+                    ">
+
+                        <div>
+
+                            <h3
+                                class="
+                                font-bold
+                                text-slate-900
+                            ">
+                                Jumlah Register H per Bulan
+                            </h3>
+
+                            <p
+                                class="
+                                text-xs
+                                text-slate-500
+                            ">
+                                Data Register H tahun {{ $hariIni->year }}
+                            </p>
+
+                        </div>
+
+                        <span
+                            class="
+                            text-[10px]
+                            font-semibold
+                            bg-violet-50
+                            text-violet-600
+                            px-2.5
+                            py-1
+                            rounded
+                        ">
+                            {{ number_format(array_sum($rekapRegisterH)) }}
+                            Register H
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="
+                        overflow-x-auto
+                        max-h-87.5
+                        overflow-y-auto
+                        table-scroll
+                    ">
+
+                        <table
+                            class="
+                            w-full
+                            text-left
+                            text-xs
+                            text-slate-600
+                        ">
+
+                            <thead
+                                class="
+                                bg-slate-50
+                                text-slate-700
+                                uppercase
+                                font-semibold
+                                text-[10px]
+                                sticky
+                                top-0
+                                z-1
+                            ">
+
+                                <tr>
+                                    <th class="p-2.5">Bulan</th>
+                                    <th class="p-2.5">Jumlah Register H</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody class="divide-y divide-slate-100">
+
+                                @foreach ($rekapRegisterH as $bulan => $jumlah)
+                                    <tr class="transition hover:bg-slate-50">
+                                        <td class="p-2.5 font-medium text-slate-800">
+                                            {{ $namaBulan[$bulan] }}
+                                        </td>
+                                        <td class="p-2.5 font-bold text-slate-900">
+                                            {{ number_format($jumlah) }}
+                                        </td>
                                     </tr>
                                 @endforeach
 
@@ -2211,8 +2324,11 @@
             @json(array_values($namaBulan));
 
 
-        const chartData =
+        const chartDataRegisterF =
             @json(array_values($rekapRegister));
+
+        const chartDataRegisterH =
+            @json(array_values($rekapRegisterH));
 
 
 
@@ -2258,11 +2374,25 @@
 
                             {
 
-                                label: 'Kejadian',
+                                label: 'Register F',
 
-                                data: chartData,
+                                data: chartDataRegisterF,
 
                                 backgroundColor: '#2563EB',
+
+                                borderRadius: 6,
+
+                                barThickness: 16
+
+                            },
+
+                            {
+
+                                label: 'Register H',
+
+                                data: chartDataRegisterH,
+
+                                backgroundColor: '#7C3AED',
 
                                 borderRadius: 6,
 
@@ -2286,7 +2416,7 @@
 
                             legend: {
 
-                                display: false
+                                display: true
 
                             }
 
