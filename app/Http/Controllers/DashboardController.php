@@ -113,6 +113,50 @@ class DashboardController extends Controller
             $rekapRegisterH[$bulan] = $jumlahAktif + $jumlahHistory;
         }
 
+        $detailRegisterHBulanan = [];
+
+        for ($bulan = 1; $bulan <= 12; $bulan++) {
+            $detailRegisterHBulanan[$bulan] = [];
+
+            $dataAktif = RegisterH::whereYear('tanggal_kejadian', $hariIni->year)
+                ->whereMonth('tanggal_kejadian', $bulan)
+                ->orderBy('tanggal_kejadian')
+                ->get();
+
+            foreach ($dataAktif as $row) {
+                $detailRegisterHBulanan[$bulan][] = [
+                    'nama_wbp' => $row->nama_wbp,
+                    'kronologi' => $row->kronologi,
+                    'tanggal_kejadian' => $row->tanggal_kejadian,
+                    'hukuman_tata_tertib' => $row->hukuman_tata_tertib,
+                    'tanggal_mulai_hukuman' => $row->tanggal_mulai_hukuman,
+                    'tanggal_selesai_hukuman' => $row->tanggal_selesai_hukuman,
+                    'tanggal_selesai_register' => $row->tanggal_selesai_register_h,
+                    'keterangan' => $row->keterangan,
+                    'sumber' => 'Aktif',
+                ];
+            }
+
+            $dataHistory = HistoryRegisterH::whereYear('tanggal_kejadian', $hariIni->year)
+                ->whereMonth('tanggal_kejadian', $bulan)
+                ->orderBy('tanggal_kejadian')
+                ->get();
+
+            foreach ($dataHistory as $row) {
+                $detailRegisterHBulanan[$bulan][] = [
+                    'nama_wbp' => $row->nama_wbp,
+                    'kronologi' => $row->kronologi,
+                    'tanggal_kejadian' => $row->tanggal_kejadian,
+                    'hukuman_tata_tertib' => $row->hukuman_tata_tertib,
+                    'tanggal_mulai_hukuman' => $row->tanggal_mulai_hukuman,
+                    'tanggal_selesai_hukuman' => $row->tanggal_selesai_hukuman,
+                    'tanggal_selesai_register' => $row->tanggal_selesai_register_h,
+                    'keterangan' => $row->keterangan,
+                    'sumber' => 'History',
+                ];
+            }
+        }
+
         $detailRegisterBulanan = [];
 
 
@@ -154,7 +198,7 @@ class DashboardController extends Controller
                     'tanggal_selesai_hukuman' =>
                         $row->tanggal_selesai_hukuman,
 
-                    'tanggal_selesai_register_f' =>
+                    'tanggal_selesai_register' =>
                         $row->tanggal_selesai_register_f,
 
                     'keterangan' =>
@@ -232,7 +276,7 @@ class DashboardController extends Controller
                     |--------------------------------------------------------------------------
                     */
 
-                    'tanggal_selesai_register_f' =>
+                    'tanggal_selesai_register' =>
                         $row->tanggal_selesai_register_f,
 
 
@@ -361,6 +405,7 @@ class DashboardController extends Controller
                 'rekapRegister',
                 'rekapRegisterH',
                 'detailRegisterBulanan',
+                'detailRegisterHBulanan',
                 'totalMapenalinkKeseluruhan',
                 'jumlahMapenalinkBelumSelesai',
                 'jumlahMapenalinkSelesai',

@@ -149,13 +149,21 @@ class RegisterHTest extends TestCase
 
         $this->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Jumlah Register H per Bulan')
+            ->assertSee('Rekapitulasi Bulanan H')
             ->assertSee('Perbandingan Register F dan H per Bulan')
             ->assertSee("label: 'Register F'", false)
             ->assertSee("label: 'Register H'", false)
+            ->assertSee("onclick=\"lihatDetailBulan(1, 'January', 'H')\"", false)
+            ->assertSee('Selesai Register')
             ->assertViewHas('rekapRegisterH', function (array $rekapRegisterH): bool {
                 return $rekapRegisterH[1] === 2
                     && $rekapRegisterH[2] === 0;
+            })
+            ->assertViewHas('detailRegisterHBulanan', function (array $details): bool {
+                return array_column($details[1], 'sumber') === [
+                    'Aktif',
+                    'History',
+                ];
             });
     }
 }

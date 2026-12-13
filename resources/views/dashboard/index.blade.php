@@ -1113,7 +1113,7 @@
                 </div>
 
 
-                {{-- REKAP REGISTER H PER BULAN --}}
+                {{-- REKAP REGISTER H --}}
 
                 <div
                     class="
@@ -1140,7 +1140,7 @@
                                 font-bold
                                 text-slate-900
                             ">
-                                Jumlah Register H per Bulan
+                                Rekapitulasi Bulanan H
                             </h3>
 
                             <p
@@ -1157,14 +1157,14 @@
                             class="
                             text-[10px]
                             font-semibold
-                            bg-violet-50
-                            text-violet-600
+                            bg-blue-50
+                            text-blue-600
                             px-2.5
                             py-1
                             rounded
                         ">
                             {{ number_format(array_sum($rekapRegisterH)) }}
-                            Register H
+                            Kejadian
                         </span>
 
                     </div>
@@ -1199,7 +1199,9 @@
 
                                 <tr>
                                     <th class="p-2.5">Bulan</th>
-                                    <th class="p-2.5">Jumlah Register H</th>
+                                    <th class="p-2.5">Jumlah Kejadian</th>
+                                    <th class="p-2.5">Status</th>
+                                    <th class="p-2.5 text-right">Detail</th>
                                 </tr>
 
                             </thead>
@@ -1213,6 +1215,30 @@
                                         </td>
                                         <td class="p-2.5 font-bold text-slate-900">
                                             {{ number_format($jumlah) }}
+                                            kali
+                                        </td>
+                                        <td class="p-2.5">
+                                            @if ($jumlah > 0)
+                                                <span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-semibold">
+                                                    Tercatat
+                                                </span>
+                                            @else
+                                                <span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded text-[10px] font-semibold">
+                                                    Tidak Ada
+                                                </span>
+                                            @endif
+                                        </td>
+                                        <td class="p-2.5 text-right">
+                                            @if ($jumlah > 0)
+                                                <button type="button"
+                                                    onclick="lihatDetailBulan({{ $bulan }}, '{{ $namaBulan[$bulan] }}', 'H')"
+                                                    class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 font-semibold text-[10px] transition">
+                                                    Lihat Detail
+                                                    <i class="fa-solid fa-arrow-right"></i>
+                                                </button>
+                                            @else
+                                                <span class="text-slate-300 text-[10px]">-</span>
+                                            @endif
                                         </td>
                                     </tr>
                                 @endforeach
@@ -1462,6 +1488,8 @@
         const detailRegisterBulanan =
             @json($detailRegisterBulanan);
 
+        const detailRegisterHBulanan =
+            @json($detailRegisterHBulanan);
 
         console.log(
             'DETAIL REGISTER BULANAN:',
@@ -1536,20 +1564,9 @@
 
         function lihatDetailBulan(
             bulan,
-            namaBulan
+            namaBulan,
+            jenisRegister = 'F'
         ) {
-
-            console.log(
-                'Bulan yang diklik:',
-                bulan
-            );
-
-
-            console.log(
-                'Data bulan:',
-                detailRegisterBulanan[bulan]
-            );
-
 
             /*
             |--------------------------------------------------------------------------
@@ -1557,9 +1574,13 @@
             |--------------------------------------------------------------------------
             */
 
+            const detailBulanan = jenisRegister === 'H'
+                ? detailRegisterHBulanan
+                : detailRegisterBulanan;
+
             const data =
-                detailRegisterBulanan[bulan] ||
-                detailRegisterBulanan[String(bulan)] || [];
+                detailBulanan[bulan] ||
+                detailBulanan[String(bulan)] || [];
 
 
             /*
@@ -1571,11 +1592,12 @@
             document
                 .getElementById('detailJudul')
                 .innerText =
-                'Detail Register F - ' +
+                'Detail Register ' +
+                jenisRegister +
+                ' - ' +
                 namaBulan +
                 ' ' +
                 {{ $hariIni->year }};
-
 
             /*
             |--------------------------------------------------------------------------
@@ -1655,7 +1677,7 @@
                             text-slate-600
                         "
                     >
-                        Tidak ada data Register F
+                        Tidak ada data Register ${jenisRegister}
                     </p>
 
 
@@ -1707,7 +1729,7 @@
 
                         const tanggalRegister =
                             formatTanggal(
-                                row.tanggal_selesai_register_f
+                                row.tanggal_selesai_register
                             );
 
 
@@ -2056,7 +2078,7 @@
                                                 mb-1
                                             "
                                         >
-                                            Selesai Register F
+                                            Selesai Register
                                         </p>
 
 
