@@ -641,9 +641,9 @@
 
                             {{-- SEARCH --}}
 
-                            <div class="relative">
-
-                                <input type="text" id="searchInput" placeholder="Cari nama WBP atau asal..."
+                            <form method="GET" action="{{ route('mapenalink.index') }}" class="relative">
+                                <input type="text" id="searchInput" name="search" value="{{ $search }}"
+                                    placeholder="Cari nama WBP atau asal..."
                                     class="
                                     bg-slate-50
                                     border
@@ -652,7 +652,7 @@
                                     text-slate-700
                                     rounded-lg
                                     pl-9
-                                    pr-4
+                                    pr-10
                                     py-2.5
                                     focus:outline-none
                                     focus:ring-2
@@ -673,7 +673,11 @@
                                     text-xs
                                 "></i>
 
-                            </div>
+                                <button type="submit" aria-label="Cari Mapenaling"
+                                    class="absolute right-3 top-2.5 text-slate-500 hover:text-blue-600">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </form>
 
 
                             {{-- TAMBAH --}}
@@ -824,10 +828,7 @@
 
                             <tbody class="divide-y divide-slate-100">
 
-                                @forelse($mapenalink->sortByDesc(function ($row) {
-                                    return $row->tanggal_masuk;
-                                })->values()
-                                as $index => $row)
+                                @forelse($mapenalink as $index => $row)
                                     <tr
                                         class="
                                         hover:bg-slate-50
@@ -845,7 +846,7 @@
                                             text-slate-800
                                         ">
 
-                                            {{ $index + 1 }}
+                                            {{ ($mapenalink->firstItem() ?? 1) + $index }}
 
                                         </td>
 
@@ -1173,7 +1174,7 @@
                                                     text-slate-700
                                                     text-sm
                                                 ">
-                                                    Belum ada Mapenaling aktif
+                                                    {{ $search !== '' ? 'Data Mapenaling tidak ditemukan' : 'Belum ada Mapenaling aktif' }}
                                                 </p>
 
 
@@ -1183,7 +1184,7 @@
                                                     text-slate-400
                                                     mt-1
                                                 ">
-                                                    Data WBP Mapenaling yang masih aktif akan tampil di sini.
+                                                    {{ $search !== '' ? 'Coba ubah kata kunci pencarian.' : 'Data WBP Mapenaling yang masih aktif akan tampil di sini.' }}
                                                 </p>
 
                                             </div>
@@ -1198,6 +1199,12 @@
                         </table>
 
                     </div>
+
+                    @if ($mapenalink->hasPages())
+                        <div class="border-t border-slate-200 px-6 py-4">
+                            {{ $mapenalink->links() }}
+                        </div>
+                    @endif
 
                 </div>
 

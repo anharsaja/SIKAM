@@ -21,11 +21,12 @@ class MapenalinkController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function index()
+    public function index(Request $request)
     {
         $this->ensureAdmin();
 
         $hariIni = Carbon::today();
+        $search = trim((string) $request->query('search', ''));
 
         /*
         |--------------------------------------------------------------------------
@@ -37,29 +38,30 @@ class MapenalinkController extends Controller
         |
         */
 
-        $dataSelesai = Mapenalink::whereDate(
+        Mapenalink::where(
             'tanggal_selesai',
             '<',
-            $hariIni
-        )->get();
+            $hariIni->toDateString()
+        )
+            ->select(['id', 'nama_wbp', 'tanggal_masuk', 'tanggal_selesai', 'asal'])
+            ->orderBy('id')
+            ->chunkById(100, function ($dataSelesai) {
+                foreach ($dataSelesai as $item) {
+                    DB::transaction(function () use ($item) {
+                        HistoryMapenalink::create([
+                            'mapenalink_id' => $item->id,
+                            'nama_wbp' => $item->nama_wbp,
+                            'tanggal_masuk' => $item->tanggal_masuk,
+                            'tanggal_selesai' => $item->tanggal_selesai,
+                            'asal' => $item->asal,
+                            'status' => 'Selesai',
+                            'tanggal_dipindahkan' => now(),
+                        ]);
 
-        foreach ($dataSelesai as $item) {
-
-            DB::transaction(function () use ($item) {
-
-                HistoryMapenalink::create([
-                    'mapenalink_id'       => $item->id,
-                    'nama_wbp'            => $item->nama_wbp,
-                    'tanggal_masuk'       => $item->tanggal_masuk,
-                    'tanggal_selesai'     => $item->tanggal_selesai,
-                    'asal'                => $item->asal,
-                    'status'              => 'Selesai',
-                    'tanggal_dipindahkan' => now(),
-                ]);
-
-                $item->delete();
+                        $item->delete();
+                    });
+                }
             });
-        }
 
 
         /*
@@ -68,10 +70,27 @@ class MapenalinkController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $mapenalink = Mapenalink::orderBy(
+        $query = Mapenalink::query()->select([
+            'id',
+            'nama_wbp',
             'tanggal_masuk',
-            'asc'
-        )->get();
+            'tanggal_selesai',
+            'asal',
+        ]);
+
+        if ($search !== '') {
+            $searchPattern = '%' . mb_strtolower($search) . '%';
+            $query->where(function ($builder) use ($searchPattern) {
+                $builder->whereRaw('LOWER(nama_wbp) LIKE ?', [$searchPattern])
+                    ->orWhereRaw('LOWER(asal) LIKE ?', [$searchPattern]);
+            });
+        }
+
+        $mapenalink = $query
+            ->orderByDesc('tanggal_masuk')
+            ->orderByDesc('id')
+            ->paginate(20)
+            ->withQueryString();
 
 
         /*
@@ -80,7 +99,7 @@ class MapenalinkController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $total = $mapenalink->count();
+        $total = Mapenalink::count();
 
 
         /*
@@ -94,7 +113,8 @@ class MapenalinkController extends Controller
             compact(
                 'mapenalink',
                 'total',
-                'hariIni'
+                'hariIni',
+                'search'
             )
         );
     }
@@ -106,16 +126,43 @@ class MapenalinkController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function history()
+    public function history(Request $request)
     {
-        $history = HistoryMapenalink::orderBy(
-            'tanggal_dipindahkan',
-            'desc'
-        )->get();
+        $search = trim((string) $request->query('search', ''));
+        $query = HistoryMapenalink::query();
+
+        if ($search !== '') {
+            $searchPattern = '%' . mb_strtolower($search) . '%';
+            $query->where(function ($builder) use ($searchPattern) {
+                $builder->whereRaw('LOWER(nama_wbp) LIKE ?', [$searchPattern])
+                    ->orWhereRaw('LOWER(asal) LIKE ?', [$searchPattern])
+                    ->orWhereRaw('LOWER(status) LIKE ?', [$searchPattern]);
+            });
+        }
+
+        $history = $query
+            ->select([
+                'id',
+                'mapenalink_id',
+                'nama_wbp',
+                'tanggal_masuk',
+                'tanggal_selesai',
+                'asal',
+                'status',
+                'tanggal_dipindahkan',
+            ])
+            ->orderByRaw('CASE WHEN tanggal_masuk IS NULL THEN 1 ELSE 0 END')
+            ->orderByDesc('tanggal_masuk')
+            ->orderByDesc('tanggal_dipindahkan')
+            ->orderByDesc('id')
+            ->paginate(20)
+            ->withQueryString();
+
+        $totalHistory = HistoryMapenalink::count();
 
         return view(
             'mapenalink.history',
-            compact('history')
+            compact('history', 'search', 'totalHistory')
         );
     }
 

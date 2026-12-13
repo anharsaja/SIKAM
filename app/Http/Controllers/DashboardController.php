@@ -45,6 +45,81 @@ class DashboardController extends Controller
             +
             HistoryRegisterH::count();
 
+        $tanggalAwalTahun = $hariIni->copy()->startOfYear()->toDateString();
+        $tanggalAwalTahunBerikutnya = $hariIni->copy()->addYear()->startOfYear()->toDateString();
+
+        $registerFPerBulan = RegisterF::query()
+            ->where('tanggal_kejadian', '>=', $tanggalAwalTahun)
+            ->where('tanggal_kejadian', '<', $tanggalAwalTahunBerikutnya)
+            ->orderBy('tanggal_kejadian')
+            ->get([
+                'nama_wbp',
+                'kronologi',
+                'tanggal_kejadian',
+                'hukuman_tata_tertib',
+                'tanggal_mulai_hukuman',
+                'tanggal_selesai_hukuman',
+                'tanggal_selesai_register_f',
+                'keterangan',
+            ])
+            ->groupBy(function ($row) {
+                return $row->tanggal_kejadian->month;
+            });
+
+        $historyRegisterFPerBulan = HistoryRegisterF::query()
+            ->where('tanggal_kejadian', '>=', $tanggalAwalTahun)
+            ->where('tanggal_kejadian', '<', $tanggalAwalTahunBerikutnya)
+            ->orderBy('tanggal_kejadian')
+            ->get([
+                'nama_wbp',
+                'kronologi',
+                'tanggal_kejadian',
+                'hukuman_tata_tertib',
+                'tanggal_mulai_hukuman',
+                'tanggal_selesai_hukuman',
+                'tanggal_selesai_register_f',
+                'keterangan',
+            ])
+            ->groupBy(function ($row) {
+                return $row->tanggal_kejadian->month;
+            });
+
+        $registerHPerBulan = RegisterH::query()
+            ->where('tanggal_kejadian', '>=', $tanggalAwalTahun)
+            ->where('tanggal_kejadian', '<', $tanggalAwalTahunBerikutnya)
+            ->orderBy('tanggal_kejadian')
+            ->get([
+                'nama_wbp',
+                'kronologi',
+                'tanggal_kejadian',
+                'hukuman_tata_tertib',
+                'tanggal_mulai_hukuman',
+                'tanggal_selesai_hukuman',
+                'tanggal_selesai_register_h',
+                'keterangan',
+            ])
+            ->groupBy(function ($row) {
+                return $row->tanggal_kejadian->month;
+            });
+
+        $historyRegisterHPerBulan = HistoryRegisterH::query()
+            ->where('tanggal_kejadian', '>=', $tanggalAwalTahun)
+            ->where('tanggal_kejadian', '<', $tanggalAwalTahunBerikutnya)
+            ->orderBy('tanggal_kejadian')
+            ->get([
+                'nama_wbp',
+                'kronologi',
+                'tanggal_kejadian',
+                'hukuman_tata_tertib',
+                'tanggal_mulai_hukuman',
+                'tanggal_selesai_hukuman',
+                'tanggal_selesai_register_h',
+                'keterangan',
+            ])
+            ->groupBy(function ($row) {
+                return $row->tanggal_kejadian->month;
+            });
+
         $jumlahRegisterBulanIni = 0;
 
         $rekapRegister = [];
@@ -53,26 +128,8 @@ class DashboardController extends Controller
         for ($bulan = 1; $bulan <= 12; $bulan++) {
 
 
-            $jumlahAktif = RegisterF::whereYear(
-                'tanggal_kejadian',
-                $hariIni->year
-            )
-            ->whereMonth(
-                'tanggal_kejadian',
-                $bulan
-            )
-            ->count();
-
-
-            $jumlahHistory = HistoryRegisterF::whereYear(
-                'tanggal_kejadian',
-                $hariIni->year
-            )
-            ->whereMonth(
-                'tanggal_kejadian',
-                $bulan
-            )
-            ->count();
+            $jumlahAktif = $registerFPerBulan->get($bulan, collect())->count();
+            $jumlahHistory = $historyRegisterFPerBulan->get($bulan, collect())->count();
 
 
             $totalBulan =
@@ -96,19 +153,8 @@ class DashboardController extends Controller
         $rekapRegisterH = [];
 
         for ($bulan = 1; $bulan <= 12; $bulan++) {
-            $jumlahAktif = RegisterH::whereYear(
-                'tanggal_kejadian',
-                $hariIni->year
-            )
-                ->whereMonth('tanggal_kejadian', $bulan)
-                ->count();
-
-            $jumlahHistory = HistoryRegisterH::whereYear(
-                'tanggal_kejadian',
-                $hariIni->year
-            )
-                ->whereMonth('tanggal_kejadian', $bulan)
-                ->count();
+            $jumlahAktif = $registerHPerBulan->get($bulan, collect())->count();
+            $jumlahHistory = $historyRegisterHPerBulan->get($bulan, collect())->count();
 
             $rekapRegisterH[$bulan] = $jumlahAktif + $jumlahHistory;
         }
@@ -118,10 +164,7 @@ class DashboardController extends Controller
         for ($bulan = 1; $bulan <= 12; $bulan++) {
             $detailRegisterHBulanan[$bulan] = [];
 
-            $dataAktif = RegisterH::whereYear('tanggal_kejadian', $hariIni->year)
-                ->whereMonth('tanggal_kejadian', $bulan)
-                ->orderBy('tanggal_kejadian')
-                ->get();
+            $dataAktif = $registerHPerBulan->get($bulan, collect());
 
             foreach ($dataAktif as $row) {
                 $detailRegisterHBulanan[$bulan][] = [
@@ -137,10 +180,7 @@ class DashboardController extends Controller
                 ];
             }
 
-            $dataHistory = HistoryRegisterH::whereYear('tanggal_kejadian', $hariIni->year)
-                ->whereMonth('tanggal_kejadian', $bulan)
-                ->orderBy('tanggal_kejadian')
-                ->get();
+            $dataHistory = $historyRegisterHPerBulan->get($bulan, collect());
 
             foreach ($dataHistory as $row) {
                 $detailRegisterHBulanan[$bulan][] = [
@@ -162,19 +202,7 @@ class DashboardController extends Controller
 
         for ($bulan = 1; $bulan <= 12; $bulan++) {
 
-            $dataAktif = RegisterF::whereYear(
-                'tanggal_kejadian',
-                $hariIni->year
-            )
-            ->whereMonth(
-                'tanggal_kejadian',
-                $bulan
-            )
-            ->orderBy(
-                'tanggal_kejadian',
-                'asc'
-            )
-            ->get();
+            $dataAktif = $registerFPerBulan->get($bulan, collect());
 
             foreach ($dataAktif as $row) {
 
@@ -211,19 +239,7 @@ class DashboardController extends Controller
 
             }
 
-            $dataHistory = HistoryRegisterF::whereYear(
-                'tanggal_kejadian',
-                $hariIni->year
-            )
-            ->whereMonth(
-                'tanggal_kejadian',
-                $bulan
-            )
-            ->orderBy(
-                'tanggal_kejadian',
-                'asc'
-            )
-            ->get();
+            $dataHistory = $historyRegisterFPerBulan->get($bulan, collect());
 
             foreach ($dataHistory as $row) {
 

@@ -22,7 +22,7 @@ class RegisterHController extends Controller
     private function archiveExpired(): void
     {
         RegisterH::whereNotNull('tanggal_selesai_register_h')
-            ->whereDate('tanggal_selesai_register_h', '<=', Carbon::today())
+            ->where('tanggal_selesai_register_h', '<=', Carbon::today()->toDateString())
             ->orderBy('id')
             ->chunkById(100, function ($records) {
                 foreach ($records as $record) {

@@ -554,95 +554,38 @@ class RegisterFController extends Controller
 
     private function pindahkanYangSudahSelesai()
     {
-        $hariIni =
-            Carbon::today();
+        $hariIni = Carbon::today()->toDateString();
 
+        RegisterF::whereNotNull('tanggal_selesai_register_f')
+            ->where('tanggal_selesai_register_f', '<=', $hariIni)
+            ->orderBy('id')
+            ->chunkById(100, function ($dataSelesai) {
+                foreach ($dataSelesai as $data) {
+                    DB::transaction(function () use ($data): void {
+                        $sudahAda = HistoryRegisterF::where('nama_wbp', $data->nama_wbp)
+                            ->where('tanggal_kejadian', $data->tanggal_kejadian)
+                            ->where('tanggal_selesai_register_f', $data->tanggal_selesai_register_f)
+                            ->exists();
 
-        $dataSelesai =
-            RegisterF::whereNotNull(
-                'tanggal_selesai_register_f'
-            )
-            ->whereDate(
-                'tanggal_selesai_register_f',
-                '<=',
-                $hariIni
-            )
-            ->get();
+                        if (! $sudahAda) {
+                            HistoryRegisterF::create([
+                                'nama_wbp' => $data->nama_wbp,
+                                'kronologi' => $data->kronologi,
+                                'tanggal_kejadian' => $data->tanggal_kejadian,
+                                'jenis_pelanggaran' => $data->jenis_pelanggaran,
+                                'hukuman_tata_tertib' => $data->hukuman_tata_tertib,
+                                'tanggal_mulai_hukuman' => $data->tanggal_mulai_hukuman,
+                                'tanggal_selesai_hukuman' => $data->tanggal_selesai_hukuman,
+                                'tanggal_selesai_register_f' => $data->tanggal_selesai_register_f,
+                                'keterangan' => $data->keterangan,
+                                'tanggal_dipindahkan' => now(),
+                            ]);
+                        }
 
-
-        if (
-            $dataSelesai->isEmpty()
-        ) {
-
-            return;
-        }
-
-
-        foreach (
-            $dataSelesai as $data
-        ) {
-
-            DB::transaction(
-                function () use ($data) {
-
-                    $sudahAda =
-                        HistoryRegisterF::where(
-                            'nama_wbp',
-                            $data->nama_wbp
-                        )
-                        ->where(
-                            'tanggal_kejadian',
-                            $data->tanggal_kejadian
-                        )
-                        ->where(
-                            'tanggal_selesai_register_f',
-                            $data->tanggal_selesai_register_f
-                        )
-                        ->exists();
-
-
-                    if (!$sudahAda) {
-
-                        HistoryRegisterF::create([
-
-                            'nama_wbp' =>
-                                $data->nama_wbp,
-
-                            'kronologi' =>
-                                $data->kronologi,
-
-                            'tanggal_kejadian' =>
-                                $data->tanggal_kejadian,
-
-                            'jenis_pelanggaran' =>
-                                $data->jenis_pelanggaran,
-
-                            'hukuman_tata_tertib' =>
-                                $data->hukuman_tata_tertib,
-
-                            'tanggal_mulai_hukuman' =>
-                                $data->tanggal_mulai_hukuman,
-
-                            'tanggal_selesai_hukuman' =>
-                                $data->tanggal_selesai_hukuman,
-
-                            'tanggal_selesai_register_f' =>
-                                $data->tanggal_selesai_register_f,
-
-                            'keterangan' =>
-                                $data->keterangan,
-
-                            'tanggal_dipindahkan' =>
-                                now(),
-
-                        ]);
-                    }
-
-
-                    $data->delete();
+                        $data->delete();
+                    });
                 }
-            );
-        }
+            });
     }
 
 

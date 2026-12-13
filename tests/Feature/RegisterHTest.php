@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\HistoryRegisterH;
 use App\Models\HistoryRegisterF;
+use App\Models\HistoryMapenalink;
+use App\Models\Mapenalink;
 use App\Models\RegisterF;
 use App\Models\RegisterH;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class RegisterHTest extends TestCase
@@ -87,6 +90,101 @@ class RegisterHTest extends TestCase
             'nama_wbp' => 'WBP Selesai',
         ]);
         $this->assertCount(1, HistoryRegisterH::all());
+    }
+
+    public function test_expired_register_f_is_archived_in_chunks(): void
+    {
+        $record = RegisterF::create([
+            'nama_wbp' => 'WBP F Selesai',
+            'kronologi' => 'Kronologi F',
+            'tanggal_kejadian' => now()->subDays(20)->toDateString(),
+            'jenis_pelanggaran' => 'berat',
+            'hukuman_tata_tertib' => 'Sudah selesai',
+            'tanggal_selesai_register_f' => now()->subDay()->toDateString(),
+        ]);
+
+        $this->get(route('register-f.history'))->assertOk();
+
+        $this->assertDatabaseMissing('register_f', ['id' => $record->id]);
+        $this->assertDatabaseHas('history_register_f', [
+            'nama_wbp' => 'WBP F Selesai',
+            'kronologi' => 'Kronologi F',
+        ]);
+    }
+
+    public function test_expired_mapenalink_is_archived_without_archiving_due_today(): void
+    {
+        $expired = Mapenalink::create([
+            'nama_wbp' => 'WBP Mapenalink Selesai',
+            'tanggal_masuk' => now()->subDays(8)->toDateString(),
+            'tanggal_selesai' => now()->subDay()->toDateString(),
+            'asal' => 'Unit Test',
+        ]);
+        $dueToday = Mapenalink::create([
+            'nama_wbp' => 'WBP Mapenalink Hari Ini',
+            'tanggal_masuk' => now()->subDays(7)->toDateString(),
+            'tanggal_selesai' => today()->toDateString(),
+            'asal' => 'Unit Test',
+        ]);
+
+        $this->get(route('mapenalink.index'))->assertOk();
+
+        $this->assertDatabaseMissing('mapenalink', ['id' => $expired->id]);
+        $this->assertDatabaseHas('history_mapenalink', [
+            'mapenalink_id' => $expired->id,
+            'status' => 'Selesai',
+        ]);
+        $this->assertDatabaseHas('mapenalink', ['id' => $dueToday->id]);
+        $this->assertDatabaseCount('history_mapenalink', 1);
+    }
+
+    public function test_mapenalink_lists_are_paginated_and_searchable_across_all_rows(): void
+    {
+        for ($index = 1; $index <= 21; $index++) {
+            $isLast = $index === 21;
+
+            Mapenalink::create([
+                'nama_wbp' => $isLast ? 'Target Active WBP' : "Active WBP {$index}",
+                'tanggal_masuk' => now()->subDays($index)->toDateString(),
+                'tanggal_selesai' => now()->addDays(30)->toDateString(),
+                'asal' => 'Unit Test',
+            ]);
+
+            HistoryMapenalink::create([
+                'nama_wbp' => $isLast ? 'Target History WBP' : "History WBP {$index}",
+                'tanggal_masuk' => now()->subDays($index)->toDateString(),
+                'tanggal_selesai' => now()->subDays($index - 1)->toDateString(),
+                'asal' => 'Unit Test',
+                'status' => 'Selesai',
+                'tanggal_dipindahkan' => now()->subDays($index),
+            ]);
+        }
+
+        $this->get(route('mapenalink.index'))
+            ->assertOk()
+            ->assertViewHas('mapenalink', function ($records): bool {
+                return $records->total() === 21 && $records->perPage() === 20;
+            });
+
+        $this->get(route('mapenalink.index', ['search' => 'target']))
+            ->assertOk()
+            ->assertViewHas('mapenalink', function ($records): bool {
+                return $records->total() === 1
+                    && $records->first()->nama_wbp === 'Target Active WBP';
+            });
+
+        $this->get(route('mapenalink.history'))
+            ->assertOk()
+            ->assertViewHas('history', function ($records): bool {
+                return $records->total() === 21 && $records->perPage() === 20;
+            });
+
+        $this->get(route('mapenalink.history', ['search' => 'target']))
+            ->assertOk()
+            ->assertViewHas('history', function ($records): bool {
+                return $records->total() === 1
+                    && $records->first()->nama_wbp === 'Target History WBP';
+            });
     }
 
     public function test_register_f_rejects_light_and_medium_categories(): void
@@ -193,5 +291,20 @@ class RegisterHTest extends TestCase
                 return ($details[1][0]['kronologi'] ?? null) === 'Kronologi F aktif'
                     && ($details[1][1]['kronologi'] ?? null) === 'Kronologi F histori';
             });
+    }
+
+    public function test_dashboard_loads_monthly_details_with_one_query_per_register_table(): void
+    {
+        $monthlyQueries = 0;
+
+        DB::listen(function ($query) use (&$monthlyQueries): void {
+            if (str_contains($query->sql, 'tanggal_kejadian')) {
+                $monthlyQueries++;
+            }
+        });
+
+        $this->get(route('dashboard'))->assertOk();
+
+        $this->assertSame(4, $monthlyQueries);
     }
 }

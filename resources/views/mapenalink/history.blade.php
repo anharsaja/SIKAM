@@ -304,7 +304,7 @@
                                     font-extrabold
                                     mt-1
                                 ">
-                                    {{ number_format($history->count()) }}
+                                    {{ number_format($totalHistory) }}
                                 </h2>
 
                             </div>
@@ -470,7 +470,7 @@
                                     font-extrabold
                                     mt-1
                                 ">
-                                    {{ number_format($history->count()) }}
+                                    {{ number_format($totalHistory) }}
                                 </h2>
 
                             </div>
@@ -569,9 +569,9 @@
 
                         {{-- SEARCH --}}
 
-                        <div class="relative">
-
-                            <input type="text" id="searchHistory" placeholder="Cari nama WBP..." autocomplete="off"
+                        <form method="GET" action="{{ route('mapenalink.history') }}" class="relative">
+                            <input type="text" id="searchHistory" name="search" value="{{ $search }}"
+                                placeholder="Cari nama WBP..." autocomplete="off"
                                 class="
                                 w-64
                                 bg-slate-50
@@ -581,7 +581,7 @@
                                 text-slate-700
                                 rounded-lg
                                 pl-9
-                                pr-4
+                                pr-10
                                 py-2.5
                                 focus:outline-none
                                 focus:ring-2
@@ -601,7 +601,11 @@
                                 text-xs
                             "></i>
 
-                        </div>
+                            <button type="submit" aria-label="Cari riwayat Mapenaling"
+                                class="absolute right-3 top-2.5 text-slate-500 hover:text-blue-600">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
 
                     </div>
 
@@ -669,13 +673,7 @@
                                 divide-slate-100
                             ">
 
-                                @forelse($history
-                                    ->sortByDesc(function ($row) {
-                                        return $row->tanggal_masuk
-                                            ? \Carbon\Carbon::parse($row->tanggal_masuk)->timestamp
-                                            : 0;
-                                    })
-                                    ->values() as $index => $row)
+                                @forelse($history as $index => $row)
                                     <tr
                                         class="
                                         history-row
@@ -691,7 +689,7 @@
                                             font-bold
                                             text-slate-800
                                         ">
-                                            {{ $index + 1 }}
+                                            {{ ($history->firstItem() ?? 1) + $index }}
                                         </td>
 
 
@@ -887,7 +885,7 @@
                                                     font-semibold
                                                     text-slate-500
                                                 ">
-                                                    Belum ada History Mapenaling
+                                                    {{ $search !== '' ? 'Data riwayat Mapenaling tidak ditemukan' : 'Belum ada History Mapenaling' }}
                                                 </p>
 
 
@@ -896,7 +894,7 @@
                                                     text-xs
                                                     mt-1
                                                 ">
-                                                    Data Mapenaling yang selesai akan muncul di sini.
+                                                    {{ $search !== '' ? 'Coba ubah kata kunci pencarian.' : 'Data Mapenaling yang selesai akan muncul di sini.' }}
                                                 </span>
 
                                             </div>
@@ -978,6 +976,12 @@
                         </table>
 
                     </div>
+
+                    @if ($history->hasPages())
+                        <div class="border-t border-slate-200 px-6 py-4">
+                            {{ $history->links() }}
+                        </div>
+                    @endif
 
                 </div>
 

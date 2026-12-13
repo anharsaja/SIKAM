@@ -677,3 +677,4 @@ Route::prefix('register-h')->name('register-h.')->controller(RegisterHController
     Route::delete('/{id}', 'destroy')->name('destroy');
     Route::get('/{id}', 'show')->name('show');
 });
+});
