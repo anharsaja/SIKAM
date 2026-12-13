@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\HistoryRegisterH;
+use App\Models\HistoryRegisterF;
+use App\Models\RegisterF;
 use App\Models\RegisterH;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -164,6 +166,32 @@ class RegisterHTest extends TestCase
                     'Aktif',
                     'History',
                 ];
+            });
+    }
+
+    public function test_dashboard_register_f_monthly_details_show_kronologi_for_active_and_history(): void
+    {
+        $year = now()->year;
+
+        RegisterF::create([
+            'nama_wbp' => 'WBP F Aktif',
+            'kronologi' => 'Kronologi F aktif',
+            'tanggal_kejadian' => "{$year}-01-10",
+            'jenis_pelanggaran' => 'berat',
+        ]);
+
+        HistoryRegisterF::create([
+            'nama_wbp' => 'WBP F Histori',
+            'kronologi' => 'Kronologi F histori',
+            'tanggal_kejadian' => "{$year}-01-15",
+            'jenis_pelanggaran' => 'berat',
+        ]);
+
+        $this->get(route('dashboard'))
+            ->assertOk()
+            ->assertViewHas('detailRegisterBulanan', function (array $details): bool {
+                return ($details[1][0]['kronologi'] ?? null) === 'Kronologi F aktif'
+                    && ($details[1][1]['kronologi'] ?? null) === 'Kronologi F histori';
             });
     }
 }

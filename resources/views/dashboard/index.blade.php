@@ -2404,7 +2404,9 @@
 
                                 borderRadius: 6,
 
-                                barThickness: 16
+                                categoryPercentage: 0.7,
+
+                                barPercentage: 0.8
 
                             },
 
@@ -2418,7 +2420,9 @@
 
                                 borderRadius: 6,
 
-                                barThickness: 16
+                                categoryPercentage: 0.7,
+
+                                barPercentage: 0.8
 
                             }
 

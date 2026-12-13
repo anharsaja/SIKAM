@@ -184,7 +184,7 @@ class DashboardController extends Controller
                         $row->nama_wbp,
 
                     'kronologi' =>
-                        $row->kronologi_kejadian,
+                        $row->kronologi,
 
                     'tanggal_kejadian' =>
                         $row->tanggal_kejadian,
@@ -233,7 +233,7 @@ class DashboardController extends Controller
                         $row->nama_wbp,
 
                     'kronologi' =>
-                        $row->kronologi_kejadian,
+                        $row->kronologi,
 
 
                     'tanggal_kejadian' =>
