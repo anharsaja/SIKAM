@@ -179,6 +179,7 @@
                                                 'koperasi' => 'Tidak diperbolehkan belanja koperasi',
                                                 'larangan_kunjungan_wartel_koperasi' => 'Tidak diperbolehkan wartel, menerima kunjungan, dan belanja koperasi',
                                                 'kebersihan' => 'Melaksanakan pembinaan kebersihan',
+                                                'sel_pengasingan' => 'Dimasukan ke dalam sel pengasingan',
                                             ] as $value => $label)
                                                 <option value="{{ $value }}" @selected(($item['parameter'] ?? '') === $value)>{{ $label }}</option>
                                             @endforeach

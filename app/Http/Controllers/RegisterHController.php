@@ -17,6 +17,7 @@ class RegisterHController extends Controller
         'koperasi' => 'Tidak diperbolehkan belanja koperasi',
         'larangan_kunjungan_wartel_koperasi' => 'Tidak diperbolehkan wartel, menerima kunjungan, dan belanja koperasi',
         'kebersihan' => 'Melaksanakan pembinaan kebersihan',
+        'sel_pengasingan' => 'Dimasukan ke dalam sel pengasingan',
     ];
 
     private function archiveExpired(): void
@@ -118,7 +119,7 @@ class RegisterHController extends Controller
             'jenis_pelanggaran' => ['required', 'in:ringan,sedang'],
             'keterangan' => ['nullable', 'string'],
             'parameter_hukuman' => ['required', 'array', 'min:1'],
-            'parameter_hukuman.*' => ['required', 'in:kunjungan,wartel,koperasi,larangan_kunjungan_wartel_koperasi,kebersihan'],
+            'parameter_hukuman.*' => ['required', 'in:kunjungan,wartel,koperasi,larangan_kunjungan_wartel_koperasi,kebersihan,sel_pengasingan'],
             'jumlah_hari' => ['required', 'array', 'min:1'],
             'jumlah_hari.*' => ['required', 'integer', 'min:1'],
             'tanggal_mulai_hukuman' => ['required', 'array', 'min:1'],
