@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use App\Models\RegisterF;
 use App\Models\HistoryRegisterF;
 use Carbon\Carbon;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class RegisterFController extends Controller
 {
@@ -691,77 +692,65 @@ class RegisterFController extends Controller
     public function history(Request $request)
     {
         $this->pindahkanYangSudahSelesai();
-
-
         $search =
             trim(
                 $request->search ?? ''
             );
+        $isAdmin = auth()->user()?->isAdmin() ?? false;
 
+        $applySearch = function ($query) use ($search): void {
+            if ($search === '') {
+                return;
+            }
 
-        $query =
-            HistoryRegisterF::query();
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_wbp', 'like', '%' . $search . '%')
+                    ->orWhere('kronologi', 'like', '%' . $search . '%')
+                    ->orWhere('hukuman_tata_tertib', 'like', '%' . $search . '%')
+                    ->orWhere('keterangan', 'like', '%' . $search . '%');
+            });
+        };
 
+        $historyQuery = HistoryRegisterF::query();
+        $applySearch($historyQuery);
 
-        if ($search !== '') {
+        if ($isAdmin) {
+            $history = $historyQuery
+                ->orderByDesc('tanggal_dipindahkan')
+                ->orderByDesc('id')
+                ->paginate(10)
+                ->withQueryString();
+        } else {
+            $activeQuery = RegisterF::query();
+            $applySearch($activeQuery);
 
-            $query->where(
-                function ($q) use ($search) {
+            $active = $activeQuery->get()->map(function ($record) {
+                $record->_is_history = false;
+                return $record;
+            });
+            $completed = $historyQuery->get()->map(function ($record) {
+                $record->_is_history = true;
+                return $record;
+            });
 
-                    $q->where(
-                        'nama_wbp',
-                        'like',
-                        '%' . $search . '%'
-                    )
+            $records = $active->concat($completed)
+                ->sortByDesc(fn ($record) => $record->tanggal_kejadian?->timestamp ?? 0)
+                ->values();
 
-                    ->orWhere(
-                        'kronologi',
-                        'like',
-                        '%' . $search . '%'
-                    )
-
-                    ->orWhere(
-                        'hukuman_tata_tertib',
-                        'like',
-                        '%' . $search . '%'
-                    )
-
-                    ->orWhere(
-                        'keterangan',
-                        'like',
-                        '%' . $search . '%'
-                    );
-                }
+            $page = LengthAwarePaginator::resolveCurrentPage();
+            $perPage = 10;
+            $history = new LengthAwarePaginator(
+                $records->slice(($page - 1) * $perPage, $perPage)->values(),
+                $records->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
             );
         }
 
+        $total = $history->total();
 
-        $history =
-            $query
-                ->orderBy(
-                    'tanggal_dipindahkan',
-                    'desc'
-                )
-                ->orderBy(
-                    'id',
-                    'desc'
-                )
-                ->paginate(10)
-                ->withQueryString();
-
-
-        $total =
-            $history->total();
-
-
-        return view(
-            'register_f.history',
-            compact(
-                'history',
-                'total',
-                'search'
-            )
-        );
+        return view('register_f.history', compact('history', 'total', 'search', 'isAdmin'));
     }
 
 
@@ -1078,9 +1067,6 @@ class RegisterFController extends Controller
 
     public function show($id)
     {
-        $this->ensureAdmin();
-
-
         $registerF =
             RegisterF::findOrFail(
                 $id

@@ -444,7 +444,7 @@
                         text-slate-400
                         mt-0.5
                     ">
-                        Data Register F yang telah selesai
+                        {{ $isAdmin ? 'Data Register F yang telah selesai' : 'Data Register F aktif dan yang telah selesai' }}
                     </p>
 
                 </div>
@@ -637,7 +637,7 @@
                             mt-3
                             block
                         ">
-                            Seluruh Register F yang telah selesai
+                            {{ $isAdmin ? 'Seluruh Register F yang telah selesai' : 'Register F aktif dan yang telah selesai' }}
                         </span>
 
                     </div>
@@ -681,7 +681,7 @@
                                     font-extrabold
                                     mt-2
                                 ">
-                                    Selesai
+                                    {{ $isAdmin ? 'Selesai' : 'Aktif & Selesai' }}
                                 </h2>
 
                             </div>
@@ -713,7 +713,7 @@
                             mt-3
                             block
                         ">
-                            Register F yang telah selesai
+                            {{ $isAdmin ? 'Register F yang telah selesai' : 'Hukuman aktif dan arsip Register F' }}
                         </span>
 
                     </div>
@@ -851,7 +851,7 @@
                                     text-slate-500
                                     mt-1
                                 ">
-                                    Daftar Register F yang telah selesai
+                                    {{ $isAdmin ? 'Daftar Register F yang telah selesai' : 'Daftar Register F aktif dan yang telah selesai' }}
                                 </p>
 
                             </div>
@@ -1019,6 +1019,7 @@
                                 @forelse($history as $index => $row)
 
                                     @php
+                                        $isHistoryRow = (bool) ($row->_is_history ?? true);
 
                                         /*
                                     |--------------------------------------------------------------------------
@@ -1766,7 +1767,7 @@
                                                                 fa-circle-check
                                                             "></i>
 
-                                                            Selesai
+                                                            {{ $isHistoryRow ? 'Selesai' : 'Sedang Berlangsung' }}
 
                                                         </span>
 
@@ -1846,7 +1847,7 @@
                                                             fa-circle-check
                                                         "></i>
 
-                                                        Selesai
+                                                        {{ $isHistoryRow ? 'Selesai' : 'Sedang Berlangsung' }}
 
                                                     </span>
 
@@ -1906,7 +1907,7 @@
                                                     text-[9px]
                                                 "></i>
 
-                                                Selesai
+                                                {{ $isHistoryRow ? 'Selesai' : 'Sedang Berlangsung' }}
 
                                             </span>
 
@@ -1948,7 +1949,7 @@
 
                                                 {{-- DETAIL --}}
 
-                                                <a href="{{ route('register-f.history.show', ['id' => $row->id]) }}"
+                                                <a href="{{ $isHistoryRow ? route('register-f.history.show', ['id' => $row->id]) : route('register-f.show', ['id' => $row->id]) }}"
                                                     class="
                                                     bg-indigo-600
                                                     hover:bg-indigo-700
@@ -2184,9 +2185,9 @@
                                 leading-relaxed
                             ">
 
-                                Halaman ini menampilkan arsip Register F
-                                yang telah selesai berdasarkan tanggal
-                                selesai Register F.
+                                {{ $isAdmin
+                                    ? 'Halaman ini menampilkan arsip Register F yang telah selesai berdasarkan tanggal selesai Register F.'
+                                    : 'Halaman ini menampilkan hukuman Register F yang sedang berlangsung sekaligus arsip yang telah selesai.' }}
 
                                 Data pelanggaran tetap menyimpan informasi
                                 mengenai jenis pelanggaran, kronologi kejadian,

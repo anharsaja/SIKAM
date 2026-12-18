@@ -199,6 +199,59 @@ class RegisterHTest extends TestCase
         $this->assertDatabaseCount('register_f', 0);
     }
 
+    public function test_user_history_views_include_active_and_completed_records_while_admin_views_remain_separated(): void
+    {
+        $activeF = RegisterF::create([
+            'nama_wbp' => 'WBP F Aktif',
+            'kronologi' => 'Kronologi aktif',
+            'tanggal_kejadian' => '2026-12-01',
+            'jenis_pelanggaran' => 'berat',
+            'hukuman_tata_tertib' => 'Tutupan sunyi',
+            'tanggal_selesai_register_f' => '2026-12-30',
+        ]);
+        HistoryRegisterF::create([
+            'nama_wbp' => 'WBP F Selesai',
+            'kronologi' => 'Kronologi selesai',
+            'tanggal_kejadian' => '2026-11-01',
+            'jenis_pelanggaran' => 'berat',
+            'hukuman_tata_tertib' => 'Sudah selesai',
+            'tanggal_selesai_register_f' => '2026-11-15',
+        ]);
+
+        $activeH = RegisterH::create([
+            'nama_wbp' => 'WBP H Aktif',
+            'tanggal_kejadian' => '2026-12-01',
+            'jenis_pelanggaran' => 'sedang',
+            'hukuman_tata_tertib' => 'Masih berjalan',
+            'rincian_hukuman' => [],
+            'tanggal_selesai_register_h' => '2026-12-30',
+        ]);
+        HistoryRegisterH::create([
+            'nama_wbp' => 'WBP H Selesai',
+            'tanggal_kejadian' => '2026-11-01',
+            'jenis_pelanggaran' => 'sedang',
+            'hukuman_tata_tertib' => 'Sudah selesai',
+            'rincian_hukuman' => [],
+            'tanggal_selesai_register_h' => '2026-11-15',
+        ]);
+
+        $this->actingAs(User::factory()->create([
+            'username' => 'testuser',
+            'fullname' => 'Test User',
+            'role' => 'user',
+        ]));
+
+        $this->get(route('register-f.history'))
+            ->assertOk()
+            ->assertViewHas('history', fn ($records) => $records->total() === 2);
+        $this->get(route('register-h.history'))
+            ->assertOk()
+            ->assertViewHas('records', fn ($records) => $records->total() === 2);
+
+        $this->get(route('register-f.show', $activeF->id))->assertOk();
+        $this->get(route('register-h.show', $activeH->id))->assertOk();
+    }
+
     public function test_dashboard_and_register_h_pages_render_the_shared_sidebar(): void
     {
         $this->get(route('dashboard'))

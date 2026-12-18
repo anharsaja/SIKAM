@@ -8,6 +8,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class RegisterHController extends Controller
 {
@@ -167,24 +168,57 @@ class RegisterHController extends Controller
     {
         $this->archiveExpired();
         $search = trim((string) $request->query('search', ''));
-        $query = HistoryRegisterH::query();
+        $isAdmin = auth()->user()?->isAdmin() ?? false;
 
-        if ($search !== '') {
-            $query->where(function ($builder) use ($search) {
-                $builder->where('nama_wbp', 'like', "%{$search}%")
+        $historyQuery = HistoryRegisterH::query();
+        $searchQuery = function ($builder) use ($search): void {
+            if ($search === '') {
+                return;
+            }
+
+            $builder->where(function ($query) use ($search) {
+                $query->where('nama_wbp', 'like', "%{$search}%")
                     ->orWhere('kronologi', 'like', "%{$search}%")
                     ->orWhere('hukuman_tata_tertib', 'like', "%{$search}%")
                     ->orWhere('keterangan', 'like', "%{$search}%");
             });
-        }
+        };
+        $searchQuery($historyQuery);
 
-        return view('register_h.history', [
-            'records' => $query->orderByDesc('tanggal_dipindahkan')
+        if ($isAdmin) {
+            $records = $historyQuery->orderByDesc('tanggal_dipindahkan')
                 ->orderByDesc('id')
                 ->paginate(10)
-                ->withQueryString(),
-            'search' => $search,
-        ]);
+                ->withQueryString();
+        } else {
+            $activeQuery = RegisterH::query();
+            $searchQuery($activeQuery);
+
+            $active = $activeQuery->get()->map(function ($record) {
+                $record->_is_history = false;
+                return $record;
+            });
+            $history = $historyQuery->get()->map(function ($record) {
+                $record->_is_history = true;
+                return $record;
+            });
+
+            $records = $active->concat($history)
+                ->sortByDesc(fn ($record) => $record->tanggal_kejadian?->timestamp ?? 0)
+                ->values();
+
+            $page = LengthAwarePaginator::resolveCurrentPage();
+            $perPage = 10;
+            $records = new LengthAwarePaginator(
+                $records->slice(($page - 1) * $perPage, $perPage)->values(),
+                $records->count(),
+                $perPage,
+                $page,
+                ['path' => $request->url(), 'query' => $request->query()]
+            );
+        }
+
+        return view('register_h.history', compact('records', 'search', 'isAdmin'));
     }
 
     public function create()
@@ -204,8 +238,6 @@ class RegisterHController extends Controller
 
     public function show(int $id)
     {
-        $this->ensureAdmin();
-
         return view('register_h.detail', [
             'record' => RegisterH::findOrFail($id),
             'isHistory' => false,
